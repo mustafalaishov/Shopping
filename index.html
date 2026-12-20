@@ -23,13 +23,17 @@ html.lock,body.lock{overflow:hidden;overscroll-behavior:none}
 body.lock{position:fixed;left:0;right:0;width:100%}
 button,a,select{font:inherit;color:inherit;border:0;background:none;text-decoration:none}
 button,select{cursor:pointer}
-button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,.card:focus-visible,.subcard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 0 0}
 .bar{max-width:1080px;margin:0 auto;padding:0 14px 10px;display:flex;align-items:center;gap:10px;min-width:0}
 .brand{font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:var(--accent);white-space:nowrap;flex-shrink:0}
 .search{flex:1;position:relative;min-width:0}
-.search input{width:100%;height:42px;border-radius:var(--r-ctl);border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;padding:0 36px 0 38px}
+.search input{width:100%;height:42px;border-radius:var(--r-ctl);border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;padding:0 38px 0 38px}
+.search input::-webkit-search-cancel-button,
+.search input::-webkit-search-decoration,
+.search input::-webkit-search-results-button,
+.search input::-webkit-search-results-decoration{-webkit-appearance:none;appearance:none;display:none}
 .search svg{position:absolute;left:11px;top:12px;width:18px;height:18px;color:var(--muted);pointer-events:none}
 .qx{position:absolute;right:4px;top:4px;width:34px;height:34px;border-radius:8px;color:var(--muted);font-size:20px;display:none;align-items:center;justify-content:center}
 .search.has .qx{display:flex}
@@ -41,20 +45,27 @@ header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:
 .chip-em{font-size:16px;line-height:1;display:inline-block;flex-shrink:0}
 
 main{max-width:1080px;margin:0 auto;padding:12px 14px 44px}
-.meta{display:flex;justify-content:flex-end;margin-bottom:12px}
-.sort{height:38px;border-radius:var(--r-ctl);border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:.82rem;padding:0 10px;max-width:210px}
+.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
+.crumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.84rem;font-weight:700}
+.crumb-btn{height:34px;padding:0 12px;border-radius:var(--r-ctl);border:1px solid var(--line);background:var(--surface);display:inline-flex;align-items:center;gap:6px}
+.crumb-sep{color:var(--muted)}
+.sort{height:38px;border-radius:var(--r-ctl);border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:.82rem;padding:0 10px;max-width:210px;margin-left:auto}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(min-width:680px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
 @media(min-width:980px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;min-width:0;height:100%}
-.imgwrap{aspect-ratio:1/1;background:var(--bg);overflow:hidden;flex-shrink:0}
+.card,.subcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;min-width:0;height:100%}
+.subcard{transition:transform .14s ease,border-color .14s ease}
+.subcard:hover{border-color:var(--accent);transform:translateY(-2px)}
+.imgwrap{aspect-ratio:1/1;background:var(--bg);overflow:hidden;flex-shrink:0;display:grid;place-items:center}
 .imgwrap img,.ph{width:100%;height:100%;object-fit:cover;display:block}
+.imgwrap .sub-em{font-size:3.2rem;line-height:1}
 .ph{display:grid;place-items:center;color:var(--muted);font-size:.8rem;padding:12px;text-align:center}
 .body{padding:11px;display:flex;flex-direction:column;gap:7px;flex:1;min-width:0;justify-content:space-between}
 .title{font-weight:700;line-height:1.25;height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-size:.9rem}
 .title.long{font-size:.8rem}.title.xlong{font-size:.73rem}
 .price{font-size:1.05rem;font-weight:800;color:var(--price);white-space:nowrap}
+.submeta{font-size:.78rem;color:var(--muted);font-weight:600}
 
 .ad{grid-column:1/-1;display:block;border-radius:var(--r-card);overflow:hidden;border:1px solid var(--line);background:var(--bg);height:calc((var(--W) - 38px)/2 + var(--ph))}
 @media(min-width:680px){.ad{height:calc((var(--W) - 56px)/3 + var(--ph))}}
@@ -117,15 +128,21 @@ main{max-width:1080px;margin:0 auto;padding:12px 14px 44px}
 .note{font-size:.82rem;padding:10px 12px;border-radius:var(--r-ctl);background:#fff4d6;color:#6b4a00}
 .note.ok{background:#e3f6ea;color:#14532d}
 .arow{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-ctl);padding:10px}
-.arow .th{width:52px;height:52px;border-radius:8px;overflow:hidden;background:var(--bg);flex:none}
+.arow .th{width:52px;height:52px;border-radius:8px;overflow:hidden;background:var(--bg);flex:none;display:grid;place-items:center}
 .arow .th img{width:100%;height:100%;object-fit:cover}
 .arow .tx{flex:1;min-width:0}
 .arow .tx b{display:block;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .arow .tx span{font-size:.78rem;color:var(--muted)}
 .arow .acts{display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0}
+.cat-group{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:12px;display:flex;flex-direction:column;gap:8px}
+.cat-subs{padding-left:14px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:6px}
+.tree-box{max-height:220px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.tree-parent{display:flex;flex-direction:column;gap:5px}
+.tree-children{padding-left:22px;display:flex;flex-direction:column;gap:5px}
+
 .dscrim{position:fixed;inset:0;background:rgba(10,13,20,.6);z-index:80;display:none;touch-action:none}
 .dscrim.on{display:block}
-.dlg{position:fixed;z-index:81;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,94vw);max-height:92vh;overflow:auto;overscroll-behavior:contain;background:var(--surface);border-radius:18px;padding:18px;display:none}
+.dlg{position:fixed;z-index:81;left:50%;top:50%;transform:translate(-50%,-50%);width:min(540px,94vw);max-height:92vh;overflow:auto;overscroll-behavior:contain;background:var(--surface);border-radius:18px;padding:18px;display:none}
 .dlg.on{display:block}
 .dlg h3{font-size:1.1rem;margin-bottom:6px}
 .dlg label{display:block;font-weight:700;font-size:.82rem;margin:12px 0 4px}
@@ -152,6 +169,7 @@ main{max-width:1080px;margin:0 auto;padding:12px 14px 44px}
 
 <main>
   <div class="meta">
+    <div class="crumb" id="crumb" hidden></div>
     <select id="sort" class="sort" aria-label="Sıralama">
       <option value="default">Sıralama: Standart</option>
       <option value="price-asc">Qiymət: Ucuzdan bahaya</option>
@@ -191,8 +209,9 @@ const CFG = {
   WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx2oWuqeqxl4mqCUSUrdAh1NwVvlag-9JCyIe3CWQTRDJzGnLdVtwu9axn9ZXrcfbaW/exec',
   ADMIN_EMAIL: 'adminim2027@gmail.com',
   ADMIN_PASS: 'Ad2027Min',
-  KEY_CACHE: 'trendabi.catalog.v12',
+  KEY_CACHE: 'trendabi.catalog.v13',
   KEY_XCATS: 'trendabi.xcats.v1',
+  KEY_TREE: 'trendabi.cattree.v1',
   KEY_SESSION: 'trendabi.admin',
   KEY_ICONS: 'trendabi.icons.v1'
 };
@@ -321,54 +340,116 @@ async function fetchCatalog() {
   throw new Error(last?.message || 'Məhsullar yüklənmədi.');
 }
 
-let products = [], entries = [], shown = 0, activeCat = '', catPage = 1;
-const regular = () => products.filter(p => !p.ad);
-const itemCats = p => Array.isArray(p.catList) && p.catList.length ? p.catList : splitCats(p.cat);
-const publicCats = () => {
-  const map = new Map();
-  regular().forEach(p => {
-    itemCats(p).forEach(c => {
-      if (!c || isAdCat(c)) return;
-      const k = fold(c);
-      if (!map.has(k)) map.set(k, c);
+/* ===================== CATEGORY TREE ===================== */
+// tree format: { parents: [{ name, icon }], children: [{ name, parent, image }] }
+function getTree() {
+  const raw = ls.get(CFG.KEY_TREE, null);
+  const tree = raw && typeof raw === 'object'
+    ? { parents: Array.isArray(raw.parents) ? [...raw.parents] : [], children: Array.isArray(raw.children) ? [...raw.children] : [] }
+    : { parents: [], children: [] };
+
+  const icons = ls.get(CFG.KEY_ICONS, {});
+  const seenP = new Set(tree.parents.map(p => fold(p.name)));
+  const childNames = new Set(tree.children.map(c => fold(c.name)));
+
+  // Migrate legacy tokens like "Giyim > Qadın Giyim" and xcats
+  const ensureParent = (name, icon = '') => {
+    const t = String(name || '').trim();
+    if (!t || isAdCat(t)) return '';
+    const k = fold(t);
+    if (!seenP.has(k) && !childNames.has(k)) {
+      seenP.add(k);
+      tree.parents.push({ name: t, icon: icon || getIconVal(t, icons) || '' });
+    }
+    return t;
+  };
+  const ensureChild = (parentName, childName, image = '') => {
+    const p = ensureParent(parentName);
+    const c = String(childName || '').trim();
+    if (!p || !c || isAdCat(c)) return;
+    const k = fold(c);
+    if (!tree.children.some(x => fold(x.name) === k && fold(x.parent) === fold(p))) {
+      tree.children.push({ name: c, parent: p, image: image || getIconVal(c, icons) || '' });
+      childNames.add(k);
+    }
+  };
+
+  ls.get(CFG.KEY_XCATS, []).forEach(c => {
+    if (String(c).includes('>')) {
+      const [p, ch] = String(c).split('>').map(x => x.trim());
+      if (p && ch) ensureChild(p, ch);
+    } else {
+      ensureParent(c);
+    }
+  });
+
+  products.filter(p => !p.ad).forEach(p => {
+    itemCats(p).forEach(tok => {
+      if (tok.includes('>')) {
+        const [parentName, childName] = tok.split('>').map(x => x.trim());
+        if (parentName && childName) ensureChild(parentName, childName);
+      } else {
+        ensureParent(tok);
+      }
     });
   });
-  return Array.from(map.values()).sort((a, b) => a.localeCompare(b, 'az'));
-};
-const allCats = () => {
-  const map = new Map();
-  const icons = ls.get(CFG.KEY_ICONS, {});
-  [...publicCats(), ...ls.get(CFG.KEY_XCATS, []), ...Object.keys(icons)].forEach(c => {
-    const t = String(c || '').trim();
-    if (!t || isAdCat(t)) return;
-    const k = fold(t);
-    if (!map.has(k)) map.set(k, t);
-  });
-  return Array.from(map.values()).sort((a, b) => a.localeCompare(b, 'az'));
-};
-function getIconVal(cat, icons) {
-  if (!cat || !icons || typeof icons !== 'object') return '';
-  if (icons[cat]) return String(icons[cat]).trim();
-  const target = fold(cat);
-  const hit = Object.entries(icons).find(([k]) => fold(k) === target);
-  return hit ? String(hit[1] || '').trim() : '';
+
+  return tree;
 }
-function iconNode(val) {
+function saveTree(tree) { ls.set(CFG.KEY_TREE, tree); }
+function parseCatToken(tok) {
+  const s = String(tok || '').trim();
+  if (s.includes('>')) {
+    const [parent, child] = s.split('>').map(x => x.trim());
+    return { parent: parent || '', child: child || '' };
+  }
+  return { parent: s, child: '' };
+}
+function parentCats() {
+  return getTree().parents.map(p => p.name).filter(Boolean).sort((a, b) => a.localeCompare(b, 'az'));
+}
+function childCatsOf(parentName) {
+  const pk = fold(parentName);
+  const seen = new Set();
+  return getTree().children
+    .filter(c => fold(c.parent) === pk)
+    .filter(c => { const k = fold(c.name); if (seen.has(k)) return false; seen.add(k); return true; })
+    .sort((a, b) => a.name.localeCompare(b.name, 'az'));
+}
+
+let products = [], entries = [], shown = 0, activeCat = '', activeSubCat = '', catPage = 1;
+const regular = () => products.filter(p => !p.ad);
+const itemCats = p => Array.isArray(p.catList) && p.catList.length ? p.catList : splitCats(p.cat);
+
+function getIconVal(cat, icons) {
+  if (!cat) return '';
+  const tree = ls.get(CFG.KEY_TREE, null);
+  if (tree?.parents) {
+    const hitP = tree.parents.find(x => fold(x.name) === fold(cat));
+    if (hitP?.icon) return String(hitP.icon).trim();
+  }
+  if (icons && typeof icons === 'object') {
+    if (icons[cat]) return String(icons[cat]).trim();
+    const hit = Object.entries(icons).find(([k]) => fold(k) === fold(cat));
+    if (hit?.[1]) return String(hit[1]).trim();
+  }
+  return '';
+}
+function getSubImage(parentName, childName) {
+  const tree = ls.get(CFG.KEY_TREE, null);
+  const hit = tree?.children?.find(c => fold(c.parent) === fold(parentName) && fold(c.name) === fold(childName));
+  if (hit?.image) return String(hit.image).trim();
+  return getIconVal(childName, ls.get(CFG.KEY_ICONS, {}));
+}
+function iconNode(val, cls = 'chip-ic') {
   const v = String(val || '').trim();
   if (!v) return null;
   if (isImgSrc(v)) {
-    const img = h('img', {
-      class: 'chip-ic',
-      src: v,
-      alt: '',
-      loading: 'eager',
-      decoding: 'async',
-      referrerpolicy: 'no-referrer'
-    });
+    const img = h('img', { class: cls, src: v, alt: '', loading: 'eager', decoding: 'async', referrerpolicy: 'no-referrer' });
     img.addEventListener('error', () => img.remove(), { once: true });
     return img;
   }
-  return h('span', { class: 'chip-em', 'aria-hidden': 'true' }, v);
+  return h('span', { class: cls === 'sub-em' ? 'sub-em' : 'chip-em', 'aria-hidden': 'true' }, v);
 }
 
 function pic(urls, alt) {
@@ -396,6 +477,31 @@ function card(p) {
       waBtn(p, 'WhatsApp vasitəsilə soruş', true)));
   return el;
 }
+function subCatCard(parentName, sub) {
+  const count = regular().filter(p => itemCats(p).some(tok => {
+    const t = parseCatToken(tok);
+    return fold(t.parent) === fold(parentName) && fold(t.child) === fold(sub.name);
+  })).length;
+  const src = sub.image || getSubImage(parentName, sub.name);
+  const media = src
+    ? (isImgSrc(src)
+      ? (() => { const img = h('img', { src, alt: sub.name, loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' }); img.addEventListener('error', () => img.replaceWith(h('div', { class: 'ph' }, sub.name)), { once: true }); return img; })()
+      : h('span', { class: 'sub-em', 'aria-hidden': 'true' }, src))
+    : h('div', { class: 'ph' }, 'Şəkil yoxdur');
+
+  return h('article', {
+    class: 'subcard',
+    tabindex: '0',
+    role: 'button',
+    'aria-label': sub.name,
+    onclick: () => { activeSubCat = sub.name; catPage = 1; rebuild(); },
+    onkeydown: e => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); activeSubCat = sub.name; catPage = 1; rebuild(); } }
+  },
+    h('div', { class: 'imgwrap' }, media),
+    h('div', { class: 'body' },
+      h('h3', { class: 'title' }, sub.name),
+      h('div', { class: 'submeta' }, `${count} məhsul`)));
+}
 function adBanner(p) {
   const img = h('img', { src: p.images[0], alt: p.name, loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
   const a = h('a', { class: 'ad', 'aria-label': p.name, ...(p.link ? { href: p.link, target: '_blank', rel: 'noopener sponsored' } : {}) }, img);
@@ -403,57 +509,101 @@ function adBanner(p) {
   return a;
 }
 function renderChips() {
-  const box = $('#chips'), cats = allCats(), icons = ls.get(CFG.KEY_ICONS, {});
-  if (activeCat && !cats.some(c => fold(c) === fold(activeCat))) { activeCat = ''; catPage = 1; }
+  const box = $('#chips'), cats = parentCats(), icons = ls.get(CFG.KEY_ICONS, {});
+  if (activeCat && !cats.some(c => fold(c) === fold(activeCat))) { activeCat = ''; activeSubCat = ''; catPage = 1; }
   box.hidden = !cats.length;
   box.replaceChildren(...['', ...cats].map(c => {
-    const ic = c ? iconNode(getIconVal(c, icons)) : null;
+    const ic = c ? iconNode(getIconVal(c, icons), 'chip-ic') : null;
     return h('button', {
       class: 'chip' + (fold(c) === fold(activeCat) ? ' on' : ''),
       type: 'button',
-      onclick: () => { activeCat = c; catPage = 1; renderChips(); rebuild(); }
+      onclick: () => { activeCat = c; activeSubCat = ''; catPage = 1; renderChips(); rebuild(); }
     }, ic, c || 'Hamısı');
   }));
+}
+function renderCrumb() {
+  const el = $('#crumb');
+  if (!activeCat) { el.hidden = true; el.replaceChildren(); return; }
+  el.hidden = false;
+  const kids = [
+    h('button', { class: 'crumb-btn', type: 'button', onclick: () => { activeCat = ''; activeSubCat = ''; catPage = 1; renderChips(); rebuild(); } }, '← Hamısı')
+  ];
+  if (activeSubCat) {
+    kids.push(h('span', { class: 'crumb-sep' }, '/'));
+    kids.push(h('button', { class: 'crumb-btn', type: 'button', onclick: () => { activeSubCat = ''; catPage = 1; rebuild(); } }, `← ${activeCat}`));
+    kids.push(h('span', { class: 'crumb-sep' }, '/'));
+    kids.push(h('span', {}, activeSubCat));
+  } else {
+    kids.push(h('span', { class: 'crumb-sep' }, '/'));
+    kids.push(h('span', {}, activeCat));
+  }
+  el.replaceChildren(...kids);
 }
 function hideMoreAndPager() {
   $('#more').hidden = true;
   $('#pager').hidden = true;
   $('#pager').replaceChildren();
 }
+function matchesProductFilter(p, q) {
+  const toks = itemCats(p);
+  if (activeCat) {
+    const matchMain = toks.some(raw => {
+      const t = parseCatToken(raw);
+      if (activeSubCat) {
+        return fold(t.parent) === fold(activeCat) && fold(t.child) === fold(activeSubCat);
+      }
+      return fold(t.parent) === fold(activeCat) || fold(raw) === fold(activeCat);
+    });
+    if (!matchMain) return false;
+  }
+  if (q) {
+    const hay = fold(`${p.name} ${p.desc} ${p.sku} ${toks.join(' ')}`);
+    if (!hay.includes(q)) return false;
+  }
+  return true;
+}
 function rebuild() {
-  const rawQ = $('#q').value.trim();
-  const q = fold(rawQ);
+  const q = fold($('#q').value.trim());
   const isSearching = q.length > 0;
   $('#searchBox').classList.toggle('has', !!$('#q').value);
+  renderCrumb();
 
   const s = $('#sort').value;
+  const view = $('#view');
 
-  // Kategori içi görünüm
+  // Ana kategori seçildi ama alt kategori seçilmedi ve arama yapılmıyor -> Alt kategori kartlarını göster
+  if (activeCat && !activeSubCat && !isSearching) {
+    hideMoreAndPager();
+    const subs = childCatsOf(activeCat);
+    view.replaceChildren();
+    if (!subs.length) {
+      view.append(h('div', { class: 'state' }, h('h2', {}, 'Alt kateqoriya yoxdur'), h('p', {}, 'Admin paneldən bu ana kateqoriyaya alt kateqoriya əlavə edin.')));
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    subs.forEach(sub => frag.append(subCatCard(activeCat, sub)));
+    view.append(frag);
+    return;
+  }
+
+  // Kategori içi (alt kategori seçili veya arama aktif)
   if (activeCat) {
     $('#more').hidden = true;
-    let list = regular().filter(p => {
-      const cats = itemCats(p);
-      return cats.some(c => fold(c) === fold(activeCat)) &&
-        (!isSearching || fold(`${p.name} ${p.desc} ${p.sku} ${cats.join(' ')}`).includes(q));
-    });
-
+    let list = regular().filter(p => matchesProductFilter(p, q));
     if (s === 'price-asc') list.sort((a, b) => a.price - b.price);
     else if (s === 'price-desc') list.sort((a, b) => b.price - a.price);
     else if (s === 'name-asc') list.sort((a, b) => a.name.localeCompare(b.name, 'az'));
     else list.sort((a, b) => (b.row - a.row) || (b.order - a.order));
 
-    const view = $('#view');
     view.replaceChildren();
     if (!list.length) {
-      view.append(h('div', { class: 'state' }, h('h2', {}, 'Məhsul tapılmadı'), h('p', {}, isSearching ? 'Axtarışa uyğun məhsul yoxdur.' : 'Bu kateqoriyada hələ məhsul yoxdur.')));
+      view.append(h('div', { class: 'state' }, h('h2', {}, 'Məhsul tapılmadı'), h('p', {}, 'Bu bölmədə hələ məhsul yoxdur.')));
       hideMoreAndPager();
       return;
     }
-
     const totalPages = Math.max(1, Math.ceil(list.length / CFG.PAGE));
     if (catPage > totalPages) catPage = 1;
     entries = list.slice((catPage - 1) * CFG.PAGE, catPage * CFG.PAGE);
-
     const frag = document.createDocumentFragment();
     entries.forEach(p => frag.append(card(p)));
     view.append(frag);
@@ -461,20 +611,18 @@ function rebuild() {
     return;
   }
 
-  // Ana sayfa ("Hamısı") görünümü
+  // Ana sayfa ("Hamısı")
   $('#pager').hidden = true;
   $('#pager').replaceChildren();
 
   if (isSearching) {
-    // Arama yapıldığında reklam banner'ları kesinlikle gösterilmez
-    let list = regular().filter(p => fold(`${p.name} ${p.desc} ${p.sku} ${itemCats(p).join(' ')}`).includes(q));
+    let list = regular().filter(p => matchesProductFilter(p, q));
     if (s === 'price-asc') list.sort((a, b) => a.price - b.price);
     else if (s === 'price-desc') list.sort((a, b) => b.price - a.price);
     else if (s === 'name-asc') list.sort((a, b) => a.name.localeCompare(b.name, 'az'));
     else list.sort((a, b) => (a.row - b.row) || (a.order - b.order));
     entries = list;
   } else if (s === 'default') {
-    // Paylaşım sırasına göre (reklam da ürün de eklendiği sıraya göre)
     entries = products
       .filter(p => !p.ad || !!p.images[0])
       .sort((a, b) => (a.row - b.row) || (a.order - b.order));
@@ -558,7 +706,7 @@ function openFromLink() {
 }
 
 const cacheSet = items => ls.set(CFG.KEY_CACHE, { t: Date.now(), items });
-function setProducts(items) { products = items; renderChips(); rebuild(); }
+function setProducts(items) { products = items; saveTree(getTree()); renderChips(); rebuild(); }
 async function load(force = false) {
   const c = ls.get(CFG.KEY_CACHE, null), ok = c && Array.isArray(c.items) && c.items.length;
   if (ok && !force) { setProducts(c.items); openFromLink(); if (Date.now() - c.t < CFG.TTL) return; }
@@ -618,26 +766,39 @@ function csvExport() {
 
 function renderAdmin() {
   const adm = $('#adm'), list = tab === 'a' ? products.filter(p => p.ad) : tab === 'p' ? regular() : [];
-  const icons = ls.get(CFG.KEY_ICONS, {});
   const body = h('div', { class: 'abody' });
   body.append(live() ? h('div', { class: 'note ok' }, 'Dəyişikliklər Google Sheets-ə yazılır (Apps Script).')
     : h('div', { class: 'note' }, 'Apps Script Web App ünvanı (CFG.WEB_APP_URL) təyin edilməyib.'));
   if (tab === 'c') {
-    const cats = allCats();
-    body.append(h('button', { class: 'btn pri', type: 'button', onclick: addCategory }, '+ Yeni kateqoriya'));
-    if (!cats.length) body.append(h('div', { class: 'note' }, 'Hələ kateqoriya yoxdur.'));
-    cats.forEach(c => {
-      const n = regular().filter(p => itemCats(p).some(x => fold(x) === fold(c))).length;
-      const icVal = getIconVal(c, icons);
-      body.append(h('div', { class: 'arow' },
-        h('div', { style: 'font-size:20px;width:34px;display:grid;place-items:center' }, iconNode(icVal) || '—'),
-        h('div', { class: 'tx' }, h('b', {}, c), h('span', {}, `${n} məhsul`)),
-        h('div', { class: 'acts' },
-          h('button', { class: 'btn ghost sm', type: 'button', onclick: () => editCatIcon(c) }, 'İkon'),
-          h('button', { class: 'btn ghost sm', type: 'button', onclick: () => renameCategory(c) }, 'Adını dəyiş'),
-          h('button', { class: 'btn del sm', type: 'button', onclick: () => deleteCategory(c) }, 'Sil'))));
+    const tree = getTree();
+    body.append(h('div', { style: 'display:flex;gap:8px;flex-wrap:wrap' },
+      h('button', { class: 'btn pri sm', type: 'button', onclick: () => openCatDlg('parent') }, '+ Ana kateqoriya'),
+      h('button', { class: 'btn ghost sm', type: 'button', onclick: () => openCatDlg('child') }, '+ Alt kateqoriya')));
+    if (!tree.parents.length) body.append(h('div', { class: 'note' }, 'Hələ ana kateqoriya yoxdur.'));
+    tree.parents.slice().sort((a, b) => a.name.localeCompare(b.name, 'az')).forEach(parent => {
+      const subs = tree.children.filter(c => fold(c.parent) === fold(parent.name)).sort((a, b) => a.name.localeCompare(b.name, 'az'));
+      const grp = h('div', { class: 'cat-group' },
+        h('div', { class: 'arow', style: 'border:0;padding:0' },
+          h('div', { class: 'th' }, iconNode(parent.icon, 'chip-ic') || iconNode(parent.icon, 'chip-em') || '—'),
+          h('div', { class: 'tx' }, h('b', {}, parent.name), h('span', {}, `Ana kateqoriya · ${subs.length} alt kateqoriya`)),
+          h('div', { class: 'acts' },
+            h('button', { class: 'btn ghost sm', type: 'button', onclick: () => openCatDlg('child', null, parent.name) }, '+ Alt'),
+            h('button', { class: 'btn ghost sm', type: 'button', onclick: () => openCatDlg('parent', parent) }, 'Redaktə'),
+            h('button', { class: 'btn del sm', type: 'button', onclick: () => deleteParentCat(parent.name) }, 'Sil'))));
+      if (subs.length) {
+        const subBox = h('div', { class: 'cat-subs' });
+        subs.forEach(sub => {
+          subBox.append(h('div', { class: 'arow' },
+            h('div', { class: 'th' }, iconNode(sub.image, 'chip-ic') || iconNode(sub.image, 'sub-em') || '—'),
+            h('div', { class: 'tx' }, h('b', {}, sub.name), h('span', {}, `Alt kateqoriya (${parent.name})`)),
+            h('div', { class: 'acts' },
+              h('button', { class: 'btn ghost sm', type: 'button', onclick: () => openCatDlg('child', sub, parent.name) }, 'Redaktə'),
+              h('button', { class: 'btn del sm', type: 'button', onclick: () => deleteChildCat(parent.name, sub.name) }, 'Sil'))));
+        });
+        grp.append(subBox);
+      }
+      body.append(grp);
     });
-    body.append(h('div', { class: 'note' }, `"${CFG.AD_CAT}" adı reklamlar üçün ayrılıb və müştərilərə görünmür. Boş kateqoriyalar da ana səhifədə görünür; ikonlar bu brauzerdə saxlanılır.`));
   } else {
     body.append(h('button', { class: 'btn pri', type: 'button', onclick: () => openForm(tab, null) }, tab === 'a' ? '+ Yeni reklam' : '+ Yeni məhsul'));
     if (!list.length) body.append(h('div', { class: 'note' }, tab === 'a' ? 'Hələ reklam yoxdur.' : 'Hələ məhsul yoxdur.'));
@@ -657,50 +818,185 @@ function renderAdmin() {
     h('div', { class: 'tabs' }, tb('p', 'Məhsullar'), tb('a', 'Reklamlar'), tb('c', 'Kateqoriyalar')), body);
 }
 
+function openCatDlg(kind, item = null, defaultParent = '') {
+  const isChild = kind === 'child';
+  const tree = getTree();
+  const parentSel = h('select', {});
+  tree.parents.forEach(p => parentSel.append(h('option', { value: p.name }, p.name)));
+  if (defaultParent) parentSel.value = defaultParent;
+  if (item?.parent) parentSel.value = item.parent;
+
+  const nameInp = h('input', { type: 'text', required: '', '.value': item?.name || '' });
+  const mediaInp = h('input', {
+    type: 'text',
+    placeholder: isChild ? 'https://... şəkil linki və ya emoji' : 'Emoji, https:// və ya data:image/ ikon',
+    '.value': isChild ? (item?.image || '') : (item?.icon || '')
+  });
+  const err = h('div', { class: 'err', role: 'alert' });
+
+  const form = h('form', { onsubmit: async e => {
+    e.preventDefault(); err.textContent = '';
+    const name = nameInp.value.trim();
+    const media = mediaInp.value.trim();
+    if (!name) return (err.textContent = 'Ad boş ola bilməz.');
+    if (isAdCat(name)) return (err.textContent = `"${CFG.AD_CAT}" adı ayrılıb.`);
+
+    if (!isChild) {
+      const oldName = item?.name || '';
+      if (!oldName && tree.parents.some(p => fold(p.name) === fold(name))) return (err.textContent = 'Bu ana kateqoriya artıq var.');
+      if (oldName) {
+        if (live() && fold(oldName) !== fold(name)) { try { await api('renameCategory', { from: oldName, to: name }); } catch (ex) { return (err.textContent = ex.message); } }
+        const pObj = tree.parents.find(p => fold(p.name) === fold(oldName));
+        if (pObj) { pObj.name = name; pObj.icon = media; }
+        tree.children.forEach(c => { if (fold(c.parent) === fold(oldName)) c.parent = name; });
+        products.forEach(p => {
+          const next = itemCats(p).map(tok => {
+            const t = parseCatToken(tok);
+            if (fold(t.parent) === fold(oldName)) return t.child ? `${name} > ${t.child}` : name;
+            return tok;
+          });
+          p.catList = next; p.cat = next.join(', ');
+        });
+      } else {
+        tree.parents.push({ name, icon: media });
+      }
+      saveTree(tree); closeDlg(); persist(); toast('Yadda saxlanıldı');
+    } else {
+      const parentName = parentSel.value;
+      if (!parentName) return (err.textContent = 'Əvvəlcə ana kateqoriya seçin.');
+      const oldName = item?.name || '';
+      const oldParent = item?.parent || parentName;
+      if (oldName) {
+        const cObj = tree.children.find(c => fold(c.name) === fold(oldName) && fold(c.parent) === fold(oldParent));
+        if (cObj) { cObj.name = name; cObj.parent = parentName; cObj.image = media; }
+        products.forEach(p => {
+          const next = itemCats(p).map(tok => {
+            const t = parseCatToken(tok);
+            if (fold(t.parent) === fold(oldParent) && fold(t.child) === fold(oldName)) return `${parentName} > ${name}`;
+            return tok;
+          });
+          p.catList = next; p.cat = next.join(', ');
+        });
+      } else {
+        if (tree.children.some(c => fold(c.parent) === fold(parentName) && fold(c.name) === fold(name))) {
+          return (err.textContent = 'Bu alt kateqoriya artıq var.');
+        }
+        tree.children.push({ name, parent: parentName, image: media });
+      }
+      saveTree(tree); closeDlg(); persist(); toast('Yadda saxlanıldı');
+    }
+  } });
+
+  form.append(h('h3', {}, item ? 'Redaktə et' : (isChild ? 'Yeni alt kateqoriya' : 'Yeni ana kateqoriya')));
+  if (isChild) form.append(h('label', {}, 'Aid olduğu ana kateqoriya'), parentSel);
+  form.append(h('label', {}, 'Ad'), nameInp);
+  form.append(h('label', {}, isChild ? 'Alt kateqoriya şəkli (URL / SVG / Emoji)' : 'İkon (Emoji / URL / SVG)'), mediaInp);
+  form.append(err, h('div', { class: 'btns' }, h('button', { class: 'btn ghost', type: 'button', onclick: closeDlg }, 'Ləğv et'), h('button', { class: 'btn pri', type: 'submit' }, 'Yadda saxla')));
+  showDlg(form); nameInp.focus();
+}
+
+async function deleteParentCat(parentName) {
+  if (!confirm(`"${parentName}" ana kateqoriyası və alt kateqoriyaları silinsin?`)) return;
+  try {
+    if (live()) await api('renameCategory', { from: parentName, to: '' });
+    const tree = getTree();
+    tree.parents = tree.parents.filter(p => fold(p.name) !== fold(parentName));
+    tree.children = tree.children.filter(c => fold(c.parent) !== fold(parentName));
+    saveTree(tree);
+    products.forEach(p => {
+      const next = itemCats(p).filter(tok => fold(parseCatToken(tok).parent) !== fold(parentName));
+      p.catList = next; p.cat = next.join(', ');
+    });
+    persist(); toast('Silindi');
+  } catch (e) { toast(e.message); }
+}
+function deleteChildCat(parentName, childName) {
+  if (!confirm(`"${childName}" alt kateqoriyası silinsin?`)) return;
+  const tree = getTree();
+  tree.children = tree.children.filter(c => !(fold(c.parent) === fold(parentName) && fold(c.name) === fold(childName)));
+  saveTree(tree);
+  products.forEach(p => {
+    const next = itemCats(p).filter(tok => {
+      const t = parseCatToken(tok);
+      return !(fold(t.parent) === fold(parentName) && fold(t.child) === fold(childName));
+    });
+    p.catList = next; p.cat = next.join(', ');
+  });
+  persist(); toast('Silindi');
+}
+
 function openForm(kind, item) {
   const ad = kind === 'a';
-  const cats = allCats();
+  const tree = getTree();
   const name = h('input', { type: 'text', required: '', maxlength: '200', '.value': item?.name || '' });
   const price = h('input', { type: 'number', min: '0', step: '0.01', '.value': item ? item.price : '' });
   const desc = h('textarea', { rows: '4', '.value': item?.desc || '' });
   const imgs = h('textarea', { rows: '3', placeholder: 'https://...  (hər sətirdə bir link)', '.value': (item?.images || []).join('\n') });
   const link = h('input', { type: 'url', placeholder: 'https://...', '.value': item?.link || '' });
 
-  const catBox = h('div', { style: 'max-height:160px;overflow-y:auto;border:1px solid var(--line);border-radius:10px;padding:10px;display:flex;flex-direction:column;gap:8px;background:var(--bg)' });
-  const itemCatSet = new Set((item ? itemCats(item) : []).map(fold));
+  const treeBox = h('div', { class: 'tree-box' });
+  const itemTokens = item ? itemCats(item) : [];
+  const selectedParents = new Set(itemTokens.map(t => fold(parseCatToken(t).parent)));
+  const selectedPairs = new Set(itemTokens.map(t => {
+    const x = parseCatToken(t);
+    return x.child ? `${fold(x.parent)}>${fold(x.child)}` : '';
+  }).filter(Boolean));
 
-  cats.forEach(c => {
-    const chk = h('input', { type: 'checkbox' });
-    chk.dataset.cat = c;
-    chk.checked = itemCatSet.has(fold(c));
-    catBox.append(h('label', { style: 'margin:0;font-weight:500;display:flex;align-items:center;gap:8px;cursor:pointer' }, chk, c));
+  tree.parents.slice().sort((a, b) => a.name.localeCompare(b.name, 'az')).forEach(parent => {
+    const pChk = h('input', { type: 'checkbox' });
+    pChk.dataset.parent = parent.name;
+    pChk.checked = selectedParents.has(fold(parent.name));
+
+    const childWrap = h('div', { class: 'tree-children' });
+    const subs = tree.children.filter(c => fold(c.parent) === fold(parent.name)).sort((a, b) => a.name.localeCompare(b.name, 'az'));
+    subs.forEach(sub => {
+      const cChk = h('input', { type: 'checkbox' });
+      cChk.dataset.parent = parent.name;
+      cChk.dataset.child = sub.name;
+      cChk.checked = selectedPairs.has(`${fold(parent.name)}>${fold(sub.name)}`);
+      cChk.addEventListener('change', () => { if (cChk.checked) pChk.checked = true; });
+      childWrap.append(h('label', { style: 'margin:0;font-weight:500;display:flex;align-items:center;gap:8px;cursor:pointer' }, cChk, sub.name));
+    });
+
+    const pRow = h('div', { class: 'tree-parent' },
+      h('label', { style: 'margin:0;font-weight:700;display:flex;align-items:center;gap:8px;cursor:pointer' }, pChk, parent.name));
+    if (subs.length) pRow.append(childWrap);
+    treeBox.append(pRow);
   });
 
-  const nc = h('input', { type: 'text', placeholder: 'Əlavə yeni kateqoriya adı (ixtiyari)', style: 'margin-top:8px' });
   const err = h('div', { class: 'err', role: 'alert' });
   const save = h('button', { class: 'btn pri', type: 'submit' }, 'Yadda saxla');
 
   const form = h('form', { onsubmit: async e => {
     e.preventDefault(); err.textContent = '';
     const images = parseImages(imgs.value.replace(/\n/g, ' '));
-    const selected = [];
+    const tokens = [];
     const seen = new Set();
-    catBox.querySelectorAll('input[type="checkbox"]:checked').forEach(x => {
-      const c = x.dataset.cat;
-      if (c && !seen.has(fold(c))) { seen.add(fold(c)); selected.push(c); }
-    });
-    const extra = nc.value.trim();
-    if (extra) {
-      if (isAdCat(extra)) return (err.textContent = `"${CFG.AD_CAT}" adı reklamlar üçün ayrılıb.`);
-      if (!seen.has(fold(extra))) { seen.add(fold(extra)); selected.push(extra); }
-    }
 
-    const cat = ad ? CFG.AD_CAT : selected.join(', ');
+    treeBox.querySelectorAll('input[type="checkbox"][data-parent]:not([data-child]):checked').forEach(pChk => {
+      const pName = pChk.dataset.parent;
+      const checkedSubs = Array.from(treeBox.querySelectorAll(`input[type="checkbox"][data-child]:checked`)).filter(c => fold(c.dataset.parent) === fold(pName));
+      if (checkedSubs.length) {
+        checkedSubs.forEach(c => {
+          const tok = `${pName} > ${c.dataset.child}`;
+          if (!seen.has(fold(tok))) { seen.add(fold(tok)); tokens.push(tok); }
+        });
+      } else if (!seen.has(fold(pName))) {
+        seen.add(fold(pName)); tokens.push(pName);
+      }
+    });
+    // Eğer alt kategori seçilip ana checkbox unutulduysa da al
+    treeBox.querySelectorAll('input[type="checkbox"][data-child]:checked').forEach(cChk => {
+      const tok = `${cChk.dataset.parent} > ${cChk.dataset.child}`;
+      if (!seen.has(fold(tok))) { seen.add(fold(tok)); tokens.push(tok); }
+    });
+
+    const cat = ad ? CFG.AD_CAT : tokens.join(', ');
     if (ad && !images.length) return (err.textContent = 'Banner şəkli linki lazımdır.');
     if (ad && !isUrl(link.value.trim())) return (err.textContent = 'Yönləndirmə linki http(s):// ilə başlamalıdır.');
     if (!ad && imgs.value.trim() && !images.length) return (err.textContent = 'Şəkil linki http(s):// ilə başlamalıdır.');
 
-    const d = { name: name.value.trim(), price: ad ? 0 : Math.max(0, num(price.value)), desc: ad ? '' : desc.value.trim(), images, cat, catList: ad ? [CFG.AD_CAT] : selected, link: ad ? link.value.trim() : '' };
+    const d = { name: name.value.trim(), price: ad ? 0 : Math.max(0, num(price.value)), desc: ad ? '' : desc.value.trim(), images, cat, catList: ad ? [CFG.AD_CAT] : tokens, link: ad ? link.value.trim() : '' };
     save.disabled = true; save.textContent = 'Saxlanılır…';
     try {
       let res = {};
@@ -708,10 +1004,6 @@ function openForm(kind, item) {
       if (item) Object.assign(item, d, { ad: isAdCat(d.cat) || d.catList.some(isAdCat) });
       else products.push({ ...d, ad, order: products.length, row: res.row || Math.max(1, ...products.map(p => p.row)) + 1 });
       assignSkus(products);
-      if (!ad && selected.length) {
-        const rem = ls.get(CFG.KEY_XCATS, []).filter(x => !selected.some(s => fold(s) === fold(x)));
-        ls.set(CFG.KEY_XCATS, rem);
-      }
       closeDlg(); persist(); toast(live() ? 'Yadda saxlanıldı' : 'Müvəqqəti yadda saxlanıldı');
     } catch (ex) { err.textContent = ex.message; save.disabled = false; save.textContent = 'Yadda saxla'; }
   } });
@@ -720,7 +1012,7 @@ function openForm(kind, item) {
   form.append(h('label', {}, ad ? 'Reklam adı (daxili)' : 'Ad'), name);
   if (!ad) {
     form.append(h('label', {}, 'Qiymət (₾)'), price);
-    form.append(h('label', {}, 'Kateqoriyalar (birdən çox seçə bilərsiniz)'), catBox, nc);
+    form.append(h('label', {}, 'Ana və alt kateqoriyalar (birdən çox seçə bilərsiniz)'), treeBox);
     form.append(h('label', {}, 'Açıqlama'), desc);
   }
   form.append(h('label', {}, ad ? 'Banner şəkli linki' : 'Şəkil linkləri'), imgs);
@@ -738,47 +1030,6 @@ async function delItem(p) {
     products = products.filter(x => x !== p); products.forEach(x => { if (x.row > p.row) x.row--; });
     assignSkus(products); persist(); toast('Silindi');
   } catch (e) { toast(e.message); }
-}
-async function bulkCat(from, to) {
-  if (live()) await api('renameCategory', { from, to });
-  products.forEach(p => {
-    const next = itemCats(p).map(x => fold(x) === fold(from) ? to : x).filter(Boolean);
-    p.catList = next;
-    p.cat = next.join(', ');
-  });
-  const icons = ls.get(CFG.KEY_ICONS, {});
-  const oldIc = getIconVal(from, icons);
-  Object.keys(icons).forEach(k => { if (fold(k) === fold(from)) delete icons[k]; });
-  if (to && oldIc) icons[to] = oldIc;
-  ls.set(CFG.KEY_ICONS, icons);
-  ls.set(CFG.KEY_XCATS, ls.get(CFG.KEY_XCATS, []).filter(c => fold(c) !== fold(from)));
-  persist();
-}
-function addCategory() {
-  const n = (prompt('Yeni kateqoriyanın adı:') || '').trim(); if (!n) return;
-  if (isAdCat(n)) return toast(`"${CFG.AD_CAT}" adı ayrılıb.`);
-  if (allCats().some(c => fold(c) === fold(n))) return toast('Bu kateqoriya artıq var.');
-  ls.set(CFG.KEY_XCATS, [...ls.get(CFG.KEY_XCATS, []), n]); renderChips(); renderAdmin(); toast('Əlavə olundu.');
-}
-async function renameCategory(c) {
-  const n = (prompt('Yeni ad:', c) || '').trim(); if (!n || n === c) return;
-  if (isAdCat(n)) return toast(`"${CFG.AD_CAT}" adı ayrılıb.`);
-  try { await bulkCat(c, n); toast('Dəyişdirildi'); } catch (e) { toast(e.message); }
-}
-async function deleteCategory(c) {
-  if (!confirm(`"${c}" kateqoriyası silinsin? Məhsullar silinmir.`)) return;
-  try { await bulkCat(c, ''); toast('Silindi'); } catch (e) { toast(e.message); }
-}
-function editCatIcon(c) {
-  const icons = ls.get(CFG.KEY_ICONS, {});
-  const cur = getIconVal(c, icons);
-  const n = (prompt(`"${c}" kateqoriyası üçün ikon (Emoji, https:// və ya data:image/ link, boş buraxsanız silinər):`, cur) ?? '').trim();
-  Object.keys(icons).forEach(k => { if (fold(k) === fold(c)) delete icons[k]; });
-  if (n) icons[c] = n;
-  ls.set(CFG.KEY_ICONS, icons);
-  renderChips();
-  renderAdmin();
-  toast(n ? 'İkon yadda saxlanıldı' : 'İkon silindi');
 }
 
 let qT;
