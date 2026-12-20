@@ -53,7 +53,6 @@ main{max-width:1080px;margin:0 auto;padding:12px 14px 44px}
 .title.long{font-size:.8rem}.title.xlong{font-size:.73rem}
 .price{font-size:1.05rem;font-weight:800;color:var(--price);white-space:nowrap}
 
-/* full-width ad banner: same height as a product card in the current column layout */
 .ad{grid-column:1/-1;display:block;border-radius:var(--r-card);overflow:hidden;border:1px solid var(--line);background:var(--bg);height:calc((var(--W) - 38px)/2 + var(--ph))}
 @media(min-width:680px){.ad{height:calc((var(--W) - 56px)/3 + var(--ph))}}
 @media(min-width:980px){.ad{height:calc((var(--W) - 70px)/4 + var(--ph))}}
@@ -101,7 +100,6 @@ main{max-width:1080px;margin:0 auto;padding:12px 14px 44px}
 .lb-stage{width:100%;height:100%;display:grid;place-items:center;overflow:auto;touch-action:pinch-zoom}
 .lb-stage img{max-width:96vw;max-height:88vh;object-fit:contain;border-radius:10px}
 
-/* admin */
 .adm{position:fixed;inset:0;z-index:70;background:var(--bg);display:none;flex-direction:column}
 .adm.on{display:flex}
 .ahead{background:var(--surface);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
@@ -450,7 +448,7 @@ function renderAdmin() {
   const adm = $('#adm'), list = tab === 'a' ? products.filter(p => p.ad) : tab === 'p' ? regular() : [];
   const body = h('div', { class: 'abody' });
   body.append(live() ? h('div', { class: 'note ok' }, 'Dəyişikliklər Google Sheets-ə yazılır (Apps Script).')
-    : h('div', { class: 'note' }, 'Apps Script Web App ünvanı (CFG.WEB_APP_URL) təyin edilməyib. Dəyişikliklər yalnız bu səhifədə müvəqqəti görünür və yenilənəndə itir. "CSV ixrac" ilə cədvələ yükləyə bilərsiniz.'));
+    : h('div', { class: 'note' }, 'Apps Script Web App ünvanı (CFG.WEB_APP_URL) təyin edilməyib.'));
   if (tab === 'c') {
     const cats = allCats();
     body.append(h('button', { class: 'btn pri', type: 'button', onclick: addCategory }, '+ Yeni kateqoriya'));
@@ -482,20 +480,21 @@ function renderAdmin() {
 }
 
 function openForm(kind, item) {
-  const ad = kind === 'a', cats = allCats();
+  const ad = kind === 'a';
+  const cats = allCats();
   const name = h('input', { type: 'text', required: '', maxlength: '200', '.value': item?.name || '' });
   const price = h('input', { type: 'number', min: '0', step: '0.01', '.value': item ? item.price : '' });
   const desc = h('textarea', { rows: '4', '.value': item?.desc || '' });
   const imgs = h('textarea', { rows: '3', placeholder: 'https://res.cloudinary.com/...  (hər sətirdə bir link)', '.value': (item?.images || []).join('\n') });
   const link = h('input', { type: 'url', placeholder: 'https://...', '.value': item?.link || '' });
 
-  const sel = h('select', {},
-    h('option', { value: '' }, '— Kateqoriyasız —'),
-    ...cats.map(c => h('option', { value: c }, c)),
-    h('option', { value: '__new' }, '+ Yeni kateqoriya…')
-  );
-  const currentCat = String(item?.cat || '').trim();
+  const sel = document.createElement('select');
+  sel.append(new Option('— Kateqoriyasız —', ''));
+  cats.forEach(c => sel.append(new Option(c, c)));
+  sel.append(new Option('+ Yeni kateqoriya…', '__new'));
+
   const nc = h('input', { type: 'text', placeholder: 'Yeni kateqoriya adı', style: 'display:none;margin-top:6px' });
+  const currentCat = String(item?.cat || '').trim();
   if (currentCat && cats.includes(currentCat)) {
     sel.value = currentCat;
   } else if (currentCat && !ad) {
@@ -512,7 +511,6 @@ function openForm(kind, item) {
 
   const err = h('div', { class: 'err', role: 'alert' });
   const save = h('button', { class: 'btn pri', type: 'submit' }, 'Yadda saxla');
-  const F = (l, el, hide) => hide ? null : [h('label', {}, l), el];
   const form = h('form', { onsubmit: async e => {
     e.preventDefault(); err.textContent = '';
     const images = parseImages(imgs.value.replace(/\n/g, ' '));
@@ -530,14 +528,23 @@ function openForm(kind, item) {
       else products.push({ ...d, ad, order: products.length, row: res.row || Math.max(1, ...products.map(p => p.row)) + 1 });
       assignSkus(products);
       if (!ad && d.cat) ls.set(CFG.KEY_XCATS, ls.get(CFG.KEY_XCATS, []).filter(c => c !== d.cat));
-      closeDlg(); persist(); toast(live() ? 'Yadda saxlanıldı' : 'Müvəqqəti yadda saxlanıldı (cədvələ yazılmadı)');
+      closeDlg(); persist(); toast(live() ? 'Yadda saxlanıldı' : 'Müvəqqəti yadda saxlanıldı');
     } catch (ex) { err.textContent = ex.message; save.disabled = false; save.textContent = 'Yadda saxla'; }
-  } },
-    h('h3', {}, (item ? 'Redaktə: ' : 'Yeni ') + (ad ? 'reklam' : 'məhsul')),
-    F(ad ? 'Reklam adı (daxili)' : 'Ad', name), F('Qiymət (₾)', price, ad), F('Kateqoriya', [sel, nc], ad), F('Açıqlama', desc, ad),
-    F(ad ? 'Banner şəkli linki' : 'Şəkil linkləri', imgs), F('Yönləndirmə linki', link, !ad),
-    err, h('div', { class: 'btns' }, h('button', { class: 'btn ghost', type: 'button', onclick: closeDlg }, 'Ləğv et'), save));
-  showDlg(form); name.focus();
+  } });
+
+  form.append(h('h3', {}, (item ? 'Redaktə: ' : 'Yeni ') + (ad ? 'reklam' : 'məhsul')));
+  form.append(h('label', {}, ad ? 'Reklam adı (daxili)' : 'Ad'), name);
+  if (!ad) {
+    form.append(h('label', {}, 'Qiymət (₾)'), price);
+    form.append(h('label', {}, 'Kateqoriya'), sel, nc);
+    form.append(h('label', {}, 'Açıqlama'), desc);
+  }
+  form.append(h('label', {}, ad ? 'Banner şəkli linki' : 'Şəkil linkləri'), imgs);
+  if (ad) form.append(h('label', {}, 'Yönləndirmə linki'), link);
+  form.append(err, h('div', { class: 'btns' }, h('button', { class: 'btn ghost', type: 'button', onclick: closeDlg }, 'Ləğv et'), save));
+
+  showDlg(form);
+  name.focus();
 }
 
 async function delItem(p) {
