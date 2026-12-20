@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Trendabi</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d32f2f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f4f5f7;--surface:#fff;--ink:#14171c;--muted:#5c6573;--line:#e2e6ec;
+  --accent:#d32f2f;--accent-ink:#fff;--price:#15803d;--bad:#b91c1c;
+  --r-card:16px;--r-ctl:12px;--W:min(100vw,1080px);--ph:136px;
+  --font:'Plus Jakarta Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{max-width:100%;overflow-x:hidden}
+body{font-family:var(--font);background:var(--bg);color:var(--ink);line-height:1.45;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+body.lock{overflow:hidden}
+button,a,select{font:inherit;color:inherit;border:0;background:none;text-decoration:none}
+button,select{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,.card:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 0 0}
+.bar{max-width:1080px;margin:0 auto;padding:0 14px 10px;display:flex;align-items:center;gap:10px;min-width:0}
+.brand{font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:var(--accent);white-space:nowrap;flex-shrink:0}
+.search{flex:1;position:relative;min-width:0}
+.search input{width:100%;height:42px;border-radius:var(--r-ctl);border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;padding:0 36px 0 38px}
+.search svg{position:absolute;left:11px;top:12px;width:18px;height:18px;color:var(--muted);pointer-events:none}
+.qx{position:absolute;right:4px;top:4px;width:34px;height:34px;border-radius:8px;color:var(--muted);font-size:20px;display:none;align-items:center;justify-content:center}
+.search.has .qx{display:flex}
+.chips{max-width:1080px;margin:0 auto;display:flex;gap:8px;overflow-x:auto;padding:0 14px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips[hidden]{display:none}
+.chip{flex:none;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:.82rem;white-space:nowrap}
+.chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+
+main{max-width:1080px;margin:0 auto;padding:12px 14px 44px}
+.meta{display:flex;justify-content:flex-end;margin-bottom:12px}
+.sort{height:38px;border-radius:var(--r-ctl);border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:.82rem;padding:0 10px;max-width:210px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(min-width:680px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+@media(min-width:980px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;min-width:0;height:100%}
+.imgwrap{aspect-ratio:1/1;background:var(--bg);overflow:hidden;flex-shrink:0}
+.imgwrap img,.ph{width:100%;height:100%;object-fit:cover;display:block}
+.ph{display:grid;place-items:center;color:var(--muted);font-size:.8rem;padding:12px;text-align:center}
+.body{padding:11px;display:flex;flex-direction:column;gap:7px;flex:1;min-width:0;justify-content:space-between}
+.title{font-weight:700;line-height:1.25;height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-size:.9rem}
+.title.long{font-size:.8rem}.title.xlong{font-size:.73rem}
+.price{font-size:1.05rem;font-weight:800;color:var(--price);white-space:nowrap}
+
+/* full-width ad banner: same height as a product card in the current column layout */
+.ad{grid-column:1/-1;display:block;border-radius:var(--r-card);overflow:hidden;border:1px solid var(--line);background:var(--bg);height:calc((var(--W) - 38px)/2 + var(--ph))}
+@media(min-width:680px){.ad{height:calc((var(--W) - 56px)/3 + var(--ph))}}
+@media(min-width:980px){.ad{height:calc((var(--W) - 70px)/4 + var(--ph))}}
+.ad img{width:100%;height:100%;object-fit:cover;display:block}
+
+.btn{height:42px;border-radius:var(--r-ctl);font-weight:700;font-size:.86rem;padding:0 14px;width:100%;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-align:center}
+.btn.wa,.btn.pri{background:var(--accent);color:var(--accent-ink)}
+.btn.ghost{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
+.btn.sm{height:34px;width:auto;font-size:.8rem;padding:0 12px}
+.btn.del{background:#fde8e8;color:var(--bad)}
+.btn:disabled{opacity:.6;cursor:wait}
+.more{display:block;margin:20px auto 0;width:auto;min-width:210px}
+.state{grid-column:1/-1;text-align:center;padding:54px 18px;color:var(--muted)}
+.state h2{color:var(--ink);font-size:1.08rem;margin-bottom:6px}
+.state .btn{width:auto;margin:14px auto 0}
+
+.scrim{position:fixed;inset:0;background:rgba(10,13,20,.58);z-index:40;opacity:0;pointer-events:none;transition:opacity .2s}
+.scrim.on{opacity:1;pointer-events:auto}
+.modal{position:fixed;z-index:41;left:0;right:0;bottom:0;max-height:90vh;background:var(--surface);border-radius:20px 20px 0 0;transform:translateY(105%);transition:transform .24s ease;display:flex;flex-direction:column;overflow:hidden}
+.modal.on{transform:none}
+@media(min-width:720px){
+  .modal{left:50%;right:auto;bottom:auto;top:50%;width:min(700px,92vw);max-height:88vh;border-radius:20px;transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
+  .modal.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
+}
+.mhead{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);font-weight:800}
+.close{width:36px;height:36px;border-radius:50%;font-size:22px;display:grid;place-items:center}
+.close:hover{background:var(--bg)}
+.mbody{overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:14px}
+.mpic{aspect-ratio:1/1;max-height:360px;width:100%;border-radius:14px;overflow:hidden;background:var(--bg);cursor:zoom-in;position:relative}
+.mpic img,.mpic .ph{width:100%;height:100%;object-fit:cover;display:block}
+.zoomhint{position:absolute;right:10px;bottom:10px;background:rgba(0,0,0,.62);color:#fff;font-size:.72rem;font-weight:600;padding:4px 9px;border-radius:999px;pointer-events:none}
+.minfo{display:flex;flex-direction:column;gap:8px;min-width:0}
+.sku{font-size:.78rem;font-weight:700;color:var(--muted)}
+.minfo h3{font-size:1.2rem;line-height:1.25;overflow-wrap:anywhere}
+.minfo .price{font-size:1.28rem;text-align:center;width:100%;padding:4px 0}
+.mdesc{color:var(--muted);font-size:.94rem;white-space:pre-line;overflow-wrap:anywhere}
+.thumbs{display:flex;gap:8px;overflow-x:auto;padding:4px 0}
+.thumb{width:60px;height:60px;border-radius:8px;overflow:hidden;border:2px solid transparent;cursor:pointer;flex-shrink:0}
+.thumb.active{border-color:var(--accent)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+
+.lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.92);display:none;flex-direction:column;align-items:center;justify-content:center;padding:14px}
+.lb.on{display:flex}
+.lb-close{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:2;width:48px;height:48px;background:transparent;color:#fff;font-size:40px;line-height:1;display:grid;place-items:center;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+.lb-stage{width:100%;height:100%;display:grid;place-items:center;overflow:auto;touch-action:pinch-zoom}
+.lb-stage img{max-width:96vw;max-height:88vh;object-fit:contain;border-radius:10px}
+
+/* admin */
+.adm{position:fixed;inset:0;z-index:70;background:var(--bg);display:none;flex-direction:column}
+.adm.on{display:flex}
+.ahead{background:var(--surface);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ahead h2{font-size:1.05rem;font-weight:800;margin-right:auto}
+.tabs{display:flex;gap:6px;padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--line)}
+.tabs .chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.abody{flex:1;overflow-y:auto;padding:14px;max-width:900px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.note{font-size:.82rem;padding:10px 12px;border-radius:var(--r-ctl);background:#fff4d6;color:#6b4a00}
+.note.ok{background:#e3f6ea;color:#14532d}
+.arow{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-ctl);padding:10px}
+.arow .th{width:52px;height:52px;border-radius:8px;overflow:hidden;background:var(--bg);flex:none}
+.arow .th img{width:100%;height:100%;object-fit:cover}
+.arow .tx{flex:1;min-width:0}
+.arow .tx b{display:block;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arow .tx span{font-size:.78rem;color:var(--muted)}
+.arow .acts{display:flex;gap:6px;flex:none}
+.dscrim{position:fixed;inset:0;background:rgba(10,13,20,.6);z-index:80;display:none}
+.dscrim.on{display:block}
+.dlg{position:fixed;z-index:81;left:50%;top:50%;transform:translate(-50%,-50%);width:min(520px,94vw);max-height:92vh;overflow:auto;background:var(--surface);border-radius:18px;padding:18px;display:none}
+.dlg.on{display:block}
+.dlg h3{font-size:1.1rem;margin-bottom:6px}
+.dlg label{display:block;font-weight:700;font-size:.82rem;margin:12px 0 4px}
+.dlg input,.dlg textarea,.dlg select{width:100%;border:1px solid var(--line);border-radius:10px;padding:10px;font:inherit;font-size:16px;background:var(--bg);color:var(--ink)}
+.dlg .err{color:var(--bad);font-size:.85rem;margin-top:10px;min-height:1.2em}
+.dlg .btns{display:flex;gap:8px;margin-top:14px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;z-index:99;background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:999px;font-size:.88rem;font-weight:600;transition:.25s;pointer-events:none;max-width:90vw;text-align:center}
+.toast.on{transform:translate(-50%,0);opacity:1}
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <div class="brand">Trendabi</div>
+    <label class="search" id="searchBox">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Məhsul axtar..." autocomplete="off" enterkeyhint="search">
+      <button class="qx" id="qx" type="button" aria-label="Təmizlə">&times;</button>
+    </label>
+  </div>
+  <div class="chips" id="chips" hidden></div>
+</header>
+
+<main>
+  <div class="meta">
+    <select id="sort" class="sort" aria-label="Sıralama">
+      <option value="default">Sıralama: Standart</option>
+      <option value="price-asc">Qiymət: Ucuzdan bahaya</option>
+      <option value="price-desc">Qiymət: Bahadan ucuza</option>
+      <option value="name-asc">Ad: A-dan Z-yə</option>
+    </select>
+  </div>
+  <div class="grid" id="view"></div>
+  <button class="btn ghost more" id="more" type="button" hidden>Daha çox göstər</button>
+</main>
+
+<div class="scrim" id="scrim"></div>
+<section class="modal" id="modal" role="dialog" aria-modal="true" aria-label="Məhsul haqqında"></section>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Şəkil önizləmə">
+  <button class="lb-close" id="lbClose" type="button" aria-label="Bağla">&times;</button>
+  <div class="lb-stage" id="lbStage"><img id="lbImg" alt=""></div>
+</div>
+
+<section class="adm" id="adm" aria-label="Admin paneli"></section>
+<div class="dscrim" id="dscrim"></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true"></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(() => {
+'use strict';
+
+/* =====================================================================
+   SECURITY NOTE (honest): this is a static HTML file. Anything below,
+   including the admin email/password, is visible to anyone who opens
+   "View source". The hidden ?admin=1 / #admin gate and the login form are
+   obfuscation, NOT real security. The only real protection is the Apps Script
+   Web App, which re-checks the credentials on every write (see setup notes).
+   Use a password you do not use anywhere else, and rotate it if leaked.
+   ===================================================================== */
+const CFG = {
+  ID: '1RPBTRuwzT6flC32i0jZBhwwttT95uzWxbmwx4XfsiLw',
+  SHEET: 'Ürünler',
+  PHONE: '995598987848',
+  CUR: '₾',
+  PAGE: 20,
+  TTL: 10 * 60 * 1000,
+  AD_CAT: 'Reklam',                 // reserved category: hidden from filters and grids, rendered as banners
+  AD_EVERY: 6,                      // an ad banner after every N products
+  WEB_APP_URL: '',                  // <-- paste your Apps Script Web App URL (ends with /exec)
+  ADMIN_EMAIL: 'adminim2027@gmail.com',
+  ADMIN_PASS: 'Ad2027Min',
+  KEY_CACHE: 'trendabi.catalog.v11',
+  KEY_XCATS: 'trendabi.xcats.v1',
+  KEY_SESSION: 'trendabi.admin'
+};
+const URL_GVIZ = `https://docs.google.com/spreadsheets/d/${CFG.ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(CFG.SHEET)}`;
+const URL_CSV = `https://docs.google.com/spreadsheets/d/${CFG.ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(CFG.SHEET)}`;
+
+/* ---------- helpers ---------- */
+const $ = s => document.querySelector(s);
+const h = (tag, a = {}, ...kids) => {
+  const e = document.createElement(tag);
+  for (const [k, v] of Object.entries(a)) {
+    if (k === 'class') e.className = v;
+    else if (k[0] === '.') e[k.slice(1)] = v;
+    else if (k.startsWith('on')) e.addEventListener(k.slice(2), v);
+    else if (v !== false && v != null) e.setAttribute(k, v);
+  }
+  for (const c of kids.flat()) if (c != null) e.append(c);
+  return e;
+};
+const fold = s => String(s ?? '').toLocaleLowerCase('tr').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/ı/g, 'i').replace(/ə/g, 'e').trim();
+const num = x => {
+  if (typeof x === 'number') return Number.isFinite(x) ? x : 0;
+  let s = String(x ?? '').replace(/[^\d.,-]/g, '');
+  s = s.includes(',') && s.includes('.') ? s.replace(/,/g, '') : s.replace(',', '.');
+  const n = parseFloat(s); return Number.isFinite(n) ? n : 0;
+};
+const money = n => num(n).toLocaleString('az-AZ', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + ' ' + CFG.CUR;
+const isUrl = u => /^https?:\/\/\S+$/i.test(u);
+const isAdCat = c => fold(c) === fold(CFG.AD_CAT);
+let toastT;
+const toast = m => { const t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2600); };
+const ls = {
+  get(k, d) { try { return JSON.parse(localStorage.getItem(k)) ?? d; } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
+};
+
+/* ---------- data ---------- */
+function hashStr(s) { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return (x >>> 0).toString(36).toUpperCase().padStart(6, '0').slice(0, 6); }
+function assignSkus(items) { // deterministic from the product name, so shared links work on every device
+  const used = new Map();
+  items.forEach(p => { let s = 'TR-' + hashStr(fold(p.name)); const n = (used.get(s) || 0) + 1; used.set(s, n); p.sku = n > 1 ? `${s}-${n}` : s; });
+}
+// Splits only on commas/whitespace that precede http(s):// so Cloudinary URLs like .../w_400,h_300/... stay intact.
+function parseImages(raw) {
+  return String(raw || '').trim().split(/[\s,]+(?=https?:\/\/)/i).map(u => u.trim()).filter(isUrl).map(u => {
+    if (/drive\.google\.com/i.test(u)) { const m = u.match(/\/file\/d\/([\w-]+)/) || u.match(/[?&]id=([\w-]+)/); if (m) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1200`; }
+    return u;
+  });
+}
+const HDR = ['urun adi', 'product name', 'name', 'mehsul adi'];
+function normalizeRows(rows) {
+  const off = rows[0] && HDR.includes(fold(rows[0][0])) ? 1 : 2; // sheet row number = index + off
+  const out = [];
+  rows.forEach((c, i) => {
+    const name = String(c[0] ?? '').trim();
+    if (!name || HDR.includes(fold(name))) return;
+    const cat = String(c[5] ?? '').trim(), link = String(c[6] ?? '').trim();
+    out.push({ row: i + off, order: i, name, price: Math.max(0, num(c[1])), desc: String(c[3] ?? '').trim(), images: parseImages(c[4]), cat, link: isUrl(link) ? link : '', ad: isAdCat(cat) });
+  });
+  assignSkus(out);
+  return out;
+}
+function parseGviz(t) {
+  if (/<!doctype html|<html/i.test(t)) throw new Error('Cədvəl açıq deyil. "Linki olan hər kəs baxa bilər" icazəsini verin.');
+  const s = t.indexOf('{'), e = t.lastIndexOf('}');
+  if (s < 0 || e < s) throw new Error('Cədvəl cavabı oxunmadı.');
+  const j = JSON.parse(t.slice(s, e + 1));
+  if (j.status === 'error') throw new Error(j.errors?.[0]?.detailed_message || 'Cədvəl xətası.');
+  return normalizeRows((j.table?.rows || []).map(r => (r.c || []).map(c => (c && c.v != null ? c.v : ''))));
+}
+function parseCsv(t) {
+  if (/<!doctype html|<html/i.test(t)) throw new Error('Cədvəl açıq deyil.');
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < t.length; i++) {
+    const ch = t[i], nx = t[i + 1];
+    if (q) { if (ch === '"' && nx === '"') { cell += '"'; i++; } else if (ch === '"') q = false; else cell += ch; }
+    else if (ch === '"') q = true;
+    else if (ch === ',') { row.push(cell); cell = ''; }
+    else if (ch === '\r' && nx === '\n') { row.push(cell); rows.push(row); row = []; cell = ''; i++; }
+    else if (ch === '\n' || ch === '\r') { row.push(cell); rows.push(row); row = []; cell = ''; }
+    else cell += ch;
+  }
+  if (cell.length || row.length) { row.push(cell); rows.push(row); }
+  return normalizeRows(rows);
+}
+async function fetchText(url) {
+  const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 15000);
+  try { const r = await fetch(url, { signal: ctl.signal, cache: 'no-store' }); if (!r.ok) throw new Error('HTTP ' + r.status); return await r.text(); }
+  finally { clearTimeout(to); }
+}
+async function fetchCatalog() {
+  let last;
+  for (const run of [() => fetchText(URL_GVIZ).then(parseGviz), () => fetchText(URL_CSV).then(parseCsv)]) {
+    try { const items = await run(); if (items.length) return items; last = new Error('Məhsul tapılmadı.'); } catch (e) { last = e; }
+  }
+  throw new Error(last?.message || 'Məhsullar yüklənmədi.');
+}
+
+/* ---------- state ---------- */
+let products = [], entries = [], shown = 0, activeCat = '';
+const regular = () => products.filter(p => !p.ad);
+const publicCats = () => [...new Set(regular().map(p => p.cat).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'az'));
+const allCats = () => [...new Set([...publicCats(), ...ls.get(CFG.KEY_XCATS, [])].filter(c => c && !isAdCat(c)))].sort((a, b) => a.localeCompare(b, 'az'));
+
+/* ---------- storefront ---------- */
+function pic(urls, alt) {
+  const ph = () => h('div', { class: 'ph' }, 'Şəkil yoxdur');
+  if (!urls[0]) return ph();
+  const img = h('img', { src: urls[0], alt, loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
+  img.addEventListener('error', () => img.replaceWith(ph()), { once: true });
+  return img;
+}
+function productLink(p) { const u = new URL(location.href.split('#')[0]); u.search = ''; u.searchParams.set('sku', p.sku); return `${u}#sku=${encodeURIComponent(p.sku)}`; }
+function waUrl(p) {
+  const t = ['Salam, bu məhsul haqqında məlumat almaq istəyirəm:', `Məhsul: ${p.name}`, `SKU: ${p.sku}`, `Qiymət: ${money(p.price)}`, `Keçid: ${productLink(p)}`].join('\n');
+  return `https://wa.me/${CFG.PHONE}?text=${encodeURIComponent(t)}`;
+}
+function waBtn(p, label, stop) {
+  return h('a', { class: 'btn wa', href: waUrl(p), target: '_blank', rel: 'noopener noreferrer', onclick: stop ? e => e.stopPropagation() : null }, label);
+}
+function card(p) {
+  const el = h('article', { class: 'card', tabindex: '0', role: 'button', 'aria-label': p.name, onclick: () => openModal(p),
+    onkeydown: e => { if (e.target === el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openModal(p); } } },
+    h('div', { class: 'imgwrap' }, pic(p.images, p.name)),
+    h('div', { class: 'body' },
+      h('h3', { class: 'title' + (p.name.length > 52 ? ' xlong' : p.name.length > 34 ? ' long' : '') }, p.name),
+      h('div', { class: 'price' }, money(p.price)),
+      waBtn(p, 'WhatsApp vasitəsilə soruş', true)));
+  return el;
+}
+function adBanner(p) {
+  const img = h('img', { src: p.images[0], alt: p.name, loading: 'lazy', decoding: 'async', referrerpolicy: 'no-referrer' });
+  const a = h('a', { class: 'ad', 'aria-label': p.name, ...(p.link ? { href: p.link, target: '_blank', rel: 'noopener sponsored' } : {}) }, img);
+  img.addEventListener('error', () => a.remove(), { once: true });
+  return a;
+}
+function renderChips() {
+  const box = $('#chips'), cats = publicCats();
+  if (activeCat && !cats.includes(activeCat)) activeCat = '';
+  box.hidden = !cats.length;
+  box.replaceChildren(...['', ...cats].map(c => h('button', { class: 'chip' + (c === activeCat ? ' on' : ''), type: 'button', onclick: () => { activeCat = c; renderChips(); rebuild(); } }, c || 'Hamısı')));
+}
+function rebuild() {
+  const q = fold($('#q').value);
+  $('#searchBox').classList.toggle('has', !!$('#q').value);
+  let list = regular().filter(p => (!activeCat || p.cat === activeCat) && (!q || fold(`${p.name} ${p.desc} ${p.sku} ${p.cat}`).includes(q)));
+  const s = $('#sort').value;
+  if (s === 'price-asc') list.sort((a, b) => a.price - b.price);
+  else if (s === 'price-desc') list.sort((a, b) => b.price - a.price);
+  else if (s === 'name-asc') list.sort((a, b) => a.name.localeCompare(b.name, 'az'));
+  else list.sort((a, b) => a.order - b.order);
+  const ads = products.filter(p => p.ad && p.images[0]);
+  entries = [];
+  if (ads.length && !q && list.length) {
+    let a = 0; entries.push(ads[a++ % ads.length]);
+    list.forEach((p, i) => { entries.push(p); if ((i + 1) % CFG.AD_EVERY === 0 && i < list.length - 1) entries.push(ads[a++ % ads.length]); });
+  } else entries = list;
+  shown = 0; draw(true);
+}
+function draw(reset) {
+  const view = $('#view');
+  if (reset) view.replaceChildren();
+  if (!entries.length) {
+    view.append(h('div', { class: 'state' }, h('h2', {}, 'Məhsul tapılmadı'), h('p', {}, 'Axtarışı və ya kateqoriyanı dəyişib yenidən cəhd edin.')));
+    $('#more').hidden = true; return;
+  }
+  const frag = document.createDocumentFragment();
+  entries.slice(shown, shown + CFG.PAGE).forEach(p => frag.append(p.ad ? adBanner(p) : card(p)));
+  view.append(frag);
+  shown = Math.min(entries.length, shown + CFG.PAGE);
+  $('#more').hidden = shown >= entries.length;
+}
+
+/* modal + lightbox */
+function openLightbox(src, alt) { if (!src) return; $('#lbImg').src = src; $('#lbImg').alt = alt || ''; $('#lb').classList.add('on'); }
+function closeLightbox() { $('#lb').classList.remove('on'); $('#lbImg').src = ''; }
+function openModal(p, push = true) {
+  if (push) { const u = new URL(location.href); u.searchParams.set('sku', p.sku); u.hash = `sku=${encodeURIComponent(p.sku)}`; history.replaceState(null, '', u); }
+  const pc = h('div', { class: 'mpic' }, pic(p.images, p.name));
+  if (p.images.length) { pc.append(h('span', { class: 'zoomhint' }, 'Böyütmək üçün toxun')); pc.addEventListener('click', () => openLightbox($('#modal .mpic img')?.src, p.name)); }
+  const info = h('div', { class: 'minfo' });
+  if (p.images.length > 1) {
+    const th = h('div', { class: 'thumbs' });
+    p.images.forEach((url, i) => {
+      const t = h('div', { class: 'thumb' + (i ? '' : ' active'), onclick: () => { const m = $('#modal .mpic img'); if (m) m.src = url; th.querySelectorAll('.thumb').forEach(x => x.classList.remove('active')); t.classList.add('active'); } },
+        h('img', { src: url, alt: p.name, referrerpolicy: 'no-referrer' }));
+      th.append(t);
+    });
+    info.append(th);
+  }
+  info.append(h('div', { class: 'sku' }, `SKU: ${p.sku}`), h('h3', {}, p.name), h('div', { class: 'price' }, money(p.price)),
+    h('p', { class: 'mdesc' }, p.desc || 'Açıqlama əlavə olunmayıb.'), waBtn(p, 'WhatsApp ilə məlumat al'));
+  $('#modal').replaceChildren(
+    h('div', { class: 'mhead' }, h('span', {}, 'Məhsul haqqında'), h('button', { class: 'close', type: 'button', 'aria-label': 'Bağla', onclick: closeModal }, '×')),
+    h('div', { class: 'mbody' }, pc, info));
+  $('#modal').classList.add('on'); $('#scrim').classList.add('on'); document.body.classList.add('lock');
+}
+function closeModal() {
+  $('#modal').classList.remove('on'); $('#scrim').classList.remove('on'); document.body.classList.remove('lock');
+  const u = new URL(location.href); u.searchParams.delete('sku'); if (/^#sku=/.test(u.hash)) u.hash = '';
+  history.replaceState(null, '', u);
+}
+function openFromLink() {
+  const raw = new URLSearchParams(location.search).get('sku') || (location.hash.match(/#sku=([^&]+)/) || [])[1];
+  if (!raw || !products.length) return;
+  const t = decodeURIComponent(raw).trim(), f = regular().find(p => p.sku === t || fold(p.sku) === fold(t));
+  if (f) openModal(f, false);
+}
+
+/* ---------- load ---------- */
+const cacheSet = items => ls.set(CFG.KEY_CACHE, { t: Date.now(), items });
+function setProducts(items) { products = items; renderChips(); rebuild(); }
+async function load(force = false) {
+  const c = ls.get(CFG.KEY_CACHE, null), ok = c && Array.isArray(c.items) && c.items.length;
+  if (ok && !force) { setProducts(c.items); openFromLink(); if (Date.now() - c.t < CFG.TTL) return; }
+  try { const items = await fetchCatalog(); cacheSet(items); setProducts(items); openFromLink(); }
+  catch (err) {
+    if (products.length) { if (force) toast('Yenilənmədi: ' + err.message); return; }
+    $('#view').replaceChildren(h('div', { class: 'state' }, h('h2', {}, 'Məhsullar yüklənmədi'), h('p', {}, err.message),
+      h('button', { class: 'btn wa', type: 'button', onclick: () => load(true) }, 'Yenidən cəhd et')));
+  }
+}
+
+/* ===================== ADMIN ===================== */
+const authed = () => sessionStorage.getItem(CFG.KEY_SESSION) === '1';
+const wantsAdmin = () => /(^|[?&])admin=1(&|$)/.test(location.search) || location.hash === '#admin';
+let tab = 'p';
+
+function showDlg(node) { $('#dlg').replaceChildren(node); $('#dlg').classList.add('on'); $('#dscrim').classList.add('on'); }
+function closeDlg() { $('#dlg').classList.remove('on'); $('#dscrim').classList.remove('on'); }
+
+function openLogin() {
+  const em = h('input', { type: 'email', autocomplete: 'username', required: '' }), pw = h('input', { type: 'password', autocomplete: 'current-password', required: '' });
+  const err = h('div', { class: 'err', role: 'alert' });
+  const f = h('form', { onsubmit: e => {
+    e.preventDefault();
+    if (em.value.trim().toLowerCase() === CFG.ADMIN_EMAIL.toLowerCase() && pw.value === CFG.ADMIN_PASS) { sessionStorage.setItem(CFG.KEY_SESSION, '1'); closeDlg(); openAdmin(); }
+    else err.textContent = 'E-poçt və ya şifrə yanlışdır.';
+  } }, h('h3', {}, 'Admin girişi'), h('label', {}, 'E-poçt'), em, h('label', {}, 'Şifrə'), pw, err,
+    h('div', { class: 'btns' }, h('button', { class: 'btn ghost', type: 'button', onclick: () => { closeDlg(); leaveAdminUrl(); } }, 'Ləğv et'), h('button', { class: 'btn pri', type: 'submit' }, 'Daxil ol')));
+  showDlg(f); em.focus();
+}
+function leaveAdminUrl() { const u = new URL(location.href); u.searchParams.delete('admin'); if (u.hash === '#admin') u.hash = ''; history.replaceState(null, '', u); }
+function openAdmin() { $('#adm').classList.add('on'); document.body.classList.add('lock'); renderAdmin(); }
+function closeAdmin() { $('#adm').classList.remove('on'); document.body.classList.remove('lock'); leaveAdminUrl(); }
+function checkAdmin() { if (wantsAdmin()) authed() ? openAdmin() : openLogin(); }
+
+/* Apps Script write API. Credentials are re-verified server-side on every call. */
+async function api(action, data) {
+  let r;
+  try {
+    r = await fetch(CFG.WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, email: CFG.ADMIN_EMAIL, password: CFG.ADMIN_PASS, ...data }) });
+  } catch { throw new Error('Apps Script ünvanına qoşulmaq alınmadı.'); }
+  let j; try { j = await r.json(); } catch { throw new Error('Apps Script cavabı oxunmadı (Web App "Anyone" üçün yayımlanıb?).'); }
+  if (!j.ok) throw new Error(j.error || 'Xəta baş verdi.');
+  return j;
+}
+const live = () => !!CFG.WEB_APP_URL;
+const persist = () => { if (live()) cacheSet(products); renderChips(); rebuild(); renderAdmin(); };
+
+function csvExport() {
+  const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+  const rows = [['Ürün Adı', 'Fiyat', 'Stok Adedi', 'Ürün Açıklaması', 'Görsel Linki', 'Kategori', 'Link']]
+    .concat([...products].sort((a, b) => a.order - b.order).map(p => [p.name, p.price, '', p.desc, p.images.join(', '), p.cat, p.link]));
+  const blob = new Blob(['\ufeff' + rows.map(r => r.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' });
+  const a = h('a', { href: URL.createObjectURL(blob), download: 'trendabi-urunler.csv' }); document.body.append(a); a.click(); a.remove();
+}
+
+function renderAdmin() {
+  const adm = $('#adm'), list = tab === 'a' ? products.filter(p => p.ad) : tab === 'p' ? regular() : [];
+  const body = h('div', { class: 'abody' });
+  body.append(live() ? h('div', { class: 'note ok' }, 'Dəyişikliklər Google Sheets-ə yazılır (Apps Script).')
+    : h('div', { class: 'note' }, 'Apps Script Web App ünvanı (CFG.WEB_APP_URL) təyin edilməyib. Dəyişikliklər yalnız bu səhifədə müvəqqəti görünür və yenilənəndə itir. "CSV ixrac" ilə cədvələ yükləyə bilərsiniz.'));
+  if (tab === 'c') {
+    const cats = allCats();
+    body.append(h('button', { class: 'btn pri', type: 'button', onclick: addCategory }, '+ Yeni kateqoriya'));
+    if (!cats.length) body.append(h('div', { class: 'note' }, 'Hələ kateqoriya yoxdur.'));
+    cats.forEach(c => {
+      const n = regular().filter(p => p.cat === c).length;
+      body.append(h('div', { class: 'arow' }, h('div', { class: 'tx' }, h('b', {}, c), h('span', {}, `${n} məhsul`)),
+        h('div', { class: 'acts' }, h('button', { class: 'btn ghost sm', type: 'button', onclick: () => renameCategory(c) }, 'Adını dəyiş'),
+          h('button', { class: 'btn del sm', type: 'button', onclick: () => deleteCategory(c) }, 'Sil'))));
+    });
+    body.append(h('div', { class: 'note' }, `"${CFG.AD_CAT}" adı reklamlar üçün ayrılıb və müştərilərə görünmür. Boş kateqoriya yalnız bu brauzerdə saxlanılır; məhsula təyin edəndə cədvələ yazılır.`));
+  } else {
+    body.append(h('button', { class: 'btn pri', type: 'button', onclick: () => openForm(tab, null) }, tab === 'a' ? '+ Yeni reklam' : '+ Yeni məhsul'));
+    if (!list.length) body.append(h('div', { class: 'note' }, tab === 'a' ? 'Hələ reklam yoxdur.' : 'Hələ məhsul yoxdur.'));
+    list.sort((a, b) => a.order - b.order).forEach(p => body.append(h('div', { class: 'arow' },
+      h('div', { class: 'th' }, p.images[0] ? h('img', { src: p.images[0], alt: '', referrerpolicy: 'no-referrer' }) : null),
+      h('div', { class: 'tx' }, h('b', {}, p.name), h('span', {}, tab === 'a' ? (p.link || 'Link yoxdur') : `${money(p.price)}${p.cat ? ' | ' + p.cat : ''}`)),
+      h('div', { class: 'acts' }, h('button', { class: 'btn ghost sm', type: 'button', onclick: () => openForm(tab, p) }, 'Redaktə'),
+        h('button', { class: 'btn del sm', type: 'button', onclick: () => delItem(p) }, 'Sil')))));
+  }
+  const tb = (k, t) => h('button', { class: 'chip' + (tab === k ? ' on' : ''), type: 'button', onclick: () => { tab = k; renderAdmin(); } }, t);
+  adm.replaceChildren(
+    h('div', { class: 'ahead' }, h('h2', {}, 'Admin paneli'),
+      h('button', { class: 'btn ghost sm', type: 'button', onclick: async () => { await load(true); renderAdmin(); toast('Yeniləndi'); } }, 'Yenilə'),
+      h('button', { class: 'btn ghost sm', type: 'button', onclick: csvExport }, 'CSV ixrac'),
+      h('button', { class: 'btn ghost sm', type: 'button', onclick: () => { sessionStorage.removeItem(CFG.KEY_SESSION); closeAdmin(); } }, 'Çıxış'),
+      h('button', { class: 'close', type: 'button', 'aria-label': 'Bağla', onclick: closeAdmin }, '×')),
+    h('div', { class: 'tabs' }, tb('p', 'Məhsullar'), tb('a', 'Reklamlar'), tb('c', 'Kateqoriyalar')), body);
+}
+
+function openForm(kind, item) {
+  const ad = kind === 'a', cats = allCats();
+  const name = h('input', { type: 'text', required: '', maxlength: '200', '.value': item?.name || '' });
+  const price = h('input', { type: 'number', min: '0', step: '0.01', '.value': item ? item.price : '' });
+  const desc = h('textarea', { rows: '4', '.value': item?.desc || '' });
+  const imgs = h('textarea', { rows: '3', placeholder: 'https://res.cloudinary.com/...  (hər sətirdə bir link)', '.value': (item?.images || []).join('\n') });
+  const link = h('input', { type: 'url', placeholder: 'https://...', '.value': item?.link || '' });
+  const sel = h('select', {}, h('option', { value: '' }, '— Kateqoriyasız —'), cats.map(c => h('option', { value: c }, c)), h('option', { value: '__new' }, '+ Yeni kateqoriya…'));
+  sel.value = item && cats.includes(item.cat) ? item.cat : '';
+  const nc = h('input', { type: 'text', placeholder: 'Yeni kateqoriya adı', style: 'display:none;margin-top:6px' });
+  sel.addEventListener('change', () => { nc.style.display = sel.value === '__new' ? 'block' : 'none'; });
+  const err = h('div', { class: 'err', role: 'alert' });
+  const save = h('button', { class: 'btn pri', type: 'submit' }, 'Yadda saxla');
+  const F = (l, el, hide) => hide ? null : [h('label', {}, l), el];
+  const form = h('form', { onsubmit: async e => {
+    e.preventDefault(); err.textContent = '';
+    const images = parseImages(imgs.value.replace(/\n/g, ' '));
+    let cat = ad ? CFG.AD_CAT : sel.value === '__new' ? nc.value.trim() : sel.value;
+    if (!ad && isAdCat(cat)) return (err.textContent = `"${CFG.AD_CAT}" adı reklamlar üçün ayrılıb.`);
+    if (ad && !images.length) return (err.textContent = 'Banner şəkli linki lazımdır.');
+    if (ad && !isUrl(link.value.trim())) return (err.textContent = 'Yönləndirmə linki http(s):// ilə başlamalıdır.');
+    if (!ad && imgs.value.trim() && !images.length) return (err.textContent = 'Şəkil linki http(s):// ilə başlamalıdır.');
+    const d = { name: name.value.trim(), price: ad ? 0 : Math.max(0, num(price.value)), desc: ad ? '' : desc.value.trim(), images, cat, link: ad ? link.value.trim() : '' };
+    save.disabled = true; save.textContent = 'Saxlanılır…';
+    try {
+      let res = {};
+      if (live()) res = await api(item ? 'update' : 'add', { row: item?.row, oldName: item?.name, name: d.name, price: d.price, desc: d.desc, images: images.join(', '), category: d.cat, link: d.link });
+      if (item) Object.assign(item, d, { ad: isAdCat(d.cat) });
+      else products.push({ ...d, ad, order: products.length, row: res.row || Math.max(1, ...products.map(p => p.row)) + 1 });
+      assignSkus(products);
+      if (!ad && d.cat) ls.set(CFG.KEY_XCATS, ls.get(CFG.KEY_XCATS, []).filter(c => c !== d.cat));
+      closeDlg(); persist(); toast(live() ? 'Yadda saxlanıldı' : 'Müvəqqəti yadda saxlanıldı (cədvələ yazılmadı)');
+    } catch (ex) { err.textContent = ex.message; save.disabled = false; save.textContent = 'Yadda saxla'; }
+  } },
+    h('h3', {}, (item ? 'Redaktə: ' : 'Yeni ') + (ad ? 'reklam' : 'məhsul')),
+    F(ad ? 'Reklam adı (daxili)' : 'Ad', name), F('Qiymət (₾)', price, ad), F('Kateqoriya', [sel, nc], ad), F('Açıqlama', desc, ad),
+    F(ad ? 'Banner şəkli linki' : 'Şəkil linkləri', imgs), F('Yönləndirmə linki', link, !ad),
+    err, h('div', { class: 'btns' }, h('button', { class: 'btn ghost', type: 'button', onclick: closeDlg }, 'Ləğv et'), save));
+  showDlg(form); name.focus();
+}
+
+async function delItem(p) {
+  if (!confirm(`"${p.name}" silinsin?`)) return;
+  try {
+    if (live()) await api('delete', { row: p.row, oldName: p.name });
+    products = products.filter(x => x !== p); products.forEach(x => { if (x.row > p.row) x.row--; });
+    assignSkus(products); persist(); toast('Silindi');
+  } catch (e) { toast(e.message); }
+}
+async function bulkCat(from, to) {
+  if (live()) await api('renameCategory', { from, to });
+  products.forEach(p => { if (p.cat === from) p.cat = to; });
+  ls.set(CFG.KEY_XCATS, ls.get(CFG.KEY_XCATS, []).filter(c => c !== from));
+  persist();
+}
+function addCategory() {
+  const n = (prompt('Yeni kateqoriyanın adı:') || '').trim(); if (!n) return;
+  if (isAdCat(n)) return toast(`"${CFG.AD_CAT}" adı ayrılıb.`);
+  if (allCats().some(c => fold(c) === fold(n))) return toast('Bu kateqoriya artıq var.');
+  ls.set(CFG.KEY_XCATS, [...ls.get(CFG.KEY_XCATS, []), n]); renderAdmin(); toast('Əlavə olundu. Məhsula təyin edin.');
+}
+async function renameCategory(c) {
+  const n = (prompt('Yeni ad:', c) || '').trim(); if (!n || n === c) return;
+  if (isAdCat(n)) return toast(`"${CFG.AD_CAT}" adı ayrılıb.`);
+  try { await bulkCat(c, n); toast('Dəyişdirildi'); } catch (e) { toast(e.message); }
+}
+async function deleteCategory(c) {
+  if (!confirm(`"${c}" kateqoriyası silinsin? Məhsullar silinmir, yalnız kateqoriyasız qalır.`)) return;
+  try { await bulkCat(c, ''); toast('Silindi'); } catch (e) { toast(e.message); }
+}
+
+/* ---------- events ---------- */
+let qT;
+$('#q').addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(rebuild, 140); });
+$('#qx').addEventListener('click', () => { $('#q').value = ''; rebuild(); $('#q').focus(); });
+$('#sort').addEventListener('change', rebuild);
+$('#more').addEventListener('click', () => draw(false));
+$('#scrim').addEventListener('click', closeModal);
+$('#dscrim').addEventListener('click', () => { closeDlg(); if (!authed()) leaveAdminUrl(); });
+$('#lbClose').addEventListener('click', closeLightbox);
+$('#lb').addEventListener('click', e => { if (e.target === $('#lb') || e.target === $('#lbStage')) closeLightbox(); });
+window.addEventListener('hashchange', () => { openFromLink(); checkAdmin(); });
+document.addEventListener('keydown', e => {
+  if (e.key !== 'Escape') return;
+  if ($('#lb').classList.contains('on')) closeLightbox();
+  else if ($('#dlg').classList.contains('on')) closeDlg();
+  else if ($('#adm').classList.contains('on')) closeAdmin();
+  else closeModal();
+});
+
+load().then(checkAdmin);
+})();
+</script>
+</body>
+</html>
