@@ -173,14 +173,6 @@ main{max-width:1080px;margin:0 auto;padding:12px 14px 44px}
 (() => {
 'use strict';
 
-/* =====================================================================
-   SECURITY NOTE (honest): this is a static HTML file. Anything below,
-   including the admin email/password, is visible to anyone who opens
-   "View source". The hidden ?admin-login2027 gate and the login form are
-   obfuscation, NOT real security. The only real protection is the Apps Script
-   Web App, which re-checks the credentials on every write (see setup notes).
-   Use a password you do not use anywhere else, and rotate it if leaked.
-   ===================================================================== */
 const CFG = {
   ID: '1RPBTRuwzT6flC32i0jZBhwwttT95uzWxbmwx4XfsiLw',
   SHEET: 'Ürünler',
@@ -188,8 +180,8 @@ const CFG = {
   CUR: '₾',
   PAGE: 20,
   TTL: 10 * 60 * 1000,
-  AD_CAT: 'Reklam',                 // reserved category: hidden from filters and grids, rendered as banners
-  AD_EVERY: 6,                      // an ad banner after every N products
+  AD_CAT: 'Reklam',
+  AD_EVERY: 6,
   WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx2oWuqeqxl4mqCUSUrdAh1NwVvlag-9JCyIe3CWQTRDJzGnLdVtwu9axn9ZXrcfbaW/exec',
   ADMIN_EMAIL: 'adminim2027@gmail.com',
   ADMIN_PASS: 'Ad2027Min',
@@ -200,7 +192,6 @@ const CFG = {
 const URL_GVIZ = `https://docs.google.com/spreadsheets/d/${CFG.ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(CFG.SHEET)}`;
 const URL_CSV = `https://docs.google.com/spreadsheets/d/${CFG.ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(CFG.SHEET)}`;
 
-/* ---------- helpers ---------- */
 const $ = s => document.querySelector(s);
 const h = (tag, a = {}, ...kids) => {
   const e = document.createElement(tag);
@@ -230,13 +221,11 @@ const ls = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
 
-/* ---------- data ---------- */
 function hashStr(s) { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return (x >>> 0).toString(36).toUpperCase().padStart(6, '0').slice(0, 6); }
-function assignSkus(items) { // deterministic from the product name, so shared links work on every device
+function assignSkus(items) {
   const used = new Map();
   items.forEach(p => { let s = 'TR-' + hashStr(fold(p.name)); const n = (used.get(s) || 0) + 1; used.set(s, n); p.sku = n > 1 ? `${s}-${n}` : s; });
 }
-// Splits only on commas/whitespace that precede http(s):// so Cloudinary URLs like .../w_400,h_300/... stay intact.
 function parseImages(raw) {
   return String(raw || '').trim().split(/[\s,]+(?=https?:\/\/)/i).map(u => u.trim()).filter(isUrl).map(u => {
     if (/drive\.google\.com/i.test(u)) { const m = u.match(/\/file\/d\/([\w-]+)/) || u.match(/[?&]id=([\w-]+)/); if (m) return `https://drive.google.com/thumbnail?id=${m[1]}&sz=w1200`; }
@@ -245,7 +234,7 @@ function parseImages(raw) {
 }
 const HDR = ['urun adi', 'product name', 'name', 'mehsul adi'];
 function normalizeRows(rows) {
-  const off = rows[0] && HDR.includes(fold(rows[0][0])) ? 1 : 2; // sheet row number = index + off
+  const off = rows[0] && HDR.includes(fold(rows[0][0])) ? 1 : 2;
   const out = [];
   rows.forEach((c, i) => {
     const name = String(c[0] ?? '').trim();
@@ -292,13 +281,11 @@ async function fetchCatalog() {
   throw new Error(last?.message || 'Məhsullar yüklənmədi.');
 }
 
-/* ---------- state ---------- */
 let products = [], entries = [], shown = 0, activeCat = '';
 const regular = () => products.filter(p => !p.ad);
 const publicCats = () => [...new Set(regular().map(p => p.cat).filter(Boolean))].sort((a, b) => a.localeCompare(b, 'az'));
 const allCats = () => [...new Set([...publicCats(), ...ls.get(CFG.KEY_XCATS, [])].filter(c => c && !isAdCat(c)))].sort((a, b) => a.localeCompare(b, 'az'));
 
-/* ---------- storefront ---------- */
 function pic(urls, alt) {
   const ph = () => h('div', { class: 'ph' }, 'Şəkil yoxdur');
   if (!urls[0]) return ph();
@@ -367,7 +354,6 @@ function draw(reset) {
   $('#more').hidden = shown >= entries.length;
 }
 
-/* modal + lightbox */
 function openLightbox(src, alt) { if (!src) return; $('#lbImg').src = src; $('#lbImg').alt = alt || ''; $('#lb').classList.add('on'); }
 function closeLightbox() { $('#lb').classList.remove('on'); $('#lbImg').src = ''; }
 function openModal(p, push = true) {
@@ -403,7 +389,6 @@ function openFromLink() {
   if (f) openModal(f, false);
 }
 
-/* ---------- load ---------- */
 const cacheSet = items => ls.set(CFG.KEY_CACHE, { t: Date.now(), items });
 function setProducts(items) { products = items; renderChips(); rebuild(); }
 async function load(force = false) {
@@ -441,7 +426,6 @@ function openAdmin() { $('#adm').classList.add('on'); document.body.classList.ad
 function closeAdmin() { $('#adm').classList.remove('on'); document.body.classList.remove('lock'); leaveAdminUrl(); }
 function checkAdmin() { if (wantsAdmin()) authed() ? openAdmin() : openLogin(); }
 
-/* Apps Script write API. Credentials are re-verified server-side on every call. */
 async function api(action, data) {
   let r;
   try {
@@ -504,10 +488,28 @@ function openForm(kind, item) {
   const desc = h('textarea', { rows: '4', '.value': item?.desc || '' });
   const imgs = h('textarea', { rows: '3', placeholder: 'https://res.cloudinary.com/...  (hər sətirdə bir link)', '.value': (item?.images || []).join('\n') });
   const link = h('input', { type: 'url', placeholder: 'https://...', '.value': item?.link || '' });
-  const sel = h('select', {}, h('option', { value: '' }, '— Kateqoriyasız —'), cats.map(c => h('option', { value: c }, c)), h('option', { value: '__new' }, '+ Yeni kateqoriya…'));
-  sel.value = item && cats.includes(item.cat) ? item.cat : '';
+
+  const sel = h('select', {},
+    h('option', { value: '' }, '— Kateqoriyasız —'),
+    ...cats.map(c => h('option', { value: c }, c)),
+    h('option', { value: '__new' }, '+ Yeni kateqoriya…')
+  );
+  const currentCat = String(item?.cat || '').trim();
   const nc = h('input', { type: 'text', placeholder: 'Yeni kateqoriya adı', style: 'display:none;margin-top:6px' });
-  sel.addEventListener('change', () => { nc.style.display = sel.value === '__new' ? 'block' : 'none'; });
+  if (currentCat && cats.includes(currentCat)) {
+    sel.value = currentCat;
+  } else if (currentCat && !ad) {
+    sel.value = '__new';
+    nc.value = currentCat;
+    nc.style.display = 'block';
+  } else {
+    sel.value = '';
+  }
+  sel.addEventListener('change', () => {
+    nc.style.display = sel.value === '__new' ? 'block' : 'none';
+    if (sel.value === '__new') nc.focus();
+  });
+
   const err = h('div', { class: 'err', role: 'alert' });
   const save = h('button', { class: 'btn pri', type: 'submit' }, 'Yadda saxla');
   const F = (l, el, hide) => hide ? null : [h('label', {}, l), el];
@@ -568,7 +570,6 @@ async function deleteCategory(c) {
   try { await bulkCat(c, ''); toast('Silindi'); } catch (e) { toast(e.message); }
 }
 
-/* ---------- events ---------- */
 let qT;
 $('#q').addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(rebuild, 140); });
 $('#qx').addEventListener('click', () => { $('#q').value = ''; rebuild(); $('#q').focus(); });
