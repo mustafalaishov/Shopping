@@ -67,6 +67,10 @@ main{max-width:1080px;margin:0 auto;padding:12px 14px 44px}
 .btn.del{background:#fde8e8;color:var(--bad)}
 .btn:disabled{opacity:.6;cursor:wait}
 .more{display:block;margin:20px auto 0;width:auto;min-width:210px}
+.pager{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
+.pager[hidden]{display:none}
+.pg{min-width:40px;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:.88rem;display:inline-flex;align-items:center;justify-content:center}
+.pg.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .state{grid-column:1/-1;text-align:center;padding:54px 18px;color:var(--muted)}
 .state h2{color:var(--ink);font-size:1.08rem;margin-bottom:6px}
 .state .btn{width:auto;margin:14px auto 0}
@@ -157,6 +161,7 @@ main{max-width:1080px;margin:0 auto;padding:12px 14px 44px}
   </div>
   <div class="grid" id="view"></div>
   <button class="btn ghost more" id="more" type="button" hidden>Daha çox göstər</button>
+  <nav class="pager" id="pager" aria-label="Səhifələr" hidden></nav>
 </main>
 
 <div class="scrim" id="scrim"></div>
@@ -183,7 +188,6 @@ const CFG = {
   PAGE: 20,
   TTL: 10 * 60 * 1000,
   AD_CAT: 'Reklam',
-  AD_EVERY: 6,
   WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx2oWuqeqxl4mqCUSUrdAh1NwVvlag-9JCyIe3CWQTRDJzGnLdVtwu9axn9ZXrcfbaW/exec',
   ADMIN_EMAIL: 'adminim2027@gmail.com',
   ADMIN_PASS: 'Ad2027Min',
@@ -316,7 +320,7 @@ async function fetchCatalog() {
   throw new Error(last?.message || 'Məhsullar yüklənmədi.');
 }
 
-let products = [], entries = [], shown = 0, activeCat = '';
+let products = [], entries = [], shown = 0, activeCat = '', catPage = 1;
 const regular = () => products.filter(p => !p.ad);
 const itemCats = p => Array.isArray(p.catList) && p.catList.length ? p.catList : splitCats(p.cat);
 const publicCats = () => {
@@ -391,11 +395,11 @@ function adBanner(p) {
 }
 function renderChips() {
   const box = $('#chips'), cats = allCats(), icons = ls.get(CFG.KEY_ICONS, {});
-  if (activeCat && !cats.some(c => fold(c) === fold(activeCat))) activeCat = '';
+  if (activeCat && !cats.some(c => fold(c) === fold(activeCat))) { activeCat = ''; catPage = 1; }
   box.hidden = !cats.length;
   box.replaceChildren(...['', ...cats].map(c => {
     const ic = c ? iconNode(getIconVal(c, icons)) : null;
-    return h('button', { class: 'chip' + (fold(c) === fold(activeCat) ? ' on' : ''), type: 'button', onclick: () => { activeCat = c; renderChips(); rebuild(); } },
+    return h('button', { class: 'chip' + (fold(c) === fold(activeCat) ? ' on' : ''), type: 'button', onclick: () => { activeCat = c; catPage = 1; renderChips(); rebuild(); } },
       ic, c || 'Hamısı');
   }));
 }
@@ -411,14 +415,50 @@ function rebuild() {
   if (s === 'price-asc') list.sort((a, b) => a.price - b.price);
   else if (s === 'price-desc') list.sort((a, b) => b.price - a.price);
   else if (s === 'name-asc') list.sort((a, b) => a.name.localeCompare(b.name, 'az'));
+  else if (activeCat) list.sort((a, b) => (b.row - a.row) || (b.order - a.order));
   else list.sort((a, b) => a.order - b.order);
-  const ads = products.filter(p => p.ad && p.images[0]);
-  entries = [];
-  if (ads.length && !q && list.length) {
-    let a = 0; entries.push(ads[a++ % ads.length]);
-    list.forEach((p, i) => { entries.push(p); if ((i + 1) % CFG.AD_EVERY === 0 && i < list.length - 1) entries.push(ads[a++ % ads.length]); });
-  } else entries = list;
-  shown = 0; draw(true);
+
+  const ads = products.filter(p => p.ad && p.images[0]).sort((a, b) => a.order - b.order);
+
+  if (activeCat) {
+    $('#more').hidden = true;
+    const totalPages = Math.max(1, Math.ceil(list.length / CFG.PAGE));
+    if (catPage > totalPages) catPage = 1;
+    const slice = list.slice((catPage - 1) * CFG.PAGE, catPage * CFG.PAGE);
+    entries = list.length ? (ads.length ? [...slice, ...ads] : slice) : [];
+    const view = $('#view');
+    view.replaceChildren();
+    if (!entries.length) {
+      view.append(h('div', { class: 'state' }, h('h2', {}, 'Məhsul tapılmadı'), h('p', {}, 'Bu kateqoriyada hələ məhsul yoxdur.')));
+      $('#pager').hidden = true;
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    entries.forEach(p => frag.append(p.ad ? adBanner(p) : card(p)));
+    view.append(frag);
+    renderPager(totalPages);
+    return;
+  }
+
+  $('#pager').hidden = true;
+  entries = list.length ? [...list, ...ads] : [...ads];
+  shown = 0;
+  draw(true);
+}
+function renderPager(totalPages) {
+  const pager = $('#pager');
+  if (totalPages <= 1) { pager.hidden = true; pager.replaceChildren(); return; }
+  pager.hidden = false;
+  const btns = [];
+  for (let i = 1; i <= totalPages; i++) {
+    btns.push(h('button', {
+      class: 'pg' + (i === catPage ? ' on' : ''),
+      type: 'button',
+      'aria-current': i === catPage ? 'page' : null,
+      onclick: () => { catPage = i; rebuild(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+    }, String(i)));
+  }
+  pager.replaceChildren(...btns);
 }
 function draw(reset) {
   const view = $('#view');
@@ -696,9 +736,9 @@ function editCatIcon(c) {
 }
 
 let qT;
-$('#q').addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(rebuild, 140); });
-$('#qx').addEventListener('click', () => { $('#q').value = ''; rebuild(); $('#q').focus(); });
-$('#sort').addEventListener('change', rebuild);
+$('#q').addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(() => { catPage = 1; rebuild(); }, 140); });
+$('#qx').addEventListener('click', () => { $('#q').value = ''; catPage = 1; rebuild(); $('#q').focus(); });
+$('#sort').addEventListener('change', () => { catPage = 1; rebuild(); });
 $('#more').addEventListener('click', () => draw(false));
 $('#scrim').addEventListener('click', closeModal);
 $('#dscrim').addEventListener('click', () => { closeDlg(); if (!authed()) leaveAdminUrl(); });
