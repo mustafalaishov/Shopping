@@ -45,10 +45,7 @@ header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:
 .chip-em{font-size:16px;line-height:1;display:inline-block;flex-shrink:0}
 
 main{max-width:1080px;margin:0 auto;padding:12px 14px 44px}
-.meta{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px;flex-wrap:wrap}
-.crumb{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:.84rem;font-weight:700}
-.crumb-btn{height:34px;padding:0 12px;border-radius:var(--r-ctl);border:1px solid var(--line);background:var(--surface);display:inline-flex;align-items:center;gap:6px}
-.crumb-sep{color:var(--muted)}
+.meta{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-bottom:12px;flex-wrap:wrap}
 .sort{height:38px;border-radius:var(--r-ctl);border:1px solid var(--line);background:var(--surface);color:var(--ink);font-weight:700;font-size:.82rem;padding:0 10px;max-width:210px;margin-left:auto}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(min-width:680px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
@@ -169,7 +166,6 @@ main{max-width:1080px;margin:0 auto;padding:12px 14px 44px}
 
 <main>
   <div class="meta">
-    <div class="crumb" id="crumb" hidden></div>
     <select id="sort" class="sort" aria-label="Sıralama">
       <option value="default">Sıralama: Standart</option>
       <option value="price-asc">Qiymət: Ucuzdan bahaya</option>
@@ -341,7 +337,6 @@ async function fetchCatalog() {
 }
 
 /* ===================== CATEGORY TREE ===================== */
-// tree format: { parents: [{ name, icon }], children: [{ name, parent, image }] }
 function getTree() {
   const raw = ls.get(CFG.KEY_TREE, null);
   const tree = raw && typeof raw === 'object'
@@ -352,7 +347,6 @@ function getTree() {
   const seenP = new Set(tree.parents.map(p => fold(p.name)));
   const childNames = new Set(tree.children.map(c => fold(c.name)));
 
-  // Migrate legacy tokens like "Giyim > Qadın Giyim" and xcats
   const ensureParent = (name, icon = '') => {
     const t = String(name || '').trim();
     if (!t || isAdCat(t)) return '';
@@ -521,24 +515,6 @@ function renderChips() {
     }, ic, c || 'Hamısı');
   }));
 }
-function renderCrumb() {
-  const el = $('#crumb');
-  if (!activeCat) { el.hidden = true; el.replaceChildren(); return; }
-  el.hidden = false;
-  const kids = [
-    h('button', { class: 'crumb-btn', type: 'button', onclick: () => { activeCat = ''; activeSubCat = ''; catPage = 1; renderChips(); rebuild(); } }, '← Hamısı')
-  ];
-  if (activeSubCat) {
-    kids.push(h('span', { class: 'crumb-sep' }, '/'));
-    kids.push(h('button', { class: 'crumb-btn', type: 'button', onclick: () => { activeSubCat = ''; catPage = 1; rebuild(); } }, `← ${activeCat}`));
-    kids.push(h('span', { class: 'crumb-sep' }, '/'));
-    kids.push(h('span', {}, activeSubCat));
-  } else {
-    kids.push(h('span', { class: 'crumb-sep' }, '/'));
-    kids.push(h('span', {}, activeCat));
-  }
-  el.replaceChildren(...kids);
-}
 function hideMoreAndPager() {
   $('#more').hidden = true;
   $('#pager').hidden = true;
@@ -566,12 +542,10 @@ function rebuild() {
   const q = fold($('#q').value.trim());
   const isSearching = q.length > 0;
   $('#searchBox').classList.toggle('has', !!$('#q').value);
-  renderCrumb();
 
   const s = $('#sort').value;
   const view = $('#view');
 
-  // Ana kategori seçildi ama alt kategori seçilmedi ve arama yapılmıyor -> Alt kategori kartlarını göster
   if (activeCat && !activeSubCat && !isSearching) {
     hideMoreAndPager();
     const subs = childCatsOf(activeCat);
@@ -586,7 +560,6 @@ function rebuild() {
     return;
   }
 
-  // Kategori içi (alt kategori seçili veya arama aktif)
   if (activeCat) {
     $('#more').hidden = true;
     let list = regular().filter(p => matchesProductFilter(p, q));
@@ -611,7 +584,6 @@ function rebuild() {
     return;
   }
 
-  // Ana sayfa ("Hamısı")
   $('#pager').hidden = true;
   $('#pager').replaceChildren();
 
@@ -975,7 +947,7 @@ function openForm(kind, item) {
 
     treeBox.querySelectorAll('input[type="checkbox"][data-parent]:not([data-child]):checked').forEach(pChk => {
       const pName = pChk.dataset.parent;
-      const checkedSubs = Array.from(treeBox.querySelectorAll(`input[type="checkbox"][data-child]:checked`)).filter(c => fold(c.dataset.parent) === fold(pName));
+      const checkedSubs = Array.from(treeBox.querySelectorAll('input[type="checkbox"][data-child]:checked')).filter(c => fold(c.dataset.parent) === fold(pName));
       if (checkedSubs.length) {
         checkedSubs.forEach(c => {
           const tok = `${pName} > ${c.dataset.child}`;
@@ -985,7 +957,6 @@ function openForm(kind, item) {
         seen.add(fold(pName)); tokens.push(pName);
       }
     });
-    // Eğer alt kategori seçilip ana checkbox unutulduysa da al
     treeBox.querySelectorAll('input[type="checkbox"][data-child]:checked').forEach(cChk => {
       const tok = `${cChk.dataset.parent} > ${cChk.dataset.child}`;
       if (!seen.has(fold(tok))) { seen.add(fold(tok)); tokens.push(tok); }
