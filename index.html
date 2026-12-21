@@ -778,7 +778,7 @@ function formatCatPath(p) {
 function sortProducts(list, mode = sortMode, descDefault = false) {
   const arr = list.slice();
   if (mode === 'price-asc') return arr.sort((a, b) => a.price - b.price || (a.row - b.row));
-  if (mode === 'price-desc') return arr.sort((a, b) => b.price - a.price || (a.row - b.row));
+  if (mode === 'price-desc') return arr.sort((a, b) => b.price - a.price || (a.row - a.row));
   if (mode === 'newest') return arr.sort((a, b) => (b.row - a.row) || (b.order - a.order));
   if (mode === 'oldest') return arr.sort((a, b) => (a.row - b.row) || (a.order - a.order));
   return descDefault
@@ -977,13 +977,12 @@ function renderHomeFeed() {
   let hasAnyContent = false;
   let runningOffset = 0;
 
-  feedBlocks.forEach(blk => {
+  feedBlocks.forEach((blk, blkIdx) => {
     if (blk.type === 'ad') {
       const adItem = resolveAdBlockItem(blk);
       if (!adItem) return;
       hasAnyContent = true;
-      const wrap = h('div', { class: 'grid' }, adBanner(adItem));
-      frag.append(wrap);
+      frag.append(h('div', { class: 'grid' }, adBanner(adItem)));
       return;
     }
 
@@ -993,7 +992,7 @@ function renderHomeFeed() {
       hasAnyContent = true;
       const row = h('div', { class: 'hscroll' });
       items.forEach(p => row.append(card(p, getBlockSubBadge(p, blk.category))));
-      const sec = h('section', { class: 'feed-section' },
+      frag.append(h('section', { class: 'feed-section' },
         h('div', { class: 'feed-head' },
           h('h2', { class: 'feed-title' }, blk.title || blk.category || 'Kateqoriya'),
           blk.category ? h('button', {
@@ -1009,8 +1008,7 @@ function renderHomeFeed() {
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }
           }, 'Hamısına bax ›') : null),
-        row);
-      frag.append(sec);
+        row));
       return;
     }
 
@@ -1029,9 +1027,12 @@ function renderHomeFeed() {
         class: 'btn ghost feed-more',
         type: 'button',
         onclick: () => {
-          blk.limit = limit + CFG.HOME_STEP;
-          saveFeed(feedBlocks);
-          renderHomeFeed();
+          const updated = getFeed();
+          if (updated[blkIdx]) {
+            updated[blkIdx].limit = limit + CFG.HOME_STEP;
+            saveFeed(updated);
+            renderHomeFeed();
+          }
         }
       }, 'Daha çox göstər'));
     }
@@ -1041,20 +1042,20 @@ function renderHomeFeed() {
   if (!hasAnyContent) {
     if (regAll.length) {
       const slice = regAll.slice(0, CFG.HOME_STEP);
-      const sec = h('section', { class: 'feed-section' },
+      frag.append(h('section', { class: 'feed-section' },
         h('div', { class: 'grid' }, ...slice.map(p => card(p))),
         regAll.length > CFG.HOME_STEP ? h('button', {
           class: 'btn ghost feed-more',
           type: 'button',
           onclick: () => {
-            const firstProd = feedBlocks.find(b => b.type === 'products');
+            const updated = getFeed();
+            const firstProd = updated.find(b => b.type === 'products');
             if (firstProd) firstProd.limit = slice.length + CFG.HOME_STEP;
-            else feedBlocks.push({ id: 'blk_' + Date.now().toString(36), type: 'products', title: '', offset: 0, limit: slice.length + CFG.HOME_STEP });
-            saveFeed(feedBlocks);
+            else updated.push({ id: 'blk_' + Date.now().toString(36), type: 'products', title: '', offset: 0, limit: slice.length + CFG.HOME_STEP });
+            saveFeed(updated);
             renderHomeFeed();
           }
-        }, 'Daha çox göstər') : null);
-      frag.append(sec);
+        }, 'Daha çox göstər') : null));
     } else {
       frag.append(h('div', { class: 'state' }, h('h2', {}, 'Məhsul tapılmadı'), h('p', {}, 'Axtarışı və ya kateqoriyanı dəyişib yenidən cəhd edin.')));
     }
@@ -1419,7 +1420,8 @@ function openFeedBlockDlg(item = null, presetType = 'category') {
   const catSel = h('select', {});
   parents.forEach(p => catSel.append(h('option', { value: p, selected: fold(item?.category) === fold(p) }, p)));
 
-  const limitInp = h('input', { type: 'number', min: '1', max: '50', value: String(item?.limit ?? 8) });
+  const catLimitInp = h('input', { type: 'number', min: '1', max: '50', value: String(item?.type === 'category' ? (item?.limit ?? 8) : 8) });
+  const prodLimitInp = h('input', { type: 'number', min: '1', max: '50', value: String(item?.type === 'products' ? (item?.limit ?? CFG.HOME_STEP) : CFG.HOME_STEP) });
   const offsetInp = h('input', { type: 'number', min: '0', value: String(item?.offset ?? 0) });
 
   const modeSel = h('select', {},
@@ -1449,17 +1451,18 @@ function openFeedBlockDlg(item = null, presetType = 'category') {
   catSel.addEventListener('change', rebuildManualBox);
   rebuildManualBox();
 
+  const manualWrap = h('div', {}, h('label', {}, 'Əllə seçiləcək məhsullar'), manualBox);
   const catGroup = h('div', {},
     h('label', {}, 'Ana kateqoriya'), catSel,
     h('div', { class: 'row2' },
-      h('div', {}, h('label', {}, 'Neçə məhsul çəkilsin (default 8)'), limitInp),
+      h('div', {}, h('label', {}, 'Neçə məhsul çəkilsin (default 8)'), catLimitInp),
       h('div', {}, h('label', {}, 'Çəkilmə qaydası'), modeSel)),
-    h('div', { class: 'manual-wrap' }, h('label', {}, 'Əllə seçiləcək məhsullar'), manualBox));
+    manualWrap);
 
   const prodGroup = h('div', {},
     h('div', { class: 'row2' },
       h('div', {}, h('label', {}, 'Başlanğıc sıra (offset)'), offsetInp),
-      h('div', {}, h('label', {}, 'İlk göstəriləcək say'), limitInp)));
+      h('div', {}, h('label', {}, 'İlk göstəriləcək say'), prodLimitInp)));
 
   const adGroup = h('div', {},
     h('label', {}, 'Banner seçin'), adSel.options.length ? adSel : h('div', { class: 'note' }, 'Reklam tapılmadı.'));
@@ -1469,7 +1472,7 @@ function openFeedBlockDlg(item = null, presetType = 'category') {
     catGroup.hidden = t !== 'category';
     prodGroup.hidden = t !== 'products';
     adGroup.hidden = t !== 'ad';
-    manualBox.parentElement.hidden = t !== 'category' || modeSel.value !== 'manual';
+    manualWrap.hidden = t !== 'category' || modeSel.value !== 'manual';
   };
   typeSel.addEventListener('change', syncVisibility);
   modeSel.addEventListener('change', syncVisibility);
@@ -1480,11 +1483,14 @@ function openFeedBlockDlg(item = null, presetType = 'category') {
     e.preventDefault(); err.textContent = '';
     const type = typeSel.value;
     const feed = getFeed();
+    const limitVal = type === 'category'
+      ? Math.max(1, Math.min(50, parseInt(catLimitInp.value, 10) || 8))
+      : Math.max(1, Math.min(50, parseInt(prodLimitInp.value, 10) || CFG.HOME_STEP));
     const payload = {
       type,
       title: titleInp.value.trim(),
       category: catSel.value || '',
-      limit: Math.max(1, Math.min(50, parseInt(limitInp.value, 10) || (type === 'products' ? CFG.HOME_STEP : 8))),
+      limit: limitVal,
       offset: Math.max(0, parseInt(offsetInp.value, 10) || 0),
       mode: modeSel.value || 'newest',
       skus: Array.from(selectedSkus),
@@ -1920,6 +1926,7 @@ document.addEventListener('keydown', e => {
 
 renderDrawer();
 renderChips();
+rebuild();
 load().then(checkAdmin);
 })();
 </script>
