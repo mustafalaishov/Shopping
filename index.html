@@ -58,7 +58,7 @@ header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:
 .drawer-item:hover{border-color:var(--accent);color:var(--accent)}
 .drawer-empty{padding:20px 14px;text-align:center;color:var(--muted);font-size:.88rem}
 
-/* Full-screen custom page viewer */
+/* Full-screen custom page viewer (above admin for preview) */
 .page-view{position:fixed;inset:0;z-index:75;background:var(--surface);display:none;flex-direction:column;overscroll-behavior:none}
 .page-view.on{display:flex}
 .page-head{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
@@ -78,29 +78,12 @@ main{max-width:1080px;margin:0 auto;padding:14px 14px 44px}
 @media(min-width:680px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
 @media(min-width:980px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 
-/* Home feed blocks */
-.feed{display:flex;flex-direction:column;gap:16px}
-.feed-section{display:flex;flex-direction:column;gap:10px}
-.feed-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 2px}
-.feed-title{font-size:1.05rem;font-weight:800;letter-spacing:-.01em;color:var(--ink)}
-.feed-all{font-size:.82rem;font-weight:700;color:var(--accent);padding:4px 8px;border-radius:8px;background:rgba(211,47,47,.08)}
-.feed-all:hover{background:rgba(211,47,47,.14)}
-.feed-more{display:block;margin:4px auto 0;width:auto;min-width:210px}
-
-/* Horizontal scrollable category strip */
-.hscroll{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity}
-.hscroll::-webkit-scrollbar{display:none}
-.hscroll .card{flex:0 0 172px;scroll-snap-align:start}
-@media(min-width:680px){.hscroll .card{flex:0 0 210px}}
-@media(min-width:980px){.hscroll .card{flex:0 0 232px}}
-
 .card,.subcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;min-width:0;height:100%;content-visibility:auto;contain-intrinsic-size:320px}
 .subcard{transition:transform .14s ease,border-color .14s ease}
 .subcard:hover{border-color:var(--accent);transform:translateY(-2px)}
-.imgwrap{aspect-ratio:1/1;background:var(--bg);overflow:hidden;flex-shrink:0;display:grid;place-items:center;position:relative}
+.imgwrap{aspect-ratio:1/1;background:var(--bg);overflow:hidden;flex-shrink:0;display:grid;place-items:center}
 .imgwrap img,.ph{width:100%;height:100%;object-fit:cover;display:block}
 .imgwrap .sub-em{font-size:3.2rem;line-height:1}
-.sub-badge{position:absolute;top:8px;left:8px;z-index:2;max-width:calc(100% - 16px);padding:3px 9px;border-radius:999px;background:rgba(20,23,28,.78);backdrop-filter:blur(4px);color:#fff;font-size:.7rem;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
 .ph{display:grid;place-items:center;color:var(--muted);font-size:.8rem;padding:12px;text-align:center}
 .body{padding:11px;display:flex;flex-direction:column;gap:7px;flex:1;min-width:0;justify-content:space-between}
 .title{font-weight:700;line-height:1.25;height:2.5em;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;font-size:.9rem}
@@ -119,6 +102,7 @@ main{max-width:1080px;margin:0 auto;padding:14px 14px 44px}
 .btn.sm{height:34px;width:auto;font-size:.8rem;padding:0 12px}
 .btn.del{background:#fde8e8;color:var(--bad)}
 .btn:disabled{opacity:.6;cursor:wait}
+.more{display:block;margin:20px auto 0;width:auto;min-width:210px}
 .pager{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:22px}
 .pg{min-width:40px;height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);font-weight:700;font-size:.88rem;display:inline-flex;align-items:center;justify-content:center}
 .pg.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
@@ -205,7 +189,7 @@ main{max-width:1080px;margin:0 auto;padding:14px 14px 44px}
 .arow .th img{width:100%;height:100%;object-fit:cover}
 .arow .tx{flex:1;min-width:0}
 .arow .tx b{display:block;font-size:.9rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.arow .tx span{font-size:.78rem;color:var(--muted);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.arow .tx span{font-size:.78rem;color:var(--muted)}
 .arow .acts{display:flex;gap:6px;flex-wrap:wrap;flex-shrink:0}
 .cat-group{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-card);padding:12px;display:flex;flex-direction:column;gap:8px}
 .cat-subs{padding-left:14px;border-left:2px solid var(--line);display:flex;flex-direction:column;gap:6px}
@@ -215,7 +199,7 @@ main{max-width:1080px;margin:0 auto;padding:14px 14px 44px}
 
 .dscrim{position:fixed;inset:0;background:rgba(10,13,20,.6);z-index:85;display:none;touch-action:none}
 .dscrim.on{display:block}
-.dlg{position:fixed;z-index:86;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,94vw);max-height:92vh;overflow:auto;overscroll-behavior:contain;background:var(--surface);border-radius:18px;padding:18px;display:none}
+.dlg{position:fixed;z-index:86;left:50%;top:50%;transform:translate(-50%,-50%);width:min(540px,94vw);max-height:92vh;overflow:auto;overscroll-behavior:contain;background:var(--surface);border-radius:18px;padding:18px;display:none}
 .dlg.on{display:block}
 .dlg h3{font-size:1.1rem;margin-bottom:6px}
 .dlg label{display:block;font-weight:700;font-size:.82rem;margin:12px 0 4px}
@@ -274,8 +258,8 @@ main{max-width:1080px;margin:0 auto;padding:14px 14px 44px}
       </select>
     </label>
   </div>
-  <div class="feed" id="feed"></div>
-  <div class="grid" id="view" hidden></div>
+  <div class="grid" id="view"></div>
+  <button class="btn ghost more" id="more" type="button" hidden>Daha çox göstər</button>
   <nav class="pager" id="pager" aria-label="Səhifələr" hidden></nav>
 </main>
 
@@ -308,7 +292,6 @@ const CFG = {
   PHONE: '995598987848',
   CUR: '₾',
   PAGE: 20,
-  HOME_STEP: 4,
   TTL: 10 * 60 * 1000,
   AD_CAT: 'Reklam',
   WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx2oWuqeqxl4mqCUSUrdAh1NwVvlag-9JCyIe3CWQTRDJzGnLdVtwu9axn9ZXrcfbaW/exec',
@@ -320,8 +303,7 @@ const CFG = {
   KEY_SESSION: 'trendabi.admin',
   KEY_ICONS: 'trendabi.icons.v1',
   KEY_VIDEOS: 'trendabi.videos.v1',
-  KEY_PAGES: 'trendabi.pages.v2',
-  KEY_FEED: 'trendabi.homefeed.v1'
+  KEY_PAGES: 'trendabi.pages.v2'
 };
 const URL_GVIZ = `https://docs.google.com/spreadsheets/d/${CFG.ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(CFG.SHEET)}`;
 const URL_CSV = `https://docs.google.com/spreadsheets/d/${CFG.ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(CFG.SHEET)}`;
@@ -686,78 +668,7 @@ function childCatsOf(parentName) {
     .sort((a, b) => a.name.localeCompare(b.name, 'az'));
 }
 
-/* ===================== HOME FEED BLOCKS ===================== */
-function getFeed() {
-  const list = ls.get(CFG.KEY_FEED, null);
-  if (Array.isArray(list) && list.length) return list;
-  return [{ id: 'blk_init_products', type: 'products', title: '', offset: 0, limit: CFG.HOME_STEP }];
-}
-function saveFeed(list) { ls.set(CFG.KEY_FEED, list); }
-function seededShuffle(arr, seedStr) {
-  const out = arr.slice();
-  let hVal = 2166136261;
-  for (let i = 0; i < seedStr.length; i++) {
-    hVal ^= seedStr.charCodeAt(i);
-    hVal = Math.imul(hVal, 16777619);
-  }
-  const rand = () => {
-    hVal ^= hVal << 13;
-    hVal ^= hVal >>> 17;
-    hVal ^= hVal << 5;
-    return (hVal >>> 0) / 4294967296;
-  };
-  for (let i = out.length - 1; i > 0; i--) {
-    const j = Math.floor(rand() * (i + 1));
-    [out[i], out[j]] = [out[j], out[i]];
-  }
-  return out;
-}
-function getBlockSubBadge(p, parentCategory) {
-  const pk = fold(parentCategory);
-  const toks = itemTokens(p);
-  const hit = toks.find(t => t.pFold === pk && t.cFold);
-  if (hit) return hit.child;
-  const anyChild = toks.find(t => t.cFold);
-  if (anyChild) return anyChild.child;
-  return parentCategory || '';
-}
-function resolveCategoryBlockProducts(blk) {
-  const pk = fold(blk.category || '');
-  const pool = regular().filter(p => itemTokens(p).some(t => t.pFold === pk));
-  const limit = Math.max(1, Math.min(50, parseInt(blk.limit, 10) || 8));
-  const mode = blk.mode || 'newest';
-
-  if (mode === 'manual') {
-    const skus = Array.isArray(blk.skus) ? blk.skus : [];
-    const bySku = new Map(regular().map(p => [p.sku, p]));
-    const picked = [];
-    for (const s of skus) {
-      const hit = bySku.get(s);
-      if (hit && !picked.includes(hit)) picked.push(hit);
-      if (picked.length >= limit) break;
-    }
-    return picked;
-  }
-  if (mode === 'oldest') {
-    return pool.slice().sort((a, b) => (a.row - b.row) || (a.order - b.order)).slice(0, limit);
-  }
-  if (mode === 'random') {
-    return seededShuffle(pool, `${blk.id || ''}:${blk.category || ''}:${pool.length}`).slice(0, limit);
-  }
-  return pool.slice().sort((a, b) => (b.row - a.row) || (b.order - a.order)).slice(0, limit);
-}
-function resolveAdBlockItem(blk) {
-  const ads = products.filter(p => p.ad && p.images[0]).sort((a, b) => (a.row - b.row) || (a.order - b.order));
-  if (!ads.length) return null;
-  if (blk.adSku) {
-    const hit = ads.find(a => a.sku === blk.adSku);
-    if (hit) return hit;
-  }
-  const idx = Math.max(0, parseInt(blk.adIndex, 10) || 0);
-  return ads[idx % ads.length];
-}
-
-let products = [], entries = [], activeCat = '', activeSubCat = '', catPage = 1, skipSubCardsOnce = false, sortMode = 'default';
+let products = [], entries = [], shown = 0, activeCat = '', activeSubCat = '', catPage = 1, skipSubCardsOnce = false, sortMode = 'default';
 const regular = () => products.filter(p => !p.ad);
 const itemCats = p => Array.isArray(p.catList) && p.catList.length ? p.catList : splitCats(p.cat);
 const itemTokens = p => Array.isArray(p.tokens) && p.tokens.length ? p.tokens : itemCats(p).map(parseCatToken);
@@ -778,7 +689,7 @@ function formatCatPath(p) {
 function sortProducts(list, mode = sortMode, descDefault = false) {
   const arr = list.slice();
   if (mode === 'price-asc') return arr.sort((a, b) => a.price - b.price || (a.row - b.row));
-  if (mode === 'price-desc') return arr.sort((a, b) => b.price - a.price || (a.row - a.row));
+  if (mode === 'price-desc') return arr.sort((a, b) => b.price - a.price || (a.row - b.row));
   if (mode === 'newest') return arr.sort((a, b) => (b.row - a.row) || (b.order - a.order));
   if (mode === 'oldest') return arr.sort((a, b) => (a.row - b.row) || (a.order - a.order));
   return descDefault
@@ -843,12 +754,10 @@ function waUrl(p) {
 function waBtn(p, label, stop) {
   return h('a', { class: 'btn wa', href: waUrl(p), target: '_blank', rel: 'noopener noreferrer', onclick: stop ? e => e.stopPropagation() : null }, label);
 }
-function card(p, badgeText = '') {
-  const wrap = h('div', { class: 'imgwrap' }, pic(p.images, p.name));
-  if (badgeText) wrap.append(h('span', { class: 'sub-badge' }, badgeText));
+function card(p) {
   const el = h('article', { class: 'card', tabindex: '0', role: 'button', 'aria-label': p.name, onclick: () => openModal(p),
     onkeydown: e => { if (e.target === el && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openModal(p); } } },
-    wrap,
+    h('div', { class: 'imgwrap' }, pic(p.images, p.name)),
     h('div', { class: 'body' },
       h('h3', { class: 'title' + (p.name.length > 52 ? ' xlong' : p.name.length > 34 ? ' long' : '') }, p.name),
       h('div', { class: 'price' }, money(p.price)),
@@ -959,142 +868,33 @@ function renderChips() {
     }, ic, c || 'Hamısı');
   }));
 }
-function hidePager() {
+function hideMoreAndPager() {
+  $('#more').hidden = true;
   $('#pager').hidden = true;
   $('#pager').replaceChildren();
-}
-function renderHomeFeed() {
-  const feed = $('#feed');
-  const view = $('#view');
-  view.hidden = true;
-  view.replaceChildren();
-  hidePager();
-  feed.hidden = false;
-
-  const regAll = regular().slice().sort((a, b) => (b.row - a.row) || (b.order - a.order));
-  const feedBlocks = getFeed();
-  const frag = document.createDocumentFragment();
-  let hasAnyContent = false;
-  let runningOffset = 0;
-
-  feedBlocks.forEach((blk, blkIdx) => {
-    if (blk.type === 'ad') {
-      const adItem = resolveAdBlockItem(blk);
-      if (!adItem) return;
-      hasAnyContent = true;
-      frag.append(h('div', { class: 'grid' }, adBanner(adItem)));
-      return;
-    }
-
-    if (blk.type === 'category') {
-      const items = resolveCategoryBlockProducts(blk);
-      if (!items.length) return;
-      hasAnyContent = true;
-      const row = h('div', { class: 'hscroll' });
-      items.forEach(p => row.append(card(p, getBlockSubBadge(p, blk.category))));
-      frag.append(h('section', { class: 'feed-section' },
-        h('div', { class: 'feed-head' },
-          h('h2', { class: 'feed-title' }, blk.title || blk.category || 'Kateqoriya'),
-          blk.category ? h('button', {
-            class: 'feed-all',
-            type: 'button',
-            onclick: () => {
-              activeCat = blk.category;
-              activeSubCat = '';
-              skipSubCardsOnce = false;
-              catPage = 1;
-              renderChips();
-              rebuild();
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-          }, 'Hamısına bax ›') : null),
-        row));
-      return;
-    }
-
-    const start = Math.max(0, parseInt(blk.offset, 10) || runningOffset);
-    const limit = Math.max(CFG.HOME_STEP, parseInt(blk.limit, 10) || CFG.HOME_STEP);
-    const slice = regAll.slice(start, start + limit);
-    runningOffset = Math.max(runningOffset, start + limit);
-    if (!slice.length) return;
-    hasAnyContent = true;
-
-    const sec = h('section', { class: 'feed-section' });
-    if (blk.title) sec.append(h('div', { class: 'feed-head' }, h('h2', { class: 'feed-title' }, blk.title)));
-    sec.append(h('div', { class: 'grid' }, ...slice.map(p => card(p))));
-    if (start + limit < regAll.length) {
-      sec.append(h('button', {
-        class: 'btn ghost feed-more',
-        type: 'button',
-        onclick: () => {
-          const updated = getFeed();
-          if (updated[blkIdx]) {
-            updated[blkIdx].limit = limit + CFG.HOME_STEP;
-            saveFeed(updated);
-            renderHomeFeed();
-          }
-        }
-      }, 'Daha çox göstər'));
-    }
-    frag.append(sec);
-  });
-
-  if (!hasAnyContent) {
-    if (regAll.length) {
-      const slice = regAll.slice(0, CFG.HOME_STEP);
-      frag.append(h('section', { class: 'feed-section' },
-        h('div', { class: 'grid' }, ...slice.map(p => card(p))),
-        regAll.length > CFG.HOME_STEP ? h('button', {
-          class: 'btn ghost feed-more',
-          type: 'button',
-          onclick: () => {
-            const updated = getFeed();
-            const firstProd = updated.find(b => b.type === 'products');
-            if (firstProd) firstProd.limit = slice.length + CFG.HOME_STEP;
-            else updated.push({ id: 'blk_' + Date.now().toString(36), type: 'products', title: '', offset: 0, limit: slice.length + CFG.HOME_STEP });
-            saveFeed(updated);
-            renderHomeFeed();
-          }
-        }, 'Daha çox göstər') : null));
-    } else {
-      frag.append(h('div', { class: 'state' }, h('h2', {}, 'Məhsul tapılmadı'), h('p', {}, 'Axtarışı və ya kateqoriyanı dəyişib yenidən cəhd edin.')));
-    }
-  }
-
-  feed.replaceChildren(frag);
 }
 function rebuild() {
   const q = fold($('#q').value.trim());
   const isSearching = q.length > 0;
   $('#searchBox').classList.toggle('has', !!$('#q').value);
 
-  const feed = $('#feed');
   const view = $('#view');
   const catFold = activeCat ? fold(activeCat) : '';
   const subFold = activeSubCat ? fold(activeSubCat) : '';
 
   if (isSearching) {
-    feed.hidden = true;
-    view.hidden = false;
     $('#toolbar').hidden = false;
-    hidePager();
+    $('#pager').hidden = true;
+    $('#pager').replaceChildren();
     entries = sortProducts(regular().filter(p => matchesProductFilter(p, q, catFold, subFold)), sortMode, false);
-    view.replaceChildren();
-    if (!entries.length) {
-      view.append(h('div', { class: 'state' }, h('h2', {}, 'Məhsul tapılmadı'), h('p', {}, 'Axtarışı və ya kateqoriyanı dəyişib yenidən cəhd edin.')));
-      return;
-    }
-    const frag = document.createDocumentFragment();
-    entries.slice(0, CFG.PAGE).forEach(p => frag.append(card(p)));
-    view.append(frag);
+    shown = 0;
+    draw(true);
     return;
   }
 
   if (activeCat && !activeSubCat && !skipSubCardsOnce) {
-    feed.hidden = true;
-    view.hidden = false;
     $('#toolbar').hidden = true;
-    hidePager();
+    hideMoreAndPager();
     const subs = childCatsOf(activeCat);
     view.replaceChildren();
     if (!subs.length) {
@@ -1108,15 +908,14 @@ function rebuild() {
   }
 
   if (activeCat) {
-    feed.hidden = true;
-    view.hidden = false;
     $('#toolbar').hidden = false;
+    $('#more').hidden = true;
     const list = sortProducts(regular().filter(p => matchesProductFilter(p, '', catFold, subFold)), sortMode, true);
 
     view.replaceChildren();
     if (!list.length) {
       view.append(h('div', { class: 'state' }, h('h2', {}, 'Məhsul tapılmadı'), h('p', {}, 'Bu bölmədə hələ məhsul yoxdur.')));
-      hidePager();
+      hideMoreAndPager();
       return;
     }
     const totalPages = Math.max(1, Math.ceil(list.length / CFG.PAGE));
@@ -1130,7 +929,15 @@ function rebuild() {
   }
 
   $('#toolbar').hidden = true;
-  renderHomeFeed();
+  $('#pager').hidden = true;
+  $('#pager').replaceChildren();
+
+  entries = products
+    .filter(p => !p.ad || !!p.images[0])
+    .sort((a, b) => (a.row - b.row) || (a.order - b.order));
+
+  shown = 0;
+  draw(true);
 }
 function renderPager(totalPages) {
   const pager = $('#pager');
@@ -1147,11 +954,36 @@ function renderPager(totalPages) {
   }
   pager.replaceChildren(...btns);
 }
+function draw(reset) {
+  const view = $('#view');
+  if (reset) view.replaceChildren();
+  if (!entries.length) {
+    view.append(h('div', { class: 'state' }, h('h2', {}, 'Məhsul tapılmadı'), h('p', {}, 'Axtarışı və ya kateqoriyanı dəyişib yenidən cəhd edin.')));
+    hideMoreAndPager();
+    return;
+  }
+  const frag = document.createDocumentFragment();
+  entries.slice(shown, shown + CFG.PAGE).forEach(p => frag.append(p.ad ? adBanner(p) : card(p)));
+  view.append(frag);
+  shown = Math.min(entries.length, shown + CFG.PAGE);
+  $('#more').hidden = shown >= entries.length;
+}
 
-/* ===================== POP-UP LIGHTBOX ===================== */
+/* ===================== POP-UP LIGHTBOX (SWIPE + NAV + BAR + PINCH ZOOM) ===================== */
 const lbState = {
-  items: [], index: 0, alt: '', scale: 1, tx: 0, ty: 0, mode: '',
-  startDist: 0, startScale: 1, startX: 0, lastX: 0, lastY: 0, swipeDX: 0
+  items: [],
+  index: 0,
+  alt: '',
+  scale: 1,
+  tx: 0,
+  ty: 0,
+  mode: '',
+  startDist: 0,
+  startScale: 1,
+  startX: 0,
+  lastX: 0,
+  lastY: 0,
+  swipeDX: 0
 };
 function applyLbTransform(img) {
   if (!img) return;
@@ -1176,7 +1008,13 @@ function renderLightboxSlide() {
   $('#lb').classList.toggle('is-video', isVid);
   $('#lbCounter').textContent = hasMulti ? `${lbState.index + 1} / ${lbState.items.length}` : '';
   $('#lbCounter').hidden = !hasMulti;
-  stage.replaceChildren(isVid ? renderVideoPlayer(item.src) : h('img', { src: item.src, alt: lbState.alt || '', draggable: 'false' }));
+
+  if (isVid) {
+    stage.replaceChildren(renderVideoPlayer(item.src));
+  } else {
+    const img = h('img', { src: item.src, alt: lbState.alt || '', draggable: 'false' });
+    stage.replaceChildren(img);
+  }
 }
 function openLightbox(items, startIndex = 0, alt = '') {
   const list = Array.isArray(items) ? items : (items ? [{ type: 'image', src: items }] : []);
@@ -1203,12 +1041,15 @@ function closeLightbox() {
     if (cur?.type === 'video') return;
     const img = stage.querySelector('img');
     if (e.touches.length === 2) {
-      e.preventDefault(); lbState.mode = 'pinch';
+      e.preventDefault();
+      lbState.mode = 'pinch';
       lbState.startDist = Math.max(10, dist(e.touches[0], e.touches[1]));
       lbState.startScale = lbState.scale;
     } else if (e.touches.length === 1) {
       lbState.mode = lbState.scale > 1 ? 'pan' : 'swipe';
-      lbState.startX = e.touches[0].clientX; lbState.lastX = e.touches[0].clientX; lbState.lastY = e.touches[0].clientY;
+      lbState.startX = e.touches[0].clientX;
+      lbState.lastX = e.touches[0].clientX;
+      lbState.lastY = e.touches[0].clientY;
       lbState.swipeDX = 0;
       if (img) img.style.transition = 'none';
     }
@@ -1229,13 +1070,16 @@ function closeLightbox() {
       lbState.lastX = x; lbState.lastY = y;
       if (lbState.scale > 1 && lbState.mode === 'pan') {
         e.preventDefault();
-        const maxX = (lbState.scale - 1) * 180, maxY = (lbState.scale - 1) * 220;
+        const maxX = (lbState.scale - 1) * 180;
+        const maxY = (lbState.scale - 1) * 220;
         lbState.tx = Math.min(maxX, Math.max(-maxX, lbState.tx + dx));
         lbState.ty = Math.min(maxY, Math.max(-maxY, lbState.ty + dy));
         applyLbTransform(img);
       } else if (lbState.mode === 'swipe') {
         lbState.swipeDX = x - lbState.startX;
-        if (img && lbState.items.length > 1) img.style.transform = `translate3d(${lbState.swipeDX}px, 0, 0) scale(1)`;
+        if (img && lbState.items.length > 1) {
+          img.style.transform = `translate3d(${lbState.swipeDX}px, 0, 0) scale(1)`;
+        }
       }
     }
   }, { passive: false });
@@ -1246,12 +1090,15 @@ function closeLightbox() {
     if (cur?.type !== 'video' && lbState.mode === 'swipe' && lbState.items.length > 1) {
       if (lbState.swipeDX < -60) { stepLightbox(1); return; }
       if (lbState.swipeDX > 60) { stepLightbox(-1); return; }
-      lbState.swipeDX = 0; applyLbTransform(img);
+      lbState.swipeDX = 0;
+      applyLbTransform(img);
     }
     if (e.touches.length === 0) lbState.mode = '';
     else if (e.touches.length === 1) {
       lbState.mode = lbState.scale > 1 ? 'pan' : 'swipe';
-      lbState.startX = e.touches[0].clientX; lbState.lastX = e.touches[0].clientX; lbState.lastY = e.touches[0].clientY;
+      lbState.startX = e.touches[0].clientX;
+      lbState.lastX = e.touches[0].clientX;
+      lbState.lastY = e.touches[0].clientY;
     }
   });
   let lastTap = 0;
@@ -1263,7 +1110,8 @@ function closeLightbox() {
       lbState.scale = lbState.scale > 1 ? 1 : 2.2;
       if (lbState.scale === 1) { lbState.tx = 0; lbState.ty = 0; }
       applyLbTransform(stage.querySelector('img'));
-      lastTap = 0; return;
+      lastTap = 0;
+      return;
     }
     lastTap = now;
     setTimeout(() => { if (Date.now() - lastTap >= 280 && lbState.scale === 1) closeLightbox(); }, 290);
@@ -1277,11 +1125,15 @@ function openModal(p, push = true) {
   const mediaItems = p.images.map(src => ({ type: 'image', src }));
   if (hasVideo) mediaItems.push({ type: 'video', src: p.video });
 
-  let currentIdx = 0, currentMode = 'image';
+  let currentIdx = 0;
+  let currentMode = 'image';
   const pc = h('div', { class: 'mpic' }, pic(p.images, p.name));
   if (p.images.length) {
     pc.append(h('span', { class: 'zoomhint' }, 'Böyütmək üçün toxun'));
-    pc.addEventListener('click', () => { if (currentMode !== 'video') openLightbox(mediaItems, currentIdx, p.name); });
+    pc.addEventListener('click', () => {
+      if (currentMode === 'video') return;
+      openLightbox(mediaItems, currentIdx, p.name);
+    });
   }
   const info = h('div', { class: 'minfo' });
   if (p.images.length > 1 || hasVideo) {
@@ -1291,23 +1143,35 @@ function openModal(p, push = true) {
       const t = h('div', {
         class: 'thumb' + (i ? '' : ' active'),
         onclick: () => {
-          currentIdx = i; currentMode = 'image'; pc.classList.remove('video-mode');
-          pc.replaceChildren(h('img', { src: url, alt: p.name, referrerpolicy: 'no-referrer', draggable: 'false' }), h('span', { class: 'zoomhint' }, 'Böyütmək üçün toxun'));
-          allThumbs.forEach(x => x.classList.remove('active')); t.classList.add('active');
+          currentIdx = i;
+          currentMode = 'image';
+          pc.classList.remove('video-mode');
+          const img = h('img', { src: url, alt: p.name, referrerpolicy: 'no-referrer', draggable: 'false' });
+          const hint = h('span', { class: 'zoomhint' }, 'Böyütmək üçün toxun');
+          pc.replaceChildren(img, hint);
+          allThumbs.forEach(x => x.classList.remove('active'));
+          t.classList.add('active');
         }
       }, h('img', { src: url, alt: p.name, referrerpolicy: 'no-referrer', draggable: 'false' }));
-      allThumbs.push(t); th.append(t);
+      allThumbs.push(t);
+      th.append(t);
     });
     if (hasVideo) {
+      const vidIdx = p.images.length;
       const vt = h('div', {
-        class: 'thumb vthumb', title: 'Tanıtım videosu',
+        class: 'thumb vthumb',
+        title: 'Tanıtım videosu',
         onclick: () => {
-          currentIdx = p.images.length; currentMode = 'video'; pc.classList.add('video-mode');
+          currentIdx = vidIdx;
+          currentMode = 'video';
+          pc.classList.add('video-mode');
           pc.replaceChildren(renderVideoPlayer(p.video));
-          allThumbs.forEach(x => x.classList.remove('active')); vt.classList.add('active');
+          allThumbs.forEach(x => x.classList.remove('active'));
+          vt.classList.add('active');
         }
       }, '▶ VİDEO');
-      allThumbs.push(vt); th.append(vt);
+      allThumbs.push(vt);
+      th.append(vt);
     }
     info.append(th);
   }
@@ -1319,11 +1183,17 @@ function openModal(p, push = true) {
   const foot = h('div', { class: 'mfoot' }, waBtn(p, 'WhatsApp ilə məlumat al'));
 
   const copyBtn = h('button', {
-    class: 'copy-btn', type: 'button',
+    class: 'copy-btn',
+    type: 'button',
     onclick: async () => {
       const ok = await copyText(productLink(p));
-      if (ok) { copyBtn.textContent = 'Kopyalandı'; toast('Məhsul linki kopyalandı'); setTimeout(() => { copyBtn.textContent = 'Kopyala'; }, 1600); }
-      else toast('Link kopyalana bilmədi');
+      if (ok) {
+        copyBtn.textContent = 'Kopyalandı';
+        toast('Məhsul linki kopyalandı');
+        setTimeout(() => { copyBtn.textContent = 'Kopyala'; }, 1600);
+      } else {
+        toast('Link kopyalana bilmədi');
+      }
     }
   }, 'Kopyala');
 
@@ -1354,9 +1224,9 @@ async function load(force = false) {
   if (ok && !force) { setProducts(c.items); openFromLink(); if (Date.now() - c.t < CFG.TTL) return; }
   try { const items = await fetchCatalog(); cacheSet(items); setProducts(items); openFromLink(); }
   catch (err) {
-    renderChips(); hidePager();
+    renderChips();
+    hideMoreAndPager();
     if (products.length) { if (force) toast('Yenilənmədi: ' + err.message); return; }
-    $('#feed').hidden = true; $('#view').hidden = false;
     $('#view').replaceChildren(h('div', { class: 'state' }, h('h2', {}, 'Məhsullar yüklənmədi'), h('p', {}, err.message),
       h('button', { class: 'btn wa', type: 'button', onclick: () => load(true) }, 'Yenidən cəhd et')));
   }
@@ -1365,7 +1235,11 @@ async function load(force = false) {
 /* ===================== ADMIN ===================== */
 const authed = () => sessionStorage.getItem(CFG.KEY_SESSION) === '1';
 const wantsAdmin = () => /(^|[?&])admin-login2027(&|=|$)/.test(location.search) || location.hash === '#admin-login2027';
-let tab = 'p', admSearch = '', admProdSort = 'default', admAdSort = 'newest', admSearchTimer = null;
+let tab = 'p';
+let admSearch = '';
+let admProdSort = 'default';
+let admAdSort = 'newest';
+let admSearchTimer = null;
 
 function showDlg(node) { $('#dlg').replaceChildren(node); $('#dlg').classList.add('on'); $('#dscrim').classList.add('on'); syncScrollLock(); }
 function closeDlg() { $('#dlg').classList.remove('on'); $('#dscrim').classList.remove('on'); syncScrollLock(); }
@@ -1388,8 +1262,9 @@ function checkAdmin() { if (wantsAdmin()) authed() ? openAdmin() : openLogin(); 
 
 async function api(action, data) {
   let r;
-  try { r = await fetch(CFG.WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, email: CFG.ADMIN_EMAIL, password: CFG.ADMIN_PASS, ...data }) }); }
-  catch { throw new Error('Apps Script ünvanına qoşulmaq alınmadı.'); }
+  try {
+    r = await fetch(CFG.WEB_APP_URL, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, email: CFG.ADMIN_EMAIL, password: CFG.ADMIN_PASS, ...data }) });
+  } catch { throw new Error('Apps Script ünvanına qoşulmaq alınmadı.'); }
   let j; try { j = await r.json(); } catch { throw new Error('Apps Script cavabı oxunmadı (Web App "Anyone" üçün yayımlanıb?).'); }
   if (!j.ok) throw new Error(j.error || 'Xəta baş verdi.');
   return j;
@@ -1405,166 +1280,74 @@ function csvExport() {
   const a = h('a', { href: URL.createObjectURL(blob), download: 'trendabi-urunler.csv' }); document.body.append(a); a.click(); a.remove();
 }
 
-/* Home Feed Block Dialog in Admin */
-function openFeedBlockDlg(item = null, presetType = 'category') {
-  const parents = parentCats();
-  const ads = products.filter(p => p.ad && p.images[0]);
-
-  const typeSel = h('select', {},
-    h('option', { value: 'category', selected: (item?.type || presetType) === 'category' }, 'Kateqoriya şeridi (yan yana kaydırılan)'),
-    h('option', { value: 'products', selected: (item?.type || presetType) === 'products' }, 'Məhsul bloku (+4 Daha çox göstər)'),
-    h('option', { value: 'ad', selected: (item?.type || presetType) === 'ad' }, 'Reklam banneri'));
-
-  const titleInp = h('input', { type: 'text', placeholder: 'Məs: Ev məhsulları (boş buraxılsa kateqoriya adı yazılır)', '.value': item?.title || '' });
-
-  const catSel = h('select', {});
-  parents.forEach(p => catSel.append(h('option', { value: p, selected: fold(item?.category) === fold(p) }, p)));
-
-  const catLimitInp = h('input', { type: 'number', min: '1', max: '50', value: String(item?.type === 'category' ? (item?.limit ?? 8) : 8) });
-  const prodLimitInp = h('input', { type: 'number', min: '1', max: '50', value: String(item?.type === 'products' ? (item?.limit ?? CFG.HOME_STEP) : CFG.HOME_STEP) });
-  const offsetInp = h('input', { type: 'number', min: '0', value: String(item?.offset ?? 0) });
-
-  const modeSel = h('select', {},
-    h('option', { value: 'newest', selected: (item?.mode || 'newest') === 'newest' }, 'Yeni → Köhnə (default)'),
-    h('option', { value: 'random', selected: item?.mode === 'random' }, 'Random'),
-    h('option', { value: 'oldest', selected: item?.mode === 'oldest' }, 'Köhnə → Yeni'),
-    h('option', { value: 'manual', selected: item?.mode === 'manual' }, 'Əllə seçim (manual)'));
-
-  const adSel = h('select', {});
-  ads.forEach((a, i) => adSel.append(h('option', { value: a.sku, selected: item?.adSku === a.sku || (!item?.adSku && i === (item?.adIndex || 0)) }, `${a.name} (${a.sku})`));
-
-  const manualBox = h('div', { class: 'tree-box' });
-  const selectedSkus = new Set(Array.isArray(item?.skus) ? item.skus : []);
-  const rebuildManualBox = () => {
-    const pk = fold(catSel.value);
-    const pool = regular().filter(p => itemTokens(p).some(t => t.pFold === pk));
-    const list = pool.length ? pool : regular();
-    manualBox.replaceChildren(...list.map(p => {
-      const chk = h('input', { type: 'checkbox', checked: selectedSkus.has(p.sku) });
-      chk.addEventListener('change', () => {
-        if (chk.checked) selectedSkus.add(p.sku);
-        else selectedSkus.delete(p.sku);
-      });
-      return h('label', { style: 'margin:0;font-weight:500;display:flex;align-items:center;gap:8px;cursor:pointer' }, chk, `${p.name} (${p.sku})`);
-    }));
-  };
-  catSel.addEventListener('change', rebuildManualBox);
-  rebuildManualBox();
-
-  const manualWrap = h('div', {}, h('label', {}, 'Əllə seçiləcək məhsullar'), manualBox);
-  const catGroup = h('div', {},
-    h('label', {}, 'Ana kateqoriya'), catSel,
-    h('div', { class: 'row2' },
-      h('div', {}, h('label', {}, 'Neçə məhsul çəkilsin (default 8)'), catLimitInp),
-      h('div', {}, h('label', {}, 'Çəkilmə qaydası'), modeSel)),
-    manualWrap);
-
-  const prodGroup = h('div', {},
-    h('div', { class: 'row2' },
-      h('div', {}, h('label', {}, 'Başlanğıc sıra (offset)'), offsetInp),
-      h('div', {}, h('label', {}, 'İlk göstəriləcək say'), prodLimitInp)));
-
-  const adGroup = h('div', {},
-    h('label', {}, 'Banner seçin'), adSel.options.length ? adSel : h('div', { class: 'note' }, 'Reklam tapılmadı.'));
-
-  const syncVisibility = () => {
-    const t = typeSel.value;
-    catGroup.hidden = t !== 'category';
-    prodGroup.hidden = t !== 'products';
-    adGroup.hidden = t !== 'ad';
-    manualWrap.hidden = t !== 'category' || modeSel.value !== 'manual';
-  };
-  typeSel.addEventListener('change', syncVisibility);
-  modeSel.addEventListener('change', syncVisibility);
-  syncVisibility();
-
-  const err = h('div', { class: 'err', role: 'alert' });
-  const form = h('form', { onsubmit: e => {
-    e.preventDefault(); err.textContent = '';
-    const type = typeSel.value;
-    const feed = getFeed();
-    const limitVal = type === 'category'
-      ? Math.max(1, Math.min(50, parseInt(catLimitInp.value, 10) || 8))
-      : Math.max(1, Math.min(50, parseInt(prodLimitInp.value, 10) || CFG.HOME_STEP));
-    const payload = {
-      type,
-      title: titleInp.value.trim(),
-      category: catSel.value || '',
-      limit: limitVal,
-      offset: Math.max(0, parseInt(offsetInp.value, 10) || 0),
-      mode: modeSel.value || 'newest',
-      skus: Array.from(selectedSkus),
-      adSku: adSel.value || ''
-    };
-    if (type === 'category' && !payload.category) return (err.textContent = 'Əvvəlcə ana kateqoriya seçin.');
-    if (item) Object.assign(item, payload);
-    else feed.push({ id: 'blk_' + Date.now().toString(36), ...payload });
-    saveFeed(feed);
-    closeDlg();
-    renderHomeFeed();
-    renderAdmin();
-    toast('Ana səhifə bloku yadda saxlanıldı');
-  } },
-    h('h3', {}, item ? 'Bloku redaktə et' : 'Ana səhifəyə blok əlavə et'),
-    h('label', {}, 'Blok növü'), typeSel,
-    h('label', {}, 'Başlıq (istəyə bağlı)'), titleInp,
-    catGroup, prodGroup, adGroup, err,
-    h('div', { class: 'btns' }, h('button', { class: 'btn ghost', type: 'button', onclick: closeDlg }, 'Ləğv et'), h('button', { class: 'btn pri', type: 'submit' }, 'Yadda saxla')));
-  showDlg(form);
-}
-
-function moveFeedBlock(id, delta) {
-  const feed = getFeed();
-  const idx = feed.findIndex(b => b.id === id);
-  if (idx < 0) return;
-  const next = idx + delta;
-  if (next < 0 || next >= feed.length) return;
-  [feed[idx], feed[next]] = [feed[next], feed[idx]];
-  saveFeed(feed);
-  renderHomeFeed();
-  renderAdmin();
-}
-function deleteFeedBlock(id) {
-  if (!confirm('Bu blok ana səhifədən silinsin?')) return;
-  const feed = getFeed().filter(b => b.id !== id);
-  if (!feed.length) feed.push({ id: 'blk_init_products', type: 'products', title: '', offset: 0, limit: CFG.HOME_STEP });
-  saveFeed(feed);
-  renderHomeFeed();
-  renderAdmin();
-  toast('Blok silindi');
-}
-
 function openPageDlg(item = null) {
   const titleInp = h('input', { type: 'text', required: '', maxlength: '120', placeholder: 'Məs: Haqqımızda, Əlaqə', '.value': item?.title || '' });
   const contentInp = h('textarea', { rows: '8', required: '', placeholder: 'Səhifə məzmununu yazın...', '.value': item?.content || '' });
+
   const imgInp = h('input', { type: 'url', placeholder: 'https://... (şəkil linki, məcburi deyil)', '.value': item?.image || '' });
-  const imgPosSel = h('select', {}, h('option', { value: 'top', selected: item?.imagePos === 'top' }, 'Ən başa'), h('option', { value: 'bottom', selected: (item?.imagePos || 'bottom') === 'bottom' }, 'Ən sona'));
+  const imgPosSel = h('select', {},
+    h('option', { value: 'top', selected: item?.imagePos === 'top' }, 'Ən başa'),
+    h('option', { value: 'bottom', selected: (item?.imagePos || 'bottom') === 'bottom' }, 'Ən sona'));
+
   const vidInp = h('input', { type: 'url', placeholder: 'https://... (mp4, webm, YouTube, Vimeo)', '.value': item?.video || '' });
-  const vidPosSel = h('select', {}, h('option', { value: 'top', selected: item?.videoPos === 'top' }, 'Ən başa'), h('option', { value: 'bottom', selected: (item?.videoPos || 'bottom') === 'bottom' }, 'Ən sona'));
+  const vidPosSel = h('select', {},
+    h('option', { value: 'top', selected: item?.videoPos === 'top' }, 'Ən başa'),
+    h('option', { value: 'bottom', selected: (item?.videoPos || 'bottom') === 'bottom' }, 'Ən sona'));
+
   const err = h('div', { class: 'err', role: 'alert' });
   const form = h('form', { onsubmit: e => {
     e.preventDefault(); err.textContent = '';
-    const title = titleInp.value.trim(), content = contentInp.value.trim(), image = imgInp.value.trim(), video = vidInp.value.trim();
+    const title = titleInp.value.trim();
+    const content = contentInp.value.trim();
+    const image = imgInp.value.trim();
+    const video = vidInp.value.trim();
     if (!title) return (err.textContent = 'Səhifə adı boş ola bilməz.');
     if (!content) return (err.textContent = 'Səhifə məzmunu boş ola bilməz.');
     if (image && !isUrl(image)) return (err.textContent = 'Şəkil linki http(s):// ilə başlamalıdır.');
     if (video && !isUrl(video)) return (err.textContent = 'Video linki http(s):// ilə başlamalıdır.');
+
     const pages = getPages();
-    const payload = { title, content, image, imagePos: imgPosSel.value, video, videoPos: vidPosSel.value };
-    if (item) Object.assign(item, payload);
-    else pages.push({ id: 'pg_' + Date.now().toString(36), ...payload, createdAt: Date.now() });
-    savePages(pages); closeDlg(); renderAdmin(); toast('Səhifə yadda saxlanıldı');
+    const payload = {
+      title,
+      content,
+      image,
+      imagePos: imgPosSel.value,
+      video,
+      videoPos: vidPosSel.value
+    };
+    if (item) {
+      Object.assign(item, payload);
+    } else {
+      pages.push({ id: 'pg_' + Date.now().toString(36), ...payload, createdAt: Date.now() });
+    }
+    savePages(pages);
+    closeDlg();
+    renderAdmin();
+    toast('Səhifə yadda saxlanıldı');
   } },
     h('h3', {}, item ? 'Səhifəni redaktə et' : 'Yeni səhifə'),
-    h('label', {}, 'Səhifə adı'), titleInp, h('label', {}, 'Səhifə məzmunu'), contentInp,
-    h('div', { class: 'row2' }, h('div', {}, h('label', {}, 'Şəkil linki'), imgInp), h('div', {}, h('label', {}, 'Şəkil yeri'), imgPosSel)),
-    h('div', { class: 'row2' }, h('div', {}, h('label', {}, 'Video linki'), vidInp), h('div', {}, h('label', {}, 'Video yeri'), vidPosSel)),
-    err, h('div', { class: 'btns' }, h('button', { class: 'btn ghost', type: 'button', onclick: closeDlg }, 'Ləğv et'), h('button', { class: 'btn pri', type: 'submit' }, 'Yadda saxla')));
-  showDlg(form); titleInp.focus();
+    h('label', {}, 'Səhifə adı'), titleInp,
+    h('label', {}, 'Səhifə məzmunu'), contentInp,
+    h('div', { class: 'row2' },
+      h('div', {}, h('label', {}, 'Şəkil linki'), imgInp),
+      h('div', {}, h('label', {}, 'Şəkil yeri'), imgPosSel)),
+    h('div', { class: 'row2' },
+      h('div', {}, h('label', {}, 'Video linki'), vidInp),
+      h('div', {}, h('label', {}, 'Video yeri'), vidPosSel)),
+    err,
+    h('div', { class: 'btns' },
+      h('button', { class: 'btn ghost', type: 'button', onclick: closeDlg }, 'Ləğv et'),
+      h('button', { class: 'btn pri', type: 'submit' }, 'Yadda saxla')));
+  showDlg(form);
+  titleInp.focus();
 }
+
 function deletePage(id) {
   if (!confirm('Bu səhifə silinsin?')) return;
-  savePages(getPages().filter(p => p.id !== id)); renderAdmin(); toast('Səhifə silindi');
+  const pages = getPages().filter(p => p.id !== id);
+  savePages(pages);
+  renderAdmin();
+  toast('Səhifə silindi');
 }
 
 function renderAdminList(listContainer, isAd) {
@@ -1574,9 +1357,11 @@ function renderAdminList(listContainer, isAd) {
     return fold(`${p.name} ${p.sku} ${p.link} ${p.desc} ${itemCats(p).join(' ')}`).includes(qFold);
   });
   list = sortProducts(list, isAd ? admAdSort : admProdSort, false);
+
   const rows = [];
-  if (!list.length) rows.push(h('div', { class: 'note' }, isAd ? 'Reklam tapılmadı.' : 'Məhsul tapılmadı.'));
-  else {
+  if (!list.length) {
+    rows.push(h('div', { class: 'note' }, isAd ? 'Reklam tapılmadı.' : 'Məhsul tapılmadı.'));
+  } else {
     list.forEach(p => rows.push(h('div', { class: 'arow' },
       h('div', { class: 'th' }, p.images[0] ? h('img', { src: p.images[0], alt: '', referrerpolicy: 'no-referrer' }) : null),
       h('div', { class: 'tx' }, h('b', {}, p.name), h('span', {}, isAd ? (p.link || 'Link yoxdur') : `${money(p.price)}${itemCats(p).length ? ' | ' + itemCats(p).join(', ') : ''}`)),
@@ -1592,27 +1377,7 @@ function renderAdmin() {
   body.append(live() ? h('div', { class: 'note ok' }, 'Dəyişikliklər Google Sheets-ə yazılır (Apps Script).')
     : h('div', { class: 'note' }, 'Apps Script Web App ünvanı (CFG.WEB_APP_URL) təyin edilməyib.'));
 
-  if (tab === 'h') {
-    body.append(h('div', { style: 'display:flex;gap:8px;flex-wrap:wrap' },
-      h('button', { class: 'btn pri sm', type: 'button', onclick: () => openFeedBlockDlg(null, 'category') }, '+ Kateqoriya şeridi çək'),
-      h('button', { class: 'btn ghost sm', type: 'button', onclick: () => openFeedBlockDlg(null, 'products') }, '+ Məhsul bloku (+4)'),
-      h('button', { class: 'btn ghost sm', type: 'button', onclick: () => openFeedBlockDlg(null, 'ad') }, '+ Reklam banneri')));
-    const feed = getFeed();
-    feed.forEach((blk, idx) => {
-      const desc = blk.type === 'category'
-        ? `Kateqoriya: ${blk.category || '—'} · Say: ${blk.limit || 8} · Rejim: ${blk.mode || 'newest'}`
-        : blk.type === 'ad'
-          ? `Reklam banneri (${blk.adSku || 'Avtomatik'})`
-          : `Məhsul bloku · Başlanğıc: ${blk.offset || 0} · Say: ${blk.limit || 4}`;
-      body.append(h('div', { class: 'arow' },
-        h('div', { class: 'tx' }, h('b', {}, `${idx + 1}. ${blk.title || (blk.type === 'category' ? blk.category : blk.type === 'ad' ? 'Banner' : 'Məhsullar')}`), h('span', {}, desc)),
-        h('div', { class: 'acts' },
-          h('button', { class: 'btn ghost sm', type: 'button', onclick: () => moveFeedBlock(blk.id, -1) }, '↑'),
-          h('button', { class: 'btn ghost sm', type: 'button', onclick: () => moveFeedBlock(blk.id, 1) }, '↓'),
-          h('button', { class: 'btn ghost sm', type: 'button', onclick: () => openFeedBlockDlg(blk) }, 'Redaktə'),
-          h('button', { class: 'btn del sm', type: 'button', onclick: () => deleteFeedBlock(blk.id) }, 'Sil'))));
-    });
-  } else if (tab === 's') {
+  if (tab === 's') {
     body.append(h('button', { class: 'btn pri', type: 'button', onclick: () => openPageDlg(null) }, '+ Yeni səhifə'));
     const pages = getPages();
     if (!pages.length) body.append(h('div', { class: 'note' }, 'Hələ səhifə əlavə edilməyib.'));
@@ -1660,7 +1425,8 @@ function renderAdmin() {
     const bar = h('div', { class: 'adm-bar' });
     const searchWrap = h('div', { class: 'adm-search-wrap' + (admSearch ? ' has' : '') });
     const searchInp = h('input', {
-      class: 'adm-search', type: 'search',
+      class: 'adm-search',
+      type: 'search',
       placeholder: isAd ? 'Reklam axtar...' : 'Məhsul axtar (ad, SKU, kateqoriya)...',
       '.value': admSearch,
       oninput: e => {
@@ -1671,24 +1437,42 @@ function renderAdmin() {
       }
     });
     const clearBtn = h('button', {
-      class: 'adm-qx', type: 'button', 'aria-label': 'Təmizlə',
-      onclick: () => { clearTimeout(admSearchTimer); admSearch = ''; searchInp.value = ''; searchWrap.classList.remove('has'); renderAdminList(listContainer, isAd); searchInp.focus(); }
+      class: 'adm-qx',
+      type: 'button',
+      'aria-label': 'Təmizlə',
+      onclick: () => {
+        clearTimeout(admSearchTimer);
+        admSearch = '';
+        searchInp.value = '';
+        searchWrap.classList.remove('has');
+        renderAdminList(listContainer, isAd);
+        searchInp.focus();
+      }
     }, '×');
     searchWrap.append(searchInp, clearBtn);
     bar.append(searchWrap);
 
     const listContainer = h('div', { class: 'adm-list' });
+
     if (isAd) {
-      bar.append(h('select', { class: 'adm-sort', onchange: e => { admAdSort = e.target.value; renderAdminList(listContainer, true); } },
+      const adSel = h('select', {
+        class: 'adm-sort',
+        onchange: e => { admAdSort = e.target.value; renderAdminList(listContainer, true); }
+      },
         h('option', { value: 'newest', selected: admAdSort === 'newest' }, 'Yeni → Köhnə'),
-        h('option', { value: 'oldest', selected: admAdSort === 'oldest' }, 'Köhnə → Yeni')));
+        h('option', { value: 'oldest', selected: admAdSort === 'oldest' }, 'Köhnə → Yeni'));
+      bar.append(adSel);
     } else {
-      bar.append(h('select', { class: 'adm-sort', onchange: e => { admProdSort = e.target.value; renderAdminList(listContainer, false); } },
+      const prodSel = h('select', {
+        class: 'adm-sort',
+        onchange: e => { admProdSort = e.target.value; renderAdminList(listContainer, false); }
+      },
         h('option', { value: 'default', selected: admProdSort === 'default' }, 'Olduğu kimi'),
         h('option', { value: 'price-asc', selected: admProdSort === 'price-asc' }, 'Ucuzdan bahalıya'),
         h('option', { value: 'price-desc', selected: admProdSort === 'price-desc' }, 'Bahalıdan ucuza'),
         h('option', { value: 'newest', selected: admProdSort === 'newest' }, 'Yeni → Köhnə'),
-        h('option', { value: 'oldest', selected: admProdSort === 'oldest' }, 'Köhnə → Yeni')));
+        h('option', { value: 'oldest', selected: admProdSort === 'oldest' }, 'Köhnə → Yeni'));
+      bar.append(prodSel);
     }
 
     body.append(bar);
@@ -1703,7 +1487,7 @@ function renderAdmin() {
       h('button', { class: 'btn ghost sm', type: 'button', onclick: csvExport }, 'CSV ixrac'),
       h('button', { class: 'btn ghost sm', type: 'button', onclick: () => { sessionStorage.removeItem(CFG.KEY_SESSION); closeAdmin(); } }, 'Çıxış'),
       h('button', { class: 'close', type: 'button', 'aria-label': 'Bağla', onclick: closeAdmin }, '×')),
-    h('div', { class: 'tabs' }, tb('p', 'Məhsullar'), tb('h', 'Ana səhifə'), tb('a', 'Reklamlar'), tb('c', 'Kateqoriyalar'), tb('s', 'Səhifələr')), body);
+    h('div', { class: 'tabs' }, tb('p', 'Məhsullar'), tb('a', 'Reklamlar'), tb('c', 'Kateqoriyalar'), tb('s', 'Səhifələr')), body);
 }
 
 function openCatDlg(kind, item = null, defaultParent = '') {
@@ -1715,12 +1499,17 @@ function openCatDlg(kind, item = null, defaultParent = '') {
   if (item?.parent) parentSel.value = item.parent;
 
   const nameInp = h('input', { type: 'text', required: '', '.value': item?.name || '' });
-  const mediaInp = h('input', { type: 'text', placeholder: isChild ? 'https://... şəkil linki və ya emoji' : 'Emoji, https:// və ya data:image/ ikon', '.value': isChild ? (item?.image || '') : (item?.icon || '') });
+  const mediaInp = h('input', {
+    type: 'text',
+    placeholder: isChild ? 'https://... şəkil linki və ya emoji' : 'Emoji, https:// və ya data:image/ ikon',
+    '.value': isChild ? (item?.image || '') : (item?.icon || '')
+  });
   const err = h('div', { class: 'err', role: 'alert' });
 
   const form = h('form', { onsubmit: async e => {
     e.preventDefault(); err.textContent = '';
-    const name = nameInp.value.trim(), media = mediaInp.value.trim();
+    const name = nameInp.value.trim();
+    const media = mediaInp.value.trim();
     if (!name) return (err.textContent = 'Ad boş ola bilməz.');
     if (isAdCat(name)) return (err.textContent = `"${CFG.AD_CAT}" adı ayrılıb.`);
 
@@ -1733,24 +1522,37 @@ function openCatDlg(kind, item = null, defaultParent = '') {
         if (pObj) { pObj.name = name; pObj.icon = media; }
         tree.children.forEach(c => { if (fold(c.parent) === fold(oldName)) c.parent = name; });
         products.forEach(p => {
-          const next = itemCats(p).map(tok => { const t = parseCatToken(tok); return t.pFold === fold(oldName) ? (t.child ? `${name} > ${t.child}` : name) : tok; });
+          const next = itemCats(p).map(tok => {
+            const t = parseCatToken(tok);
+            if (t.pFold === fold(oldName)) return t.child ? `${name} > ${t.child}` : name;
+            return tok;
+          });
           p.catList = next; p.cat = next.join(', '); p.tokens = next.map(parseCatToken);
         });
-      } else tree.parents.push({ name, icon: media });
+      } else {
+        tree.parents.push({ name, icon: media });
+      }
       saveTree(tree); closeDlg(); persist(); toast('Yadda saxlanıldı');
     } else {
       const parentName = parentSel.value;
       if (!parentName) return (err.textContent = 'Əvvəlcə ana kateqoriya seçin.');
-      const oldName = item?.name || '', oldParent = item?.parent || parentName;
+      const oldName = item?.name || '';
+      const oldParent = item?.parent || parentName;
       if (oldName) {
         const cObj = tree.children.find(c => fold(c.name) === fold(oldName) && fold(c.parent) === fold(oldParent));
         if (cObj) { cObj.name = name; cObj.parent = parentName; cObj.image = media; }
         products.forEach(p => {
-          const next = itemCats(p).map(tok => { const t = parseCatToken(tok); return (t.pFold === fold(oldParent) && t.cFold === fold(oldName)) ? `${parentName} > ${name}` : tok; });
+          const next = itemCats(p).map(tok => {
+            const t = parseCatToken(tok);
+            if (t.pFold === fold(oldParent) && t.cFold === fold(oldName)) return `${parentName} > ${name}`;
+            return tok;
+          });
           p.catList = next; p.cat = next.join(', '); p.tokens = next.map(parseCatToken);
         });
       } else {
-        if (tree.children.some(c => fold(c.parent) === fold(parentName) && fold(c.name) === fold(name))) return (err.textContent = 'Bu alt kateqoriya artıq var.');
+        if (tree.children.some(c => fold(c.parent) === fold(parentName) && fold(c.name) === fold(name))) {
+          return (err.textContent = 'Bu alt kateqoriya artıq var.');
+        }
         tree.children.push({ name, parent: parentName, image: media });
       }
       saveTree(tree); closeDlg(); persist(); toast('Yadda saxlanıldı');
@@ -1759,8 +1561,9 @@ function openCatDlg(kind, item = null, defaultParent = '') {
 
   form.append(h('h3', {}, item ? 'Redaktə et' : (isChild ? 'Yeni alt kateqoriya' : 'Yeni ana kateqoriya')));
   if (isChild) form.append(h('label', {}, 'Aid olduğu ana kateqoriya'), parentSel);
-  form.append(h('label', {}, 'Ad'), nameInp, h('label', {}, isChild ? 'Alt kateqoriya şəkli (URL / SVG / Emoji)' : 'İkon (Emoji / URL / SVG)'), mediaInp, err,
-    h('div', { class: 'btns' }, h('button', { class: 'btn ghost', type: 'button', onclick: closeDlg }, 'Ləğv et'), h('button', { class: 'btn pri', type: 'submit' }, 'Yadda saxla')));
+  form.append(h('label', {}, 'Ad'), nameInp);
+  form.append(h('label', {}, isChild ? 'Alt kateqoriya şəkli (URL / SVG / Emoji)' : 'İkon (Emoji / URL / SVG)'), mediaInp);
+  form.append(err, h('div', { class: 'btns' }, h('button', { class: 'btn ghost', type: 'button', onclick: closeDlg }, 'Ləğv et'), h('button', { class: 'btn pri', type: 'submit' }, 'Yadda saxla')));
   showDlg(form); nameInp.focus();
 }
 
@@ -1772,7 +1575,10 @@ async function deleteParentCat(parentName) {
     tree.parents = tree.parents.filter(p => fold(p.name) !== fold(parentName));
     tree.children = tree.children.filter(c => fold(c.parent) !== fold(parentName));
     saveTree(tree);
-    products.forEach(p => { const next = itemCats(p).filter(tok => parseCatToken(tok).pFold !== fold(parentName)); p.catList = next; p.cat = next.join(', '); p.tokens = next.map(parseCatToken); });
+    products.forEach(p => {
+      const next = itemCats(p).filter(tok => parseCatToken(tok).pFold !== fold(parentName));
+      p.catList = next; p.cat = next.join(', '); p.tokens = next.map(parseCatToken);
+    });
     persist(); toast('Silindi');
   } catch (e) { toast(e.message); }
 }
@@ -1781,12 +1587,19 @@ function deleteChildCat(parentName, childName) {
   const tree = getTree();
   tree.children = tree.children.filter(c => !(fold(c.parent) === fold(parentName) && fold(c.name) === fold(childName)));
   saveTree(tree);
-  products.forEach(p => { const next = itemCats(p).filter(tok => { const t = parseCatToken(tok); return !(t.pFold === fold(parentName) && t.cFold === fold(childName)); }); p.catList = next; p.cat = next.join(', '); p.tokens = next.map(parseCatToken); });
+  products.forEach(p => {
+    const next = itemCats(p).filter(tok => {
+      const t = parseCatToken(tok);
+      return !(t.pFold === fold(parentName) && t.cFold === fold(childName));
+    });
+    p.catList = next; p.cat = next.join(', '); p.tokens = next.map(parseCatToken);
+  });
   persist(); toast('Silindi');
 }
 
 function openForm(kind, item) {
-  const ad = kind === 'a', tree = getTree();
+  const ad = kind === 'a';
+  const tree = getTree();
   const name = h('input', { type: 'text', required: '', maxlength: '200', '.value': item?.name || '' });
   const price = h('input', { type: 'number', min: '0', step: '0.01', '.value': item ? item.price : '' });
   const desc = h('textarea', { rows: '4', '.value': item?.desc || '' });
@@ -1801,17 +1614,23 @@ function openForm(kind, item) {
 
   tree.parents.slice().sort((a, b) => a.name.localeCompare(b.name, 'az')).forEach(parent => {
     const pChk = h('input', { type: 'checkbox' });
-    pChk.dataset.parent = parent.name; pChk.checked = selectedParents.has(fold(parent.name));
+    pChk.dataset.parent = parent.name;
+    pChk.checked = selectedParents.has(fold(parent.name));
+
     const childWrap = h('div', { class: 'tree-children' });
-    tree.children.filter(c => fold(c.parent) === fold(parent.name)).sort((a, b) => a.name.localeCompare(b.name, 'az')).forEach(sub => {
+    const subs = tree.children.filter(c => fold(c.parent) === fold(parent.name)).sort((a, b) => a.name.localeCompare(b.name, 'az'));
+    subs.forEach(sub => {
       const cChk = h('input', { type: 'checkbox' });
-      cChk.dataset.parent = parent.name; cChk.dataset.child = sub.name;
+      cChk.dataset.parent = parent.name;
+      cChk.dataset.child = sub.name;
       cChk.checked = selectedPairs.has(`${fold(parent.name)}>${fold(sub.name)}`);
       cChk.addEventListener('change', () => { if (cChk.checked) pChk.checked = true; });
       childWrap.append(h('label', { style: 'margin:0;font-weight:500;display:flex;align-items:center;gap:8px;cursor:pointer' }, cChk, sub.name));
     });
-    const pRow = h('div', { class: 'tree-parent' }, h('label', { style: 'margin:0;font-weight:700;display:flex;align-items:center;gap:8px;cursor:pointer' }, pChk, parent.name));
-    if (childWrap.children.length) pRow.append(childWrap);
+
+    const pRow = h('div', { class: 'tree-parent' },
+      h('label', { style: 'margin:0;font-weight:700;display:flex;align-items:center;gap:8px;cursor:pointer' }, pChk, parent.name));
+    if (subs.length) pRow.append(childWrap);
     treeBox.append(pRow);
   });
 
@@ -1824,12 +1643,19 @@ function openForm(kind, item) {
     const videoUrl = videoInp.value.trim();
     if (!ad && videoUrl && !isUrl(videoUrl)) return (err.textContent = 'Video linki http(s):// ilə başlamalıdır.');
 
-    const tokens = [], seen = new Set();
+    const tokens = [];
+    const seen = new Set();
     treeBox.querySelectorAll('input[type="checkbox"][data-parent]:not([data-child]):checked').forEach(pChk => {
       const pName = pChk.dataset.parent;
       const checkedSubs = Array.from(treeBox.querySelectorAll('input[type="checkbox"][data-child]:checked')).filter(c => fold(c.dataset.parent) === fold(pName));
-      if (checkedSubs.length) checkedSubs.forEach(c => { const tok = `${pName} > ${c.dataset.child}`; if (!seen.has(fold(tok))) { seen.add(fold(tok)); tokens.push(tok); } });
-      else if (!seen.has(fold(pName))) { seen.add(fold(pName)); tokens.push(pName); }
+      if (checkedSubs.length) {
+        checkedSubs.forEach(c => {
+          const tok = `${pName} > ${c.dataset.child}`;
+          if (!seen.has(fold(tok))) { seen.add(fold(tok)); tokens.push(tok); }
+        });
+      } else if (!seen.has(fold(pName))) {
+        seen.add(fold(pName)); tokens.push(pName);
+      }
     });
     treeBox.querySelectorAll('input[type="checkbox"][data-child]:checked').forEach(cChk => {
       const tok = `${cChk.dataset.parent} > ${cChk.dataset.child}`;
@@ -1841,10 +1667,22 @@ function openForm(kind, item) {
     if (ad && !isUrl(link.value.trim())) return (err.textContent = 'Yönləndirmə linki http(s):// ilə başlamalıdır.');
     if (!ad && imgs.value.trim() && !images.length) return (err.textContent = 'Şəkil linki http(s):// ilə başlamalıdır.');
 
-    const cleanName = name.value.trim(), cleanDesc = ad ? '' : desc.value.trim();
+    const cleanName = name.value.trim();
+    const cleanDesc = ad ? '' : desc.value.trim();
     const sheetDesc = !ad && videoUrl ? `${cleanDesc}${cleanDesc ? '\n' : ''}[VIDEO:${videoUrl}]` : cleanDesc;
     const catList = ad ? [CFG.AD_CAT] : tokens;
-    const d = { name: cleanName, price: ad ? 0 : Math.max(0, num(price.value)), desc: cleanDesc, video: ad ? '' : videoUrl, images, cat, catList, tokens: catList.map(parseCatToken), searchHay: fold(`${cleanName} ${cleanDesc} ${catList.join(' ')}`), link: ad ? link.value.trim() : '' };
+    const d = {
+      name: cleanName,
+      price: ad ? 0 : Math.max(0, num(price.value)),
+      desc: cleanDesc,
+      video: ad ? '' : videoUrl,
+      images,
+      cat,
+      catList,
+      tokens: catList.map(parseCatToken),
+      searchHay: fold(`${cleanName} ${cleanDesc} ${catList.join(' ')}`),
+      link: ad ? link.value.trim() : ''
+    };
     save.disabled = true; save.textContent = 'Saxlanılır…';
     try {
       let res = {};
@@ -1858,12 +1696,20 @@ function openForm(kind, item) {
     } catch (ex) { err.textContent = ex.message; save.disabled = false; save.textContent = 'Yadda saxla'; }
   } });
 
-  form.append(h('h3', {}, (item ? 'Redaktə: ' : 'Yeni ') + (ad ? 'reklam' : 'məhsul')), h('label', {}, ad ? 'Reklam adı (daxili)' : 'Ad'), name);
-  if (!ad) form.append(h('label', {}, 'Qiymət (₾)'), price, h('label', {}, 'Ana və alt kateqoriyalar (birdən çox seçə bilərsiniz)'), treeBox, h('label', {}, 'Tanıtım video linki (məcburi deyil)'), videoInp, h('label', {}, 'Açıqlama'), desc);
+  form.append(h('h3', {}, (item ? 'Redaktə: ' : 'Yeni ') + (ad ? 'reklam' : 'məhsul')));
+  form.append(h('label', {}, ad ? 'Reklam adı (daxili)' : 'Ad'), name);
+  if (!ad) {
+    form.append(h('label', {}, 'Qiymət (₾)'), price);
+    form.append(h('label', {}, 'Ana və alt kateqoriyalar (birdən çox seçə bilərsiniz)'), treeBox);
+    form.append(h('label', {}, 'Tanıtım video linki (məcburi deyil)'), videoInp);
+    form.append(h('label', {}, 'Açıqlama'), desc);
+  }
   form.append(h('label', {}, ad ? 'Banner şəkli linki' : 'Şəkil linkləri'), imgs);
   if (ad) form.append(h('label', {}, 'Yönləndirmə linki'), link);
   form.append(err, h('div', { class: 'btns' }, h('button', { class: 'btn ghost', type: 'button', onclick: closeDlg }, 'Ləğv et'), save));
-  showDlg(form); name.focus();
+
+  showDlg(form);
+  name.focus();
 }
 
 async function delItem(p) {
@@ -1877,11 +1723,16 @@ async function delItem(p) {
 }
 
 function goHome() {
-  $('#q').value = ''; $('#searchBox').classList.remove('has');
-  activeCat = ''; activeSubCat = ''; skipSubCardsOnce = false;
-  sortMode = 'default'; $('#sortSel').value = 'default';
+  $('#q').value = '';
+  $('#searchBox').classList.remove('has');
+  activeCat = '';
+  activeSubCat = '';
+  skipSubCardsOnce = false;
+  sortMode = 'default';
+  $('#sortSel').value = 'default';
   catPage = 1;
-  renderChips(); rebuild();
+  renderChips();
+  rebuild();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -1889,7 +1740,13 @@ let qT, rafPending = false;
 const scheduleRebuild = () => {
   if (rafPending) return;
   rafPending = true;
-  requestAnimationFrame(() => { rafPending = false; catPage = 1; skipSubCardsOnce = false; renderChips(); rebuild(); });
+  requestAnimationFrame(() => {
+    rafPending = false;
+    catPage = 1;
+    skipSubCardsOnce = false;
+    renderChips();
+    rebuild();
+  });
 };
 
 $('#brandBtn').addEventListener('click', goHome);
@@ -1901,6 +1758,7 @@ $('#pageClose').addEventListener('click', closeCustomPage);
 $('#sortSel').addEventListener('change', e => { sortMode = e.target.value; catPage = 1; rebuild(); });
 $('#q').addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(scheduleRebuild, 90); });
 $('#qx').addEventListener('click', () => { clearTimeout(qT); goHome(); $('#q').focus(); });
+$('#more').addEventListener('click', () => draw(false));
 $('#scrim').addEventListener('click', closeModal);
 $('#dscrim').addEventListener('click', () => { closeDlg(); if (!authed()) leaveAdminUrl(); });
 $('#lbClose').addEventListener('click', closeLightbox);
@@ -1926,7 +1784,6 @@ document.addEventListener('keydown', e => {
 
 renderDrawer();
 renderChips();
-rebuild();
 load().then(checkAdmin);
 })();
 </script>
