@@ -252,11 +252,9 @@ main{max-width:1080px;margin:0 auto;padding:14px 14px 44px}
     <label class="sort-wrap">
       <span>Filtrele</span>
       <select class="sort-sel" id="sortSel">
-        <option value="default">Varsayılanı</option>
+        <option value="default">Olduğu kimi</option>
         <option value="price-asc">Ucuzdan bahalıya</option>
         <option value="price-desc">Bahalıdan ucuza</option>
-        <option value="newest">Yeni → Eski</option>
-        <option value="oldest">Eski → Yeni</option>
       </select>
     </label>
   </div>
@@ -1461,19 +1459,19 @@ function renderAdmin() {
         class: 'adm-sort',
         onchange: e => { admAdSort = e.target.value; renderAdminList(listContainer, true); }
       },
-        h('option', { value: 'newest', selected: admAdSort === 'newest' }, 'Yeni → Eski'),
-        h('option', { value: 'oldest', selected: admAdSort === 'oldest' }, 'Eski → Yeni'));
+        h('option', { value: 'newest', selected: admAdSort === 'newest' }, 'Yeni → Köhnə'),
+        h('option', { value: 'oldest', selected: admAdSort === 'oldest' }, 'Köhnə → Yeni'));
       bar.append(adSel);
     } else {
       const prodSel = h('select', {
         class: 'adm-sort',
         onchange: e => { admProdSort = e.target.value; renderAdminList(listContainer, false); }
       },
-        h('option', { value: 'default', selected: admProdSort === 'default' }, 'Varsayılanı'),
+        h('option', { value: 'default', selected: admProdSort === 'default' }, 'Olduğu kimi'),
         h('option', { value: 'price-asc', selected: admProdSort === 'price-asc' }, 'Ucuzdan bahalıya'),
         h('option', { value: 'price-desc', selected: admProdSort === 'price-desc' }, 'Bahalıdan ucuza'),
-        h('option', { value: 'newest', selected: admProdSort === 'newest' }, 'Yeni → Eski'),
-        h('option', { value: 'oldest', selected: admProdSort === 'oldest' }, 'Eski → Yeni'));
+        h('option', { value: 'newest', selected: admProdSort === 'newest' }, 'Yeni → Köhnə'),
+        h('option', { value: 'oldest', selected: admProdSort === 'oldest' }, 'Köhnə → Yeni'));
       bar.append(prodSel);
     }
 
