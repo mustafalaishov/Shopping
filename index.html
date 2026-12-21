@@ -45,6 +45,10 @@ header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:
 .chip-em{font-size:16px;line-height:1;display:inline-block;flex-shrink:0}
 
 main{max-width:1080px;margin:0 auto;padding:14px 14px 44px}
+.toolbar{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-bottom:12px}
+.sort-wrap{display:inline-flex;align-items:center;gap:8px;font-size:.84rem;font-weight:700;color:var(--muted)}
+.sort-sel{height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.85rem;font-weight:700}
+
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;contain:layout style}
 @media(min-width:680px){.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
 @media(min-width:980px){.grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -89,8 +93,11 @@ main{max-width:1080px;margin:0 auto;padding:14px 14px 44px}
   .modal{left:50%;right:auto;bottom:auto;top:50%;width:min(700px,92vw);height:640px;max-height:86vh;border-radius:20px;transform:translate(-50%,-46%);opacity:0;pointer-events:none;transition:opacity .2s,transform .2s}
   .modal.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
 }
-.mhead{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);font-weight:800;background:var(--surface)}
-.close{width:36px;height:36px;border-radius:50%;font-size:22px;display:grid;place-items:center}
+.mhead{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font-weight:800;background:var(--surface)}
+.mhead-copy{display:flex;align-items:center;gap:8px;min-width:0;flex:1}
+.copy-btn{height:34px;padding:0 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);font-size:.8rem;font-weight:700;white-space:nowrap;flex-shrink:0}
+.copy-btn:hover{border-color:var(--accent);color:var(--accent)}
+.close{width:36px;height:36px;border-radius:50%;font-size:22px;display:grid;place-items:center;flex-shrink:0}
 .close:hover{background:var(--bg)}
 .mbody{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:16px;display:flex;flex-direction:column;gap:14px;touch-action:pan-y}
 .mfoot{flex-shrink:0;padding:12px 16px calc(12px + env(safe-area-inset-bottom));border-top:1px solid var(--line);background:var(--surface)}
@@ -114,9 +121,13 @@ main{max-width:1080px;margin:0 auto;padding:14px 14px 44px}
 
 .lb{position:fixed;inset:0;z-index:60;background:rgba(0,0,0,.95);display:none;flex-direction:column;align-items:center;justify-content:center;padding:14px;touch-action:none;user-select:none;-webkit-user-select:none}
 .lb.on{display:flex}
-.lb-close{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:4;width:48px;height:48px;background:rgba(0,0,0,.55);border-radius:50%;color:#fff;font-size:34px;line-height:1;display:grid;place-items:center}
-.lb-counter{position:fixed;top:calc(18px + env(safe-area-inset-top));left:16px;z-index:4;color:#fff;font-size:.86rem;font-weight:700;background:rgba(0,0,0,.55);padding:5px 11px;border-radius:999px;pointer-events:none}
-.lb-nav{position:fixed;top:50%;transform:translateY(-50%);z-index:4;width:48px;height:48px;border-radius:50%;background:rgba(20,23,28,.72);color:#fff;font-size:28px;line-height:1;display:none;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.18)}
+.lb-close{position:fixed;top:calc(12px + env(safe-area-inset-top));right:14px;z-index:5;width:48px;height:48px;background:rgba(0,0,0,.62);border-radius:50%;color:#fff;font-size:34px;line-height:1;display:grid;place-items:center}
+.lb-counter{position:fixed;top:calc(18px + env(safe-area-inset-top));left:16px;z-index:5;color:#fff;font-size:.86rem;font-weight:700;background:rgba(0,0,0,.62);padding:5px 11px;border-radius:999px;pointer-events:none}
+.lb-vid-bar{position:fixed;bottom:calc(18px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);z-index:5;display:none;align-items:center;gap:10px;background:rgba(20,23,28,.88);border:1px solid rgba(255,255,255,.2);padding:8px 14px;border-radius:999px}
+.lb.is-video.has-nav .lb-vid-bar{display:flex}
+.lb-vid-bar button{height:34px;padding:0 14px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:.84rem;font-weight:700}
+.lb-vid-bar button:hover{background:var(--accent)}
+.lb-nav{position:fixed;top:50%;transform:translateY(-50%);z-index:5;width:48px;height:48px;border-radius:50%;background:rgba(20,23,28,.78);color:#fff;font-size:28px;line-height:1;display:none;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.2)}
 .lb-nav:hover{background:var(--accent)}
 .lb-prev{left:18px}
 .lb-next{right:18px}
@@ -125,7 +136,7 @@ main{max-width:1080px;margin:0 auto;padding:14px 14px 44px}
 }
 .lb-stage{width:100%;height:100%;display:grid;place-items:center;overflow:hidden;touch-action:none;position:relative}
 .lb-stage img{max-width:96vw;max-height:86vh;object-fit:contain;border-radius:10px;transform-origin:center center;will-change:transform;pointer-events:none}
-.lb-stage video,.lb-stage iframe{width:min(88vw,780px);height:min(68vh,540px);border:0;border-radius:12px;background:#000}
+.lb-stage video,.lb-stage iframe{width:min(88vw,780px);height:min(62vh,500px);border:0;border-radius:12px;background:#000}
 
 .adm{position:fixed;inset:0;z-index:70;background:var(--bg);display:none;flex-direction:column;overscroll-behavior:none}
 .adm.on{display:flex}
@@ -177,6 +188,17 @@ main{max-width:1080px;margin:0 auto;padding:14px 14px 44px}
 </header>
 
 <main>
+  <div class="toolbar" id="toolbar" hidden>
+    <label class="sort-wrap">
+      <span>Sıralama</span>
+      <select class="sort-sel" id="sortSel">
+        <option value="default">Varsayılan</option>
+        <option value="price-asc">Ucuzdan bahalıya</option>
+        <option value="price-desc">Bahalıdan ucuza</option>
+        <option value="name-asc">A–Z</option>
+      </select>
+    </label>
+  </div>
   <div class="grid" id="view"></div>
   <button class="btn ghost more" id="more" type="button" hidden>Daha çox göstər</button>
   <nav class="pager" id="pager" aria-label="Səhifələr" hidden></nav>
@@ -190,6 +212,10 @@ main{max-width:1080px;margin:0 auto;padding:14px 14px 44px}
   <button class="lb-nav lb-prev" id="lbPrev" type="button" aria-label="Əvvəlki">&#8249;</button>
   <button class="lb-nav lb-next" id="lbNext" type="button" aria-label="Növbəti">&#8250;</button>
   <div class="lb-stage" id="lbStage"></div>
+  <div class="lb-vid-bar" id="lbVidBar">
+    <button type="button" id="lbVidPrev">&#8249; Əvvəlki</button>
+    <button type="button" id="lbVidNext">Növbəti &#8250;</button>
+  </div>
 </div>
 
 <section class="adm" id="adm" aria-label="Admin paneli"></section>
@@ -212,7 +238,7 @@ const CFG = {
   WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx2oWuqeqxl4mqCUSUrdAh1NwVvlag-9JCyIe3CWQTRDJzGnLdVtwu9axn9ZXrcfbaW/exec',
   ADMIN_EMAIL: 'adminim2027@gmail.com',
   ADMIN_PASS: 'Ad2027Min',
-  KEY_CACHE: 'trendabi.catalog.v16',
+  KEY_CACHE: 'trendabi.catalog.v17',
   KEY_XCATS: 'trendabi.xcats.v1',
   KEY_TREE: 'trendabi.cattree.v1',
   KEY_SESSION: 'trendabi.admin',
@@ -260,7 +286,7 @@ const ls = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} }
 };
 
-/* Basic client-side deterrents (note: client code cannot be 100% hidden from DevTools) */
+/* Basic client-side deterrents */
 document.addEventListener('contextmenu', e => {
   if (e.target?.closest?.('.adm, .dlg')) return;
   e.preventDefault();
@@ -480,10 +506,20 @@ function childCatsOf(parentName) {
     .sort((a, b) => a.name.localeCompare(b.name, 'az'));
 }
 
-let products = [], entries = [], shown = 0, activeCat = '', activeSubCat = '', catPage = 1, skipSubCardsOnce = false;
+let products = [], entries = [], shown = 0, activeCat = '', activeSubCat = '', catPage = 1, skipSubCardsOnce = false, sortMode = 'default';
 const regular = () => products.filter(p => !p.ad);
 const itemCats = p => Array.isArray(p.catList) && p.catList.length ? p.catList : splitCats(p.cat);
 const itemTokens = p => Array.isArray(p.tokens) && p.tokens.length ? p.tokens : itemCats(p).map(parseCatToken);
+
+function sortProducts(list, descDefault = false) {
+  const arr = list.slice();
+  if (sortMode === 'price-asc') return arr.sort((a, b) => a.price - b.price || (a.row - b.row));
+  if (sortMode === 'price-desc') return arr.sort((a, b) => b.price - a.price || (a.row - b.row));
+  if (sortMode === 'name-asc') return arr.sort((a, b) => a.name.localeCompare(b.name, 'az'));
+  return descDefault
+    ? arr.sort((a, b) => (b.row - a.row) || (b.order - a.order))
+    : arr.sort((a, b) => (a.row - b.row) || (a.order - b.order));
+}
 
 function getIconVal(cat, icons) {
   if (!cat) return '';
@@ -524,6 +560,17 @@ function pic(urls, alt) {
   return img;
 }
 function productLink(p) { const u = new URL(location.href.split('#')[0]); u.search = ''; u.searchParams.set('sku', p.sku); return `${u}#sku=${encodeURIComponent(p.sku)}`; }
+async function copyText(text) {
+  try {
+    if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(text); return true; }
+  } catch {}
+  const ta = h('textarea', { value: text, style: 'position:fixed;opacity:0' });
+  document.body.append(ta); ta.select();
+  let ok = false;
+  try { ok = document.execCommand('copy'); } catch {}
+  ta.remove();
+  return ok;
+}
 function waUrl(p) {
   const t = ['Salam, bu məhsul haqqında məlumat almaq istəyirəm:', `Məhsul: ${p.name}`, `SKU: ${p.sku}`, `Qiymət: ${money(p.price)}`, `Keçid: ${productLink(p)}`].join('\n');
   return `https://wa.me/${CFG.PHONE}?text=${encodeURIComponent(t)}`;
@@ -598,11 +645,18 @@ function getSearchMatchedParents(q) {
   }
   return Array.from(matched).sort((a, b) => a.localeCompare(b, 'az'));
 }
+function orderChipsWithActiveFirst(list) {
+  if (!activeCat) return list;
+  const ak = fold(activeCat);
+  const hit = list.find(c => fold(c) === ak);
+  if (!hit) return list;
+  return [hit, ...list.filter(c => fold(c) !== ak)];
+}
 function renderChips() {
   const box = $('#chips'), allCats = parentCats(), icons = ls.get(CFG.KEY_ICONS, {});
   const q = fold($('#q').value.trim());
   const isSearching = q.length > 0;
-  const cats = isSearching ? getSearchMatchedParents(q) : allCats;
+  let cats = isSearching ? getSearchMatchedParents(q) : allCats;
 
   if (!isSearching && activeCat && !allCats.some(c => fold(c) === fold(activeCat))) {
     activeCat = ''; activeSubCat = ''; skipSubCardsOnce = false; catPage = 1;
@@ -610,6 +664,7 @@ function renderChips() {
   if (isSearching && activeCat && !cats.some(c => fold(c) === fold(activeCat))) {
     activeCat = ''; activeSubCat = ''; skipSubCardsOnce = false; catPage = 1;
   }
+  cats = orderChipsWithActiveFirst(cats);
 
   box.hidden = !allCats.length && !cats.length;
   box.replaceChildren(...['', ...cats].map(c => {
@@ -618,10 +673,7 @@ function renderChips() {
       class: 'chip' + (fold(c) === fold(activeCat) ? ' on' : ''),
       type: 'button',
       onclick: () => {
-        if (!c) {
-          goHome();
-          return;
-        }
+        if (!c) { goHome(); return; }
         const wasSearching = fold($('#q').value.trim()).length > 0;
         if (wasSearching) {
           $('#q').value = '';
@@ -635,6 +687,7 @@ function renderChips() {
         catPage = 1;
         renderChips();
         rebuild();
+        box.scrollTo({ left: 0, behavior: 'smooth' });
       }
     }, ic, c || 'Hamısı');
   }));
@@ -654,16 +707,17 @@ function rebuild() {
   const subFold = activeSubCat ? fold(activeSubCat) : '';
 
   if (isSearching) {
+    $('#toolbar').hidden = false;
     $('#pager').hidden = true;
     $('#pager').replaceChildren();
-    entries = regular().filter(p => matchesProductFilter(p, q, catFold, subFold))
-      .sort((a, b) => (a.row - b.row) || (a.order - b.order));
+    entries = sortProducts(regular().filter(p => matchesProductFilter(p, q, catFold, subFold)), false);
     shown = 0;
     draw(true);
     return;
   }
 
   if (activeCat && !activeSubCat && !skipSubCardsOnce) {
+    $('#toolbar').hidden = true;
     hideMoreAndPager();
     const subs = childCatsOf(activeCat);
     view.replaceChildren();
@@ -678,9 +732,9 @@ function rebuild() {
   }
 
   if (activeCat) {
+    $('#toolbar').hidden = false;
     $('#more').hidden = true;
-    const list = regular().filter(p => matchesProductFilter(p, '', catFold, subFold))
-      .sort((a, b) => (b.row - a.row) || (b.order - a.order));
+    const list = sortProducts(regular().filter(p => matchesProductFilter(p, '', catFold, subFold)), true);
 
     view.replaceChildren();
     if (!list.length) {
@@ -698,6 +752,7 @@ function rebuild() {
     return;
   }
 
+  $('#toolbar').hidden = true;
   $('#pager').hidden = true;
   $('#pager').replaceChildren();
 
@@ -738,7 +793,7 @@ function draw(reset) {
   $('#more').hidden = shown >= entries.length;
 }
 
-/* ===================== POP-UP LIGHTBOX (SWIPE + NAV + PINCH ZOOM + PAN) ===================== */
+/* ===================== POP-UP LIGHTBOX (SWIPE + NAV + VIDEO BAR + PINCH ZOOM) ===================== */
 const lbState = {
   items: [],
   index: 0,
@@ -794,11 +849,13 @@ function renderLightboxSlide() {
   if (!item) return;
   resetLbTransform();
   const hasMulti = lbState.items.length > 1;
+  const isVid = item.type === 'video';
   $('#lb').classList.toggle('has-nav', hasMulti);
+  $('#lb').classList.toggle('is-video', isVid);
   $('#lbCounter').textContent = hasMulti ? `${lbState.index + 1} / ${lbState.items.length}` : '';
   $('#lbCounter').hidden = !hasMulti;
 
-  if (item.type === 'video') {
+  if (isVid) {
     stage.replaceChildren(renderVideoPlayer(item.src));
   } else {
     const img = h('img', { src: item.src, alt: lbState.alt || '', draggable: 'false' });
@@ -816,8 +873,7 @@ function openLightbox(items, startIndex = 0, alt = '') {
   syncScrollLock();
 }
 function closeLightbox() {
-  $('#lb').classList.remove('on');
-  $('#lb').classList.remove('has-nav');
+  $('#lb').classList.remove('on', 'has-nav', 'is-video');
   $('#lbStage').replaceChildren();
   lbState.items = [];
   resetLbTransform();
@@ -969,8 +1025,26 @@ function openModal(p, push = true) {
     h('p', { class: 'mdesc' }, p.desc || 'Açıqlama əlavə olunmayıb.'));
   const body = h('div', { class: 'mbody' }, pc, info);
   const foot = h('div', { class: 'mfoot' }, waBtn(p, 'WhatsApp ilə məlumat al'));
+
+  const copyBtn = h('button', {
+    class: 'copy-btn',
+    type: 'button',
+    onclick: async () => {
+      const ok = await copyText(productLink(p));
+      if (ok) {
+        copyBtn.textContent = 'Kopyalandı';
+        toast('Məhsul linki kopyalandı');
+        setTimeout(() => { copyBtn.textContent = 'Kopyala'; }, 1600);
+      } else {
+        toast('Link kopyalana bilmədi');
+      }
+    }
+  }, 'Kopyala');
+
   $('#modal').replaceChildren(
-    h('div', { class: 'mhead' }, h('span', {}, 'Məhsul haqqında'), h('button', { class: 'close', type: 'button', 'aria-label': 'Bağla', onclick: closeModal }, '×')),
+    h('div', { class: 'mhead' },
+      h('div', { class: 'mhead-copy' }, h('span', {}, 'Linki Kopyala'), copyBtn),
+      h('button', { class: 'close', type: 'button', 'aria-label': 'Bağla', onclick: closeModal }, '×')),
     body, foot);
   body.scrollTop = 0;
   $('#modal').classList.add('on'); $('#scrim').classList.add('on'); syncScrollLock();
@@ -1338,6 +1412,8 @@ function goHome() {
   activeCat = '';
   activeSubCat = '';
   skipSubCardsOnce = false;
+  sortMode = 'default';
+  $('#sortSel').value = 'default';
   catPage = 1;
   renderChips();
   rebuild();
@@ -1358,6 +1434,7 @@ const scheduleRebuild = () => {
 };
 
 $('#brandBtn').addEventListener('click', goHome);
+$('#sortSel').addEventListener('change', e => { sortMode = e.target.value; catPage = 1; rebuild(); });
 $('#q').addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(scheduleRebuild, 90); });
 $('#qx').addEventListener('click', () => { clearTimeout(qT); goHome(); $('#q').focus(); });
 $('#more').addEventListener('click', () => draw(false));
@@ -1366,6 +1443,8 @@ $('#dscrim').addEventListener('click', () => { closeDlg(); if (!authed()) leaveA
 $('#lbClose').addEventListener('click', closeLightbox);
 $('#lbPrev').addEventListener('click', e => { e.stopPropagation(); stepLightbox(-1); });
 $('#lbNext').addEventListener('click', e => { e.stopPropagation(); stepLightbox(1); });
+$('#lbVidPrev').addEventListener('click', e => { e.stopPropagation(); stepLightbox(-1); });
+$('#lbVidNext').addEventListener('click', e => { e.stopPropagation(); stepLightbox(1); });
 $('#lb').addEventListener('click', e => { if (e.target === $('#lb')) closeLightbox(); });
 window.addEventListener('hashchange', () => { openFromLink(); checkAdmin(); });
 document.addEventListener('keydown', e => {
