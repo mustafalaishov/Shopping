@@ -25,9 +25,12 @@ button,a,select{font:inherit;color:inherit;border:0;background:none;text-decorat
 button,select{cursor:pointer}
 button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,a:focus-visible,.card:focus-visible,.subcard:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
-header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding:calc(10px + env(safe-area-inset-top)) 0 0}
+header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:1px solid var(--line);padding:calc(8px + env(safe-area-inset-top)) 0 0}
+.brand-row{max-width:1080px;margin:0 auto;padding:2px 14px 6px;display:flex;align-items:center;justify-content:center}
+.brand{font-weight:800;font-size:1.35rem;letter-spacing:-.02em;color:var(--accent);white-space:nowrap;padding:2px 8px;border-radius:8px;text-align:center}
 .bar{max-width:1080px;margin:0 auto;padding:0 14px 10px;display:flex;align-items:center;gap:10px;min-width:0}
-.brand{font-weight:800;font-size:1.25rem;letter-spacing:-.02em;color:var(--accent);white-space:nowrap;flex-shrink:0;padding:2px 4px;border-radius:8px}
+.menu-btn{width:42px;height:42px;border-radius:var(--r-ctl);border:1px solid var(--line);background:var(--bg);display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--ink)}
+.menu-btn:hover{border-color:var(--accent);color:var(--accent)}
 .search{flex:1;position:relative;min-width:0}
 .search input{width:100%;height:42px;border-radius:var(--r-ctl);border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:16px;padding:0 38px 0 38px}
 .search input::-webkit-search-cancel-button,
@@ -43,6 +46,24 @@ header{position:sticky;top:0;z-index:20;background:var(--surface);border-bottom:
 .chip.on{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 .chip-ic{width:18px;height:18px;object-fit:contain;border-radius:4px;display:block;flex-shrink:0}
 .chip-em{font-size:16px;line-height:1;display:inline-block;flex-shrink:0}
+
+/* Left-to-right slide-out drawer */
+.drawer-scrim{position:fixed;inset:0;background:rgba(10,13,20,.58);z-index:45;opacity:0;pointer-events:none;transition:opacity .22s ease;touch-action:none}
+.drawer-scrim.on{opacity:1;pointer-events:auto}
+.drawer{position:fixed;top:0;left:0;bottom:0;z-index:46;width:min(320px,84vw);background:var(--surface);border-right:1px solid var(--line);transform:translateX(-100%);transition:transform .25s cubic-bezier(.22,1,.36,1);display:flex;flex-direction:column;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+.drawer.on{transform:translateX(0)}
+.drawer-head{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);font-weight:800;font-size:1.05rem;color:var(--accent)}
+.drawer-list{flex:1;overflow-y:auto;padding:10px;display:flex;flex-direction:column;gap:6px}
+.drawer-item{width:100%;text-align:left;padding:12px 14px;border-radius:var(--r-ctl);font-weight:700;font-size:.94rem;color:var(--ink);background:var(--bg);border:1px solid transparent;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.drawer-item:hover{border-color:var(--accent);color:var(--accent)}
+.drawer-empty{padding:20px 14px;text-align:center;color:var(--muted);font-size:.88rem}
+
+/* Full-screen custom page viewer */
+.page-view{position:fixed;inset:0;z-index:55;background:var(--surface);display:none;flex-direction:column;overscroll-behavior:none}
+.page-view.on{display:flex}
+.page-head{flex-shrink:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;border-bottom:1px solid var(--line);background:var(--surface)}
+.page-head h2{font-size:1.15rem;font-weight:800;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.page-body{flex:1;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:22px 18px calc(36px + env(safe-area-inset-bottom));max-width:820px;width:100%;margin:0 auto;font-size:1rem;line-height:1.7;color:var(--ink);white-space:pre-line;overflow-wrap:anywhere}
 
 main{max-width:1080px;margin:0 auto;padding:14px 14px 44px}
 .toolbar{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-bottom:12px}
@@ -146,6 +167,9 @@ main{max-width:1080px;margin:0 auto;padding:14px 14px 44px}
 .tabs{display:flex;gap:6px;padding:10px 14px;background:var(--surface);border-bottom:1px solid var(--line);overflow-x:auto}
 .tabs .chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .abody{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:14px;max-width:900px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:10px}
+.adm-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.adm-search{flex:1;min-width:200px;height:38px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0 12px;font-size:.9rem}
+.adm-sort{height:38px;padding:0 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font-size:.85rem;font-weight:700}
 .note{font-size:.82rem;padding:10px 12px;border-radius:var(--r-ctl);background:#fff4d6;color:#6b4a00}
 .note.ok{background:#e3f6ea;color:#14532d}
 .arow{display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r-ctl);padding:10px}
@@ -177,8 +201,13 @@ main{max-width:1080px;margin:0 auto;padding:14px 14px 44px}
 </head>
 <body>
 <header>
-  <div class="bar">
+  <div class="brand-row">
     <button class="brand" id="brandBtn" type="button" aria-label="Ana səhifə">Trendabi</button>
+  </div>
+  <div class="bar">
+    <button class="menu-btn" id="menuBtn" type="button" aria-label="Menyu" aria-expanded="false">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+    </button>
     <label class="search" id="searchBox">
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
       <input id="q" type="search" placeholder="Məhsul axtar..." autocomplete="off" enterkeyhint="search">
@@ -188,6 +217,23 @@ main{max-width:1080px;margin:0 auto;padding:14px 14px 44px}
   <div class="chips" id="chips" hidden></div>
 </header>
 
+<div class="drawer-scrim" id="drawerScrim"></div>
+<aside class="drawer" id="drawer" aria-label="Səhifələr menyusu">
+  <div class="drawer-head">
+    <span>Səhifələr</span>
+    <button class="close" id="drawerClose" type="button" aria-label="Menyunu bağla">&times;</button>
+  </div>
+  <div class="drawer-list" id="drawerList"></div>
+</aside>
+
+<section class="page-view" id="pageView" role="dialog" aria-modal="true" aria-label="Səhifə">
+  <div class="page-head">
+    <h2 id="pageTitle"></h2>
+    <button class="close" id="pageClose" type="button" aria-label="Bağla">&times;</button>
+  </div>
+  <div class="page-body" id="pageBody"></div>
+</section>
+
 <main>
   <div class="toolbar" id="toolbar" hidden>
     <label class="sort-wrap">
@@ -196,6 +242,8 @@ main{max-width:1080px;margin:0 auto;padding:14px 14px 44px}
         <option value="default">Varsayılanı</option>
         <option value="price-asc">Ucuzdan bahalıya</option>
         <option value="price-desc">Bahalıdan ucuza</option>
+        <option value="newest">Yeni → Eski</option>
+        <option value="oldest">Eski → Yeni</option>
       </select>
     </label>
   </div>
@@ -238,12 +286,13 @@ const CFG = {
   WEB_APP_URL: 'https://script.google.com/macros/s/AKfycbx2oWuqeqxl4mqCUSUrdAh1NwVvlag-9JCyIe3CWQTRDJzGnLdVtwu9axn9ZXrcfbaW/exec',
   ADMIN_EMAIL: 'adminim2027@gmail.com',
   ADMIN_PASS: 'Ad2027Min',
-  KEY_CACHE: 'trendabi.catalog.v18',
+  KEY_CACHE: 'trendabi.catalog.v19',
   KEY_XCATS: 'trendabi.xcats.v1',
   KEY_TREE: 'trendabi.cattree.v1',
   KEY_SESSION: 'trendabi.admin',
   KEY_ICONS: 'trendabi.icons.v1',
-  KEY_VIDEOS: 'trendabi.videos.v1'
+  KEY_VIDEOS: 'trendabi.videos.v1',
+  KEY_PAGES: 'trendabi.pages.v1'
 };
 const URL_GVIZ = `https://docs.google.com/spreadsheets/d/${CFG.ID}/gviz/tq?tqx=out:json&sheet=${encodeURIComponent(CFG.SHEET)}`;
 const URL_CSV = `https://docs.google.com/spreadsheets/d/${CFG.ID}/gviz/tq?tqx=out:csv&sheet=${encodeURIComponent(CFG.SHEET)}`;
@@ -302,7 +351,7 @@ document.addEventListener('keydown', e => {
 /* scroll lock */
 let scrollY = 0, locked = false;
 function syncScrollLock() {
-  const need = $('#modal').classList.contains('on') || $('#lb').classList.contains('on') || $('#adm').classList.contains('on') || $('#dlg').classList.contains('on');
+  const need = $('#modal').classList.contains('on') || $('#lb').classList.contains('on') || $('#adm').classList.contains('on') || $('#dlg').classList.contains('on') || $('#drawer').classList.contains('on') || $('#pageView').classList.contains('on');
   if (need && !locked) {
     scrollY = window.scrollY || window.pageYOffset || 0;
     document.documentElement.classList.add('lock');
@@ -316,6 +365,51 @@ function syncScrollLock() {
     window.scrollTo(0, scrollY);
     locked = false;
   }
+}
+
+/* ===================== PAGES (SƏHİFƏLƏR) ===================== */
+function getPages() {
+  const list = ls.get(CFG.KEY_PAGES, null);
+  return Array.isArray(list) ? list : [];
+}
+function savePages(list) { ls.set(CFG.KEY_PAGES, list); renderDrawer(); }
+function openDrawer() {
+  renderDrawer();
+  $('#drawer').classList.add('on');
+  $('#drawerScrim').classList.add('on');
+  $('#menuBtn').setAttribute('aria-expanded', 'true');
+  syncScrollLock();
+}
+function closeDrawer() {
+  $('#drawer').classList.remove('on');
+  $('#drawerScrim').classList.remove('on');
+  $('#menuBtn').setAttribute('aria-expanded', 'false');
+  syncScrollLock();
+}
+function openCustomPage(page) {
+  closeDrawer();
+  $('#pageTitle').textContent = page.title || 'Səhifə';
+  $('#pageBody').textContent = page.content || '';
+  $('#pageBody').scrollTop = 0;
+  $('#pageView').classList.add('on');
+  syncScrollLock();
+}
+function closeCustomPage() {
+  $('#pageView').classList.remove('on');
+  syncScrollLock();
+}
+function renderDrawer() {
+  const list = getPages();
+  const box = $('#drawerList');
+  if (!list.length) {
+    box.replaceChildren(h('div', { class: 'drawer-empty' }, 'Hələ səhifə əlavə edilməyib.'));
+    return;
+  }
+  box.replaceChildren(...list.map(pg => h('button', {
+    class: 'drawer-item',
+    type: 'button',
+    onclick: () => openCustomPage(pg)
+  }, h('span', {}, pg.title), h('span', { style: 'color:var(--muted)' }, '›'))));
 }
 
 function hashStr(s) { let x = 2166136261; for (let i = 0; i < s.length; i++) { x ^= s.charCodeAt(i); x = Math.imul(x, 16777619); } return (x >>> 0).toString(36).toUpperCase().padStart(6, '0').slice(0, 6); }
@@ -524,10 +618,12 @@ function formatCatPath(p) {
   return parts.join(' · ');
 }
 
-function sortProducts(list, descDefault = false) {
+function sortProducts(list, mode = sortMode, descDefault = false) {
   const arr = list.slice();
-  if (sortMode === 'price-asc') return arr.sort((a, b) => a.price - b.price || (a.row - b.row));
-  if (sortMode === 'price-desc') return arr.sort((a, b) => b.price - a.price || (a.row - b.row));
+  if (mode === 'price-asc') return arr.sort((a, b) => a.price - b.price || (a.row - b.row));
+  if (mode === 'price-desc') return arr.sort((a, b) => b.price - a.price || (a.row - b.row));
+  if (mode === 'newest') return arr.sort((a, b) => (b.row - a.row) || (b.order - a.order));
+  if (mode === 'oldest') return arr.sort((a, b) => (a.row - b.row) || (a.order - b.order));
   return descDefault
     ? arr.sort((a, b) => (b.row - a.row) || (b.order - a.order))
     : arr.sort((a, b) => (a.row - b.row) || (a.order - a.order));
@@ -722,7 +818,7 @@ function rebuild() {
     $('#toolbar').hidden = false;
     $('#pager').hidden = true;
     $('#pager').replaceChildren();
-    entries = sortProducts(regular().filter(p => matchesProductFilter(p, q, catFold, subFold)), false);
+    entries = sortProducts(regular().filter(p => matchesProductFilter(p, q, catFold, subFold)), sortMode, false);
     shown = 0;
     draw(true);
     return;
@@ -746,7 +842,7 @@ function rebuild() {
   if (activeCat) {
     $('#toolbar').hidden = false;
     $('#more').hidden = true;
-    const list = sortProducts(regular().filter(p => matchesProductFilter(p, '', catFold, subFold)), true);
+    const list = sortProducts(regular().filter(p => matchesProductFilter(p, '', catFold, subFold)), sortMode, true);
 
     view.replaceChildren();
     if (!list.length) {
@@ -1094,6 +1190,9 @@ async function load(force = false) {
 const authed = () => sessionStorage.getItem(CFG.KEY_SESSION) === '1';
 const wantsAdmin = () => /(^|[?&])admin-login2027(&|=|$)/.test(location.search) || location.hash === '#admin-login2027';
 let tab = 'p';
+let admSearch = '';
+let admProdSort = 'default';
+let admAdSort = 'newest';
 
 function showDlg(node) { $('#dlg').replaceChildren(node); $('#dlg').classList.add('on'); $('#dscrim').classList.add('on'); syncScrollLock(); }
 function closeDlg() { $('#dlg').classList.remove('on'); $('#dscrim').classList.remove('on'); syncScrollLock(); }
@@ -1134,12 +1233,66 @@ function csvExport() {
   const a = h('a', { href: URL.createObjectURL(blob), download: 'trendabi-urunler.csv' }); document.body.append(a); a.click(); a.remove();
 }
 
+function openPageDlg(item = null) {
+  const titleInp = h('input', { type: 'text', required: '', maxlength: '120', placeholder: 'Məs: Haqqımızda, Əlaqə', '.value': item?.title || '' });
+  const contentInp = h('textarea', { rows: '10', required: '', placeholder: 'Səhifə məzmununu yazın...', '.value': item?.content || '' });
+  const err = h('div', { class: 'err', role: 'alert' });
+  const form = h('form', { onsubmit: e => {
+    e.preventDefault(); err.textContent = '';
+    const title = titleInp.value.trim();
+    const content = contentInp.value.trim();
+    if (!title) return (err.textContent = 'Səhifə adı boş ola bilməz.');
+    if (!content) return (err.textContent = 'Səhifə məzmunu boş ola bilməz.');
+    const pages = getPages();
+    if (item) {
+      item.title = title;
+      item.content = content;
+    } else {
+      pages.push({ id: 'pg_' + Date.now().toString(36), title, content, createdAt: Date.now() });
+    }
+    savePages(pages);
+    closeDlg();
+    renderAdmin();
+    toast('Səhifə yadda saxlanıldı');
+  } },
+    h('h3', {}, item ? 'Səhifəni redaktə et' : 'Yeni səhifə'),
+    h('label', {}, 'Səhifə adı'), titleInp,
+    h('label', {}, 'Səhifə məzmunu'), contentInp,
+    err,
+    h('div', { class: 'btns' },
+      h('button', { class: 'btn ghost', type: 'button', onclick: closeDlg }, 'Ləğv et'),
+      h('button', { class: 'btn pri', type: 'submit' }, 'Yadda saxla')));
+  showDlg(form);
+  titleInp.focus();
+}
+
+function deletePage(id) {
+  if (!confirm('Bu səhifə silinsin?')) return;
+  const pages = getPages().filter(p => p.id !== id);
+  savePages(pages);
+  renderAdmin();
+  toast('Səhifə silindi');
+}
+
 function renderAdmin() {
-  const adm = $('#adm'), list = tab === 'a' ? products.filter(p => p.ad) : tab === 'p' ? regular() : [];
+  const adm = $('#adm');
   const body = h('div', { class: 'abody' });
   body.append(live() ? h('div', { class: 'note ok' }, 'Dəyişikliklər Google Sheets-ə yazılır (Apps Script).')
     : h('div', { class: 'note' }, 'Apps Script Web App ünvanı (CFG.WEB_APP_URL) təyin edilməyib.'));
-  if (tab === 'c') {
+
+  if (tab === 's') {
+    body.append(h('button', { class: 'btn pri', type: 'button', onclick: () => openPageDlg(null) }, '+ Yeni səhifə'));
+    const pages = getPages();
+    if (!pages.length) body.append(h('div', { class: 'note' }, 'Hələ səhifə əlavə edilməyib.'));
+    pages.forEach(pg => {
+      body.append(h('div', { class: 'arow' },
+        h('div', { class: 'tx' }, h('b', {}, pg.title), h('span', {}, pg.content.slice(0, 90) + (pg.content.length > 90 ? '…' : ''))),
+        h('div', { class: 'acts' },
+          h('button', { class: 'btn ghost sm', type: 'button', onclick: () => openCustomPage(pg) }, 'Bax'),
+          h('button', { class: 'btn ghost sm', type: 'button', onclick: () => openPageDlg(pg) }, 'Redaktə'),
+          h('button', { class: 'btn del sm', type: 'button', onclick: () => deletePage(pg.id) }, 'Sil'))));
+    });
+  } else if (tab === 'c') {
     const tree = getTree();
     body.append(h('div', { style: 'display:flex;gap:8px;flex-wrap:wrap' },
       h('button', { class: 'btn pri sm', type: 'button', onclick: () => openCatDlg('parent') }, '+ Ana kateqoriya'),
@@ -1170,22 +1323,57 @@ function renderAdmin() {
       body.append(grp);
     });
   } else {
-    body.append(h('button', { class: 'btn pri', type: 'button', onclick: () => openForm(tab, null) }, tab === 'a' ? '+ Yeni reklam' : '+ Yeni məhsul'));
-    if (!list.length) body.append(h('div', { class: 'note' }, tab === 'a' ? 'Hələ reklam yoxdur.' : 'Hələ məhsul yoxdur.'));
-    list.sort((a, b) => (a.row - b.row) || (a.order - b.order)).forEach(p => body.append(h('div', { class: 'arow' },
+    const isAd = tab === 'a';
+    const qFold = fold(admSearch);
+    const bar = h('div', { class: 'adm-bar' });
+    const searchInp = h('input', {
+      class: 'adm-search',
+      type: 'search',
+      placeholder: isAd ? 'Reklam axtar...' : 'Məhsul axtar (ad, SKU, kateqoriya)...',
+      '.value': admSearch,
+      oninput: e => { admSearch = e.target.value; renderAdmin(); }
+    });
+    bar.append(searchInp);
+
+    if (isAd) {
+      const adSel = h('select', { class: 'adm-sort', onchange: e => { admAdSort = e.target.value; renderAdmin(); } },
+        h('option', { value: 'newest', selected: admAdSort === 'newest' }, 'Yeni → Eski'),
+        h('option', { value: 'oldest', selected: admAdSort === 'oldest' }, 'Eski → Yeni'));
+      bar.append(adSel);
+    } else {
+      const prodSel = h('select', { class: 'adm-sort', onchange: e => { admProdSort = e.target.value; renderAdmin(); } },
+        h('option', { value: 'default', selected: admProdSort === 'default' }, 'Varsayılanı'),
+        h('option', { value: 'price-asc', selected: admProdSort === 'price-asc' }, 'Ucuzdan bahalıya'),
+        h('option', { value: 'price-desc', selected: admProdSort === 'price-desc' }, 'Bahalıdan ucuza'),
+        h('option', { value: 'newest', selected: admProdSort === 'newest' }, 'Yeni → Eski'),
+        h('option', { value: 'oldest', selected: admProdSort === 'oldest' }, 'Eski → Yeni'));
+      bar.append(prodSel);
+    }
+
+    body.append(bar);
+    body.append(h('button', { class: 'btn pri', type: 'button', onclick: () => openForm(tab, null) }, isAd ? '+ Yeni reklam' : '+ Yeni məhsul'));
+
+    let list = (isAd ? products.filter(p => p.ad) : regular()).filter(p => {
+      if (!qFold) return true;
+      return fold(`${p.name} ${p.sku} ${p.link} ${itemCats(p).join(' ')}`).includes(qFold);
+    });
+    list = sortProducts(list, isAd ? admAdSort : admProdSort, false);
+
+    if (!list.length) body.append(h('div', { class: 'note' }, isAd ? 'Reklam tapılmadı.' : 'Məhsul tapılmadı.'));
+    list.forEach(p => body.append(h('div', { class: 'arow' },
       h('div', { class: 'th' }, p.images[0] ? h('img', { src: p.images[0], alt: '', referrerpolicy: 'no-referrer' }) : null),
-      h('div', { class: 'tx' }, h('b', {}, p.name), h('span', {}, tab === 'a' ? (p.link || 'Link yoxdur') : `${money(p.price)}${itemCats(p).length ? ' | ' + itemCats(p).join(', ') : ''}`)),
+      h('div', { class: 'tx' }, h('b', {}, p.name), h('span', {}, isAd ? (p.link || 'Link yoxdur') : `${money(p.price)}${itemCats(p).length ? ' | ' + itemCats(p).join(', ') : ''}`)),
       h('div', { class: 'acts' }, h('button', { class: 'btn ghost sm', type: 'button', onclick: () => openForm(tab, p) }, 'Redaktə'),
         h('button', { class: 'btn del sm', type: 'button', onclick: () => delItem(p) }, 'Sil')))));
   }
-  const tb = (k, t) => h('button', { class: 'chip' + (tab === k ? ' on' : ''), type: 'button', onclick: () => { tab = k; renderAdmin(); } }, t);
+  const tb = (k, t) => h('button', { class: 'chip' + (tab === k ? ' on' : ''), type: 'button', onclick: () => { tab = k; admSearch = ''; renderAdmin(); } }, t);
   adm.replaceChildren(
     h('div', { class: 'ahead' }, h('h2', {}, 'Admin paneli'),
       h('button', { class: 'btn ghost sm', type: 'button', onclick: async () => { await load(true); renderAdmin(); toast('Yeniləndi'); } }, 'Yenilə'),
       h('button', { class: 'btn ghost sm', type: 'button', onclick: csvExport }, 'CSV ixrac'),
       h('button', { class: 'btn ghost sm', type: 'button', onclick: () => { sessionStorage.removeItem(CFG.KEY_SESSION); closeAdmin(); } }, 'Çıxış'),
       h('button', { class: 'close', type: 'button', 'aria-label': 'Bağla', onclick: closeAdmin }, '×')),
-    h('div', { class: 'tabs' }, tb('p', 'Məhsullar'), tb('a', 'Reklamlar'), tb('c', 'Kateqoriyalar')), body);
+    h('div', { class: 'tabs' }, tb('p', 'Məhsullar'), tb('a', 'Reklamlar'), tb('c', 'Kateqoriyalar'), tb('s', 'Səhifələr')), body);
 }
 
 function openCatDlg(kind, item = null, defaultParent = '') {
@@ -1448,6 +1636,10 @@ const scheduleRebuild = () => {
 };
 
 $('#brandBtn').addEventListener('click', goHome);
+$('#menuBtn').addEventListener('click', openDrawer);
+$('#drawerClose').addEventListener('click', closeDrawer);
+$('#drawerScrim').addEventListener('click', closeDrawer);
+$('#pageClose').addEventListener('click', closeCustomPage);
 $('#sortSel').addEventListener('change', e => { sortMode = e.target.value; catPage = 1; rebuild(); });
 $('#q').addEventListener('input', () => { clearTimeout(qT); qT = setTimeout(scheduleRebuild, 90); });
 $('#qx').addEventListener('click', () => { clearTimeout(qT); goHome(); $('#q').focus(); });
@@ -1470,9 +1662,12 @@ document.addEventListener('keydown', e => {
   if ($('#lb').classList.contains('on')) closeLightbox();
   else if ($('#dlg').classList.contains('on')) closeDlg();
   else if ($('#adm').classList.contains('on')) closeAdmin();
+  else if ($('#pageView').classList.contains('on')) closeCustomPage();
+  else if ($('#drawer').classList.contains('on')) closeDrawer();
   else closeModal();
 });
 
+renderDrawer();
 renderChips();
 load().then(checkAdmin);
 })();
